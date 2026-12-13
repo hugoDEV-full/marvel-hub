@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -354,6 +354,29 @@ function renderSpiderVerse() {
         <p>${escapeHtml(s.desc)}</p>
       </div>
     </article>`
+  ).join("");
+}
+
+/* ============================================================
+   2e. COMUNIDADES DE FÃS — mundo e Brasil
+   ============================================================ */
+function renderCommunities() {
+  const grid = document.getElementById("community-grid");
+  if (!grid) return;
+  grid.innerHTML = COMMUNITIES.map(
+    (c, i) => `
+    <a class="community-card reveal" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" data-tip="Abrir a página oficial de ${escapeHtml(c.name)} em nova aba" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      ${c.img ? `<div class="community-img"><img src="${escapeHtml(c.img)}" alt="Imagem da comunidade ${escapeHtml(c.name)}" loading="lazy" /></div>` : ""}
+      <div class="community-body">
+        <div class="community-top">
+          <h3>${escapeHtml(c.name)}</h3>
+          <span class="scope-badge ${c.scope === "BR" ? "br" : ""}" data-tip="${c.scope === "BR" ? "Comunidade brasileira, em português" : "Comunidade internacional, em inglês"}">${c.scope === "BR" ? "🇧🇷 Brasil" : "🌍 Mundo"}</span>
+        </div>
+        <div class="community-meta"><span data-tip="Plataforma onde a comunidade vive">${escapeHtml(c.platform)}</span> · <span data-tip="Tamanho aproximado da comunidade">${escapeHtml(c.members)}</span></div>
+        <p>${escapeHtml(c.desc)}</p>
+        <span class="community-cta">Visitar comunidade ↗</span>
+      </div>
+    </a>`
   ).join("");
 }
 
@@ -789,6 +812,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCuriosities();
   renderComics();
   renderSpiderVerse();
+  renderCommunities();
   renderCameos();
   animateCounters();
   setupForm();

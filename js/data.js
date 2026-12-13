@@ -1562,12 +1562,100 @@ const STAN_LEE = {
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
 
+/* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
+   Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
+--------------------------------------------------------- */
+const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
+
+const COMMUNITIES = [
+  {
+    name: "r/MarvelStudios",
+    platform: "Reddit",
+    scope: "MUNDO",
+    members: "3 milhões+ de membros",
+    url: "https://www.reddit.com/r/marvelstudios/",
+    desc: "A maior comunidade de fãs do MCU do planeta: teorias, notícias em tempo real, discussões de episódios e a famosa proteção anti-spoiler de Ultimato.",
+    img: YT("TcMBFSGVi1c", "hq3"),
+  },
+  {
+    name: "r/Marvel",
+    platform: "Reddit",
+    scope: "MUNDO",
+    members: "2 milhões+ de membros",
+    url: "https://www.reddit.com/r/Marvel/",
+    desc: "A casa de todo o universo Marvel no Reddit — HQs, filmes, séries, cosplay e arte de fãs, sem se limitar ao cinema.",
+    img: YT("eOrNdBpGMv8", "hqdefault"),
+  },
+  {
+    name: "r/Spiderman",
+    platform: "Reddit",
+    scope: "MUNDO",
+    members: "1 milhão+ de membros",
+    url: "https://www.reddit.com/r/Spiderman/",
+    desc: "O maior ponto de encontro dos fãs do Teioso: memes do desenho de 1967, debates Tobey vs. Andrew vs. Tom e muita arte do Aranhaverso.",
+    img: YT("cqGjhVJWtEg", "hq2"),
+  },
+  {
+    name: "Marvel Studios (Discord)",
+    platform: "Discord",
+    scope: "MUNDO",
+    members: "centenas de milhares online",
+    url: "https://discord.me/marvelstudios",
+    desc: "O servidor de Discord ligado ao r/MarvelStudios: canais por herói, watch parties de estreias e discussão ao vivo a cada episódio novo.",
+    img: YT("ue80QwXMRHg", "hq1"),
+  },
+  {
+    name: "Marvel Database (Fandom)",
+    platform: "Wiki colaborativa",
+    scope: "MUNDO",
+    members: "250 mil+ páginas mantidas por fãs",
+    url: "https://marvel.fandom.com/wiki/Marvel_Database",
+    desc: "A maior enciclopédia Marvel feita por fãs: cada personagem, cada edição de HQ, cada universo paralelo catalogado em detalhe cirúrgico.",
+    img: YT("HSzx-zryEgM", "hq1"),
+  },
+  {
+    name: "Marvel Brasil",
+    platform: "Facebook",
+    scope: "BR",
+    members: "uma das maiores páginas BR da Marvel",
+    url: "https://www.facebook.com/MarvelBR/",
+    desc: "A página brasileira clássica da Marvel no Facebook: notícias diárias, memes em português e debates acalorados sobre cada estreia.",
+    img: YT("xjDjIWPwcPU", "hq1"),
+  },
+  {
+    name: "Legião dos Heróis",
+    platform: "Site + comunidade",
+    scope: "BR",
+    members: "referência BR em notícias de heróis",
+    url: "https://www.legiaodosherois.com.br/",
+    desc: "Portal brasileiro dedicado a Marvel e DC com notícias, críticas, listas e uma comunidade ativa de leitores comentando cada novidade do MCU.",
+    img: YT("6ZfuNTqbHE8", "hq3"),
+  },
+  {
+    name: "Universo Marvel 616",
+    platform: "Site + comunidade",
+    scope: "BR",
+    members: "portal BR especializado em Marvel",
+    url: "https://www.marvel616.com/",
+    desc: "Site brasileiro 100% Marvel — o nome já entrega: Terra-616, o universo principal das HQs. Quadrinhos, filmes, séries e games em português.",
+    img: YT("JfVOs4VSpmA", "hq2"),
+  },
+  {
+    name: "Omelete",
+    platform: "Portal + redes",
+    scope: "BR",
+    members: "maior portal de cultura pop do Brasil",
+    url: "https://www.omelete.com.br/marvel",
+    desc: "O gigante brasileiro da cultura pop: cobertura completa da Marvel com entrevistas exclusivas, críticas na estreia e presença garantida na CCXP.",
+    img: YT("dW1BIid8Osg", "hq1"),
+  },
+];
+
 /* ---------- IMAGENS REAIS — frames dos trailers oficiais ----------
    O YouTube publica 4 frames de cada vídeo (hqdefault + hq1..hq3,
    trechos de 25%, 50% e 75% do trailer). São cenas reais dos
    trailers oficiais — mesma fonte dos pôsteres da linha do tempo.
 --------------------------------------------------------- */
-const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
 
 /* Aranhas do multiverso: cenas dos dois filmes do Aranhaverso */
 const SPIDER_IMGS = {
@@ -1631,5 +1719,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES };
 })();

@@ -174,6 +174,14 @@ async function main() {
     assert.ok($(".stan-photo"), "foto do Stan Lee ausente");
   });
 
+  test("seção de comunidades renderiza cards do mundo e do Brasil", () => {
+    const cards = [...$$("#community-grid .community-card")];
+    assert.ok(cards.length >= 8, `poucos cards de comunidade: ${cards.length}`);
+    assert.ok(cards.every((a) => a.href.startsWith("https://")), "link de comunidade inseguro");
+    assert.ok($$("#community-grid .scope-badge.br").length >= 3, "comunidades BR ausentes");
+    assert.ok(cards.every((a) => a.target === "_blank" && a.rel.includes("noopener")), "link externo sem noopener");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");

@@ -246,6 +246,17 @@ test("aranhas, HQs, curiosidades e notícias têm imagem real (frame de trailer)
   assert.ok(d.STAN_LEE.photo.includes("upload.wikimedia.org"), "foto do Stan Lee ausente");
 });
 
+test("comunidades de fãs têm nome, plataforma, escopo, link e descrição", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.COMMUNITIES.length >= 8, "poucas comunidades catalogadas");
+  const scopes = new Set(d.COMMUNITIES.map((c) => c.scope));
+  assert.ok(scopes.has("MUNDO") && scopes.has("BR"), "faltam comunidades do mundo ou do Brasil");
+  for (const c of d.COMMUNITIES) {
+    assert.ok(c.name && c.platform && c.members && c.desc, `comunidade incompleta: ${c.name}`);
+    assert.ok(/^https:\/\//.test(c.url), `link inválido: ${c.name}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");
