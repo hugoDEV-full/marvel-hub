@@ -495,14 +495,6 @@ function setupEpicQuote() {
   };
 
   document.getElementById("quote-next").addEventListener("click", draw);
-  document.getElementById("quote-voice").addEventListener("click", () => {
-    if (!("speechSynthesis" in window) || !current) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(current.quote);
-    u.lang = "pt-BR";
-    u.rate = 0.95;
-    speechSynthesis.speak(u);
-  });
 
   draw();
 }
