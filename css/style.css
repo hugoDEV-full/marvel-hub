@@ -408,8 +408,7 @@ body {
 }
 .news-card:hover::before { opacity: 1; }
 
-.news-card .tag {
-  display: inline-block;
+.news-card .tag {  display: inline-block;
   font-family: var(--font-comic);
   letter-spacing: 2px;
   font-size: 0.85rem;
@@ -749,11 +748,24 @@ body {
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
 }
 .spider-banner {
-  height: 110px;
+  height: 160px;
   display: grid;
   place-items: center;
   position: relative;
   overflow: hidden;
+}
+.spider-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+.spider-banner .spider-symbol {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
 }
 /* teia sutil por cima do degradê */
 .spider-banner::before {
@@ -821,7 +833,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
+.comic-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+.comic-banner .comic-year,
+.comic-banner .comic-title { position: relative; z-index: 1; }
 .comic-year {
   font-family: var(--font-comic);
   letter-spacing: 3px;
@@ -1631,4 +1655,44 @@ footer.site {
   .movie-card::before { left: -27px; }
   .form-card { padding: 30px 22px; }
   .modal-body, .modal-banner { padding-inline: 22px; }
+}
+
+/* ---------- Imagens reais nas seções (frames de trailers oficiais) ---------- */
+.news-img {
+  margin: -4px -4px 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.curiosity-img {
+  margin: -6px -6px 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 8;
+}
+.curiosity-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.stan-photo {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 14px;
+  border: 1px solid rgba(241, 196, 15, 0.4);
+  margin-bottom: 18px;
+  display: block;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.moment-img {
+  float: right;
+  width: 168px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 0 8px 14px;
+  border: 1px solid var(--glass-border);
+}
+@media (max-width: 560px) {
+  .moment-img { float: none; width: 100%; margin: 0 0 10px; }
 }

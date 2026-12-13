@@ -166,6 +166,20 @@ async function main() {
     assert.ok(tips.length >= 45, `poucos tooltips: ${tips.length}`);
   });
 
+  test("imagens reais renderizam em notícias, curiosidades, HQs e aranhas", () => {
+    assert.ok($$("#news-grid .news-img img").length >= 10, "notícias sem imagem");
+    assert.equal($$("#curiosity-grid .curiosity-img img").length, 8, "curiosidades sem imagem");
+    assert.equal($$("#comics-strip .comic-img").length, 6, "HQs sem imagem");
+    assert.equal($$("#spider-grid .spider-img").length, 8, "aranhas sem imagem");
+    assert.ok($(".stan-photo"), "foto do Stan Lee ausente");
+  });
+
+  test("momentos do modal mostram frame real do trailer", () => {
+    window.eval("openModal('endgame', 'moments')");
+    assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");
+    window.eval("closeModal()");
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {

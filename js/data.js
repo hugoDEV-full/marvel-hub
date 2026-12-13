@@ -1558,8 +1558,78 @@ const STAN_LEE = {
   name: "Stan Lee",
   years: "1922 — 2018",
   motto: "Excelsior!",
+  photo: "https://upload.wikimedia.org/wikipedia/commons/0/08/Hualian_10312015_084_%28cropped%29.jpg",
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
+
+/* ---------- IMAGENS REAIS — frames dos trailers oficiais ----------
+   O YouTube publica 4 frames de cada vídeo (hqdefault + hq1..hq3,
+   trechos de 25%, 50% e 75% do trailer). São cenas reais dos
+   trailers oficiais — mesma fonte dos pôsteres da linha do tempo.
+--------------------------------------------------------- */
+const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
+
+/* Aranhas do multiverso: cenas dos dois filmes do Aranhaverso */
+const SPIDER_IMGS = {
+  "Peter Parker": YT("tg52up16eq0", "hqdefault"),
+  "Miles Morales": YT("cqGjhVJWtEg", "hqdefault"),
+  "Gwen Stacy": YT("cqGjhVJWtEg", "hq1"),
+  "Peter B. Parker": YT("tg52up16eq0", "hq1"),
+  "Miguel O'Hara": YT("cqGjhVJWtEg", "hq2"),
+  "Spider-Man Noir": YT("tg52up16eq0", "hq2"),
+  "Peni Parker": YT("tg52up16eq0", "hq3"),
+  "Hobie Brown": YT("cqGjhVJWtEg", "hq3"),
+};
+SPIDER_PEOPLE.forEach((s) => {
+  if (SPIDER_IMGS[s.name]) s.img = SPIDER_IMGS[s.name];
+});
+
+/* HQs essenciais: cena do trailer da adaptação correspondente */
+const COMIC_IMGS = {
+  "Amazing Fantasy #15": YT("t06RUxPbp_c", "hq1"),
+  "A Noite em que Gwen Stacy Morreu": YT("nbp3Ra3Yp74", "hq1"),
+  "Demolidor: A Queda de Murdock": YT("9KZyUQpihsE", "hq1"),
+  "O Desafio Infinito": YT("6ZfuNTqbHE8", "hq1"),
+  "Guerras Secretas": YT("TcMBFSGVi1c", "hq1"),
+  "Ultimate Homem-Aranha": YT("tg52up16eq0", "hqdefault"),
+};
+COMICS.forEach((c) => {
+  if (COMIC_IMGS[c.title]) c.img = COMIC_IMGS[c.title];
+});
+
+/* Curiosidades: cena do trailer do filme relacionado */
+const CURIOSITY_IMGS = {
+  "O Aranha quase não existiu": YT("t06RUxPbp_c", "hq2"),
+  "Capitão América socou Hitler antes da guerra": YT("JerVrbLldXw", "hq1"),
+  "O MCU nasceu de uma aposta de US$ 525 milhões": YT("8ugaeA-nMTc", "hq1"),
+  "\"Eu sou o Homem de Ferro\" foi improviso": YT("8ugaeA-nMTc", "hq2"),
+  "Nick Fury foi desenhado com a cara de Samuel L. Jackson": YT("eOrNdBpGMv8", "hq1"),
+  "\"Eu sou Groot\" em 15+ idiomas": YT("d96cjJhvlMA", "hq1"),
+  "A cena do shawarma foi filmada depois da estreia": YT("eOrNdBpGMv8", "hq2"),
+  "Wolverine quase se chamou Texugo": YT("Div0iP65aZo", "hq1"),
+};
+CURIOSITIES.forEach((c) => {
+  if (CURIOSITY_IMGS[c.title]) c.img = CURIOSITY_IMGS[c.title];
+});
+
+/* Notícias curadas: cena do trailer do filme/série da manchete */
+const NEWS_IMGS = {
+  "Avengers: Doomsday reunirá os Irmãos Russo e Robert Downey Jr.": YT("18QQWa5MEcs", "hq2"),
+  "Avengers: Secret Wars encerrará a Saga do Multiverso": YT("TcMBFSGVi1c", "hq2"),
+  "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Teioso": YT("JfVOs4VSpmA", "hq1"),
+  "Deadpool & Wolverine virou o filme para maiores mais lucrativo da história": YT("73_1biulkYk", "hq1"),
+  "O reboot dos X-Men no MCU está a caminho": YT("pK2zYHWDZKo", "hq1"),
+  "Quarteto Fantástico: Primeiros Passos trouxe a Primeira Família para o MCU": YT("18QQWa5MEcs", "hq1"),
+  "Venom: A Última Rodada encerrou a trilogia do simbionte": YT("-FmWuCgJmxo", "hq1"),
+  "Demolidor: Renascido devolveu Hell's Kitchen às raízes sombrias": YT("9KZyUQpihsE", "hq2"),
+  "Seu Amigão da Vizinhança Homem-Aranha reinventa a origem do herói": YT("rk-dF1lIbIg", "hq1"),
+  "Marvel Rivals colocou heróis e vilões num arena 6v6 viciante": YT("eOrNdBpGMv8", "hq3"),
+  "Marvel's Spider-Man 2 elevou o balanço de teias a outro nível": YT("cqGjhVJWtEg", "hqdefault"),
+  "Quer começar a ler as HQs? Temos um guia": YT("6ZfuNTqbHE8", "hq2"),
+};
+NEWS_CURATED.forEach((n) => {
+  if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
+});
 
 window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE };
 })();

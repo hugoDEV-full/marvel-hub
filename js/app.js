@@ -165,6 +165,7 @@ function renderNews(items) {
     .map(
       (n, i) => `
       <article class="news-card reveal" style="transition-delay:${i * 70}ms">
+        ${n.img ? `<div class="news-img" data-tip="Cena real do trailer oficial relacionado a esta notícia"><img src="${escapeHtml(n.img)}" alt="Cena relacionada a: ${escapeHtml(n.title)}" loading="lazy" /></div>` : ""}
         <span class="tag">${escapeHtml(n.tag)}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p>${escapeHtml(n.summary)}</p>
@@ -306,7 +307,8 @@ function renderCuriosities() {
   if (!grid) return;
   grid.innerHTML = CURIOSITIES.map(
     (c, i) => `
-    <article class="curiosity-card reveal" data-tip="Fato verídico da história da Marvel" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <article class="curiosity-card reveal" data-tip="Fato verídico da história da Marvel — com cena real do trailer do filme relacionado" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      ${c.img ? `<div class="curiosity-img"><img src="${escapeHtml(c.img)}" alt="Cena relacionada a: ${escapeHtml(c.title)}" loading="lazy" /></div>` : ""}
       <span class="curiosity-ico">${escapeHtml(c.icon)}</span>
       <h3>${escapeHtml(c.title)}</h3>
       <p>${escapeHtml(c.text)}</p>
@@ -321,6 +323,7 @@ function renderComics() {
     (c, i) => `
     <article class="series-card comic-card reveal" data-tip="HQ essencial da Marvel — por onde começar a ler" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="series-banner comic-banner" style="background: linear-gradient(150deg, ${c.gradient[0]}, ${c.gradient[1]})">
+        ${c.img ? `<img class="comic-img" src="${escapeHtml(c.img)}" alt="Cena do trailer da adaptação de: ${escapeHtml(c.title)}" loading="lazy" data-tip="Cena real do trailer da adaptação desta HQ" />` : ""}
         <span class="comic-year">${c.year}</span>
         <span class="comic-title">${escapeHtml(c.title)}</span>
       </div>
@@ -342,6 +345,7 @@ function renderSpiderVerse() {
     (s, i) => `
     <article class="spider-card reveal" data-tip="Um dos Aranhas do multiverso — cada universo tem o seu" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="spider-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+        ${s.img ? `<img class="spider-img" src="${escapeHtml(s.img)}" alt="Cena do Aranhaverso relacionada a ${escapeHtml(s.name)}" loading="lazy" data-tip="Cena real do trailer oficial do Aranhaverso" />` : ""}
         <span class="spider-symbol">${escapeHtml(s.symbol)}</span>
       </div>
       <div class="spider-body-card">
@@ -382,13 +386,16 @@ function openModal(id, tab) {
   if (!m) return;
 
   const trailerWatchUrl = m.trailer ? `https://www.youtube-nocookie.com/watch?v=${m.trailer}` : "";
+  /* Frames reais do trailer oficial (25%, 50%, 75% do vídeo) ilustram os momentos */
+  const trailerFrames = m.trailer ? ["hq1", "hq2", "hq3"].map((f) => `https://i.ytimg.com/vi/${m.trailer}/${f}.jpg`) : [];
 
   const momentsHtml = m.moments
     .map(
-      (mo) => `
+      (mo, i) => `
       <div class="moment">
         <div class="t" data-tip="Minutagem da cena no filme em horas:minutos:segundos (aproximada — edições de cinema, Blu-ray e streaming variam)">~${escapeHtml(toHMS(mo.time))}</div>
         <div>
+          ${trailerFrames.length ? `<img class="moment-img" src="${trailerFrames[i % trailerFrames.length]}" alt="Cena do trailer oficial de ${escapeHtml(m.title)}" loading="lazy" data-tip="Cena real do trailer oficial de ${escapeHtml(m.title)}" />` : ""}
           <h5>${escapeHtml(mo.title)}</h5>
           <span class="where" data-tip="Onde a cena acontece dentro do filme">📍 ${escapeHtml(mo.where)}</span>
           <div class="appears-in">

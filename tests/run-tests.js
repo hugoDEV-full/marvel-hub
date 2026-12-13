@@ -237,6 +237,15 @@ test("conteúdo nativo: notícias, curiosidades e HQs completos", () => {
   }
 });
 
+test("aranhas, HQs, curiosidades e notícias têm imagem real (frame de trailer)", () => {
+  const d = global.window.MARVEL_DATA;
+  for (const s of d.SPIDER_PEOPLE) assert.ok(s.img && s.img.includes("i.ytimg.com"), `aranha sem imagem: ${s.name}`);
+  for (const c of d.COMICS) assert.ok(c.img && c.img.includes("i.ytimg.com"), `HQ sem imagem: ${c.title}`);
+  for (const c of d.CURIOSITIES) assert.ok(c.img && c.img.includes("i.ytimg.com"), `curiosidade sem imagem: ${c.title}`);
+  for (const n of d.NEWS_CURATED) assert.ok(n.img && n.img.includes("i.ytimg.com"), `notícia sem imagem: ${n.title}`);
+  assert.ok(d.STAN_LEE.photo.includes("upload.wikimedia.org"), "foto do Stan Lee ausente");
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");
