@@ -24,6 +24,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#noticias">Notícias</a></li>
         <li><a href="#timeline">Mapa de Filmes</a></li>
+        <li><a href="#series">Séries</a></li>
         <li><a href="#cameos">Stan Lee</a></li>
         <li><a href="#cadastro" class="nav-cta"><span>Cadastre-se</span></a></li>
       </ul>
@@ -63,7 +64,7 @@
         <div class="stat"><b id="stat-films">0</b><span>Filmes mapeados</span></div>
         <div class="stat"><b id="stat-moments">0</b><span>Momentos épicos</span></div>
         <div class="stat"><b id="stat-cameos">0</b><span>Cameos do Stan</span></div>
-        <div class="stat"><b>4</b><span>Fases do MCU</span></div>
+        <div class="stat"><b id="stat-universes">0</b><span>Universos explorados</span></div>
       </div>
     </div>
   </header>
@@ -94,15 +95,31 @@
   <!-- ============ MAPA DE FILMES ============ -->
   <section class="section" id="timeline">
     <div class="container">
-      <span class="section-tag">Linha do tempo sagrada</span>
+      <span class="section-tag">Linha do tempo do multiverso</span>
       <h2 class="section-title">Mapa de <span class="accent">filmes</span></h2>
       <p class="section-sub">
-        Cada filme do MCU com seus momentos mais épicos (e o minuto exato para assistir)
-        e o cameo do Stan Lee em cada um. Filtre por fase e monte sua maratona perfeita.
+        MCU, Aranhaverso, X-Men e Universo Sony: cada filme com seus momentos mais épicos
+        (e o minuto aproximado), trailer oficial e o cameo do Stan Lee em cada um.
+        Filtre por universo ou busque seu herói favorito.
       </p>
 
-      <div class="phase-filters" id="phase-filters"></div>
+      <div class="timeline-tools">
+        <div class="phase-filters" id="phase-filters"></div>
+        <input type="search" id="movie-search" class="search-input" placeholder="Buscar filme… ex: Aranha, Logan, Thor" aria-label="Buscar filme" />
+      </div>
       <div class="timeline-track" id="timeline-track"></div>
+    </div>
+  </section>
+
+  <!-- ============ SÉRIES DO MULTIVERSO ============ -->
+  <section class="section" id="series">
+    <div class="container">
+      <span class="section-tag">Disney+</span>
+      <h2 class="section-title">Séries do <span class="accent">multiverso</span></h2>
+      <p class="section-sub">
+        As séries que conectam os filmes e expandem o MCU — de WandaVision ao retorno do Demolidor.
+      </p>
+      <div class="series-strip" id="series-strip"></div>
     </div>
   </section>
 

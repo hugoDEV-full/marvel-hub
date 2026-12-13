@@ -440,6 +440,52 @@ body {
 /* ---------- TIMELINE / MAPA DE FILMES ---------- */
 #timeline { background: var(--bg-2); }
 
+.timeline-tools {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 36px 0 50px;
+}
+.timeline-tools .phase-filters { margin: 0; }
+
+.search-input {
+  background: var(--bg-3);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  outline: none;
+  min-width: min(320px, 100%);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.search-input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(230, 36, 41, 0.15);
+}
+
+.universe-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+  background: var(--glass);
+}
+
+.empty-state {
+  color: var(--text-dim);
+  text-align: center;
+  padding: 40px 0;
+  font-size: 1.05rem;
+}
+
 .phase-filters {
   display: flex;
   gap: 10px;
@@ -601,6 +647,46 @@ body {
 .mini-btn.stan { border-color: rgba(241, 196, 15, 0.4); color: var(--gold); }
 .mini-btn.stan:hover { background: var(--gold); color: #111; }
 .mini-btn.stan.none { opacity: 0.45; }
+
+/* ---------- SÉRIES ---------- */
+.series-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(300px, 80vw);
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 4px 26px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.series-card {
+  scroll-snap-align: start;
+  background: var(--bg-3);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+}
+.series-card:hover { transform: translateY(-8px); border-color: rgba(230, 36, 41, 0.5); }
+.series-banner {
+  height: 120px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.series-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1.2px, transparent 1.8px);
+  background-size: 9px 9px;
+}
+.series-symbol { font-size: 3rem; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6)); }
+.series-body { padding: 20px; }
+.series-body h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.5px; margin-bottom: 10px; }
+.series-body .tagline { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 16px; }
+.series-body .mini-btn { display: inline-block; text-decoration: none; }
 
 /* ---------- CAMEOS / STAN LEE ---------- */
 #cameos { overflow: hidden; }

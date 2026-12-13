@@ -16,7 +16,7 @@ global.window = {};
 const lib = require("../js/lib.js");
 require("../js/data.js");
 
-const { MOVIES } = global.window.MARVEL_DATA;
+const { MOVIES, SERIES, UNIVERSES } = global.window.MARVEL_DATA;
 let passed = 0;
 
 function test(name, fn) {
@@ -136,8 +136,21 @@ test("bloqueia protocolos perigosos", () => {
 
 console.log("\n== Integridade do catálogo (regressão) ==");
 
-test("catálogo não está vazio", () => {
-  assert.ok(MOVIES.length >= 20);
+test("catálogo cobre o multiverso (50 filmes)", () => {
+  assert.ok(MOVIES.length >= 50, `esperava >= 50, veio ${MOVIES.length}`);
+});
+
+test("todos os universos declarados existem no mapa", () => {
+  for (const m of MOVIES) {
+    assert.ok(UNIVERSES[m.universe], `universo desconhecido em ${m.id}: ${m.universe}`);
+  }
+});
+
+test("cada universo tem pelo menos 2 filmes", () => {
+  for (const key of Object.keys(UNIVERSES)) {
+    const n = MOVIES.filter((m) => m.universe === key).length;
+    assert.ok(n >= 2, `universo ${key} com apenas ${n} filme(s)`);
+  }
 });
 
 test("ids de filmes são únicos", () => {
@@ -162,9 +175,19 @@ test("todo filme tem cameo ou nota de tributo", () => {
 
 test("trailers são IDs válidos do YouTube (11 caracteres)", () => {
   const withTrailer = MOVIES.filter((m) => m.trailer);
-  assert.ok(withTrailer.length >= 20, "trailers demais ausentes");
+  assert.ok(withTrailer.length >= 45, "trailers demais ausentes");
   for (const m of withTrailer) {
     assert.match(m.trailer, /^[A-Za-z0-9_-]{11}$/, `ID inválido em ${m.id}`);
+  }
+});
+
+test("séries têm título, tagline e trailer válido", () => {
+  assert.ok(SERIES.length >= 10, `esperava >= 10 séries, veio ${SERIES.length}`);
+  const ids = SERIES.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, "ids de séries duplicados");
+  for (const s of SERIES) {
+    assert.ok(s.title && s.tagline && s.years, `série incompleta: ${s.id}`);
+    assert.match(s.trailer, /^[A-Za-z0-9_-]{11}$/, `trailer inválido em ${s.id}`);
   }
 });
 

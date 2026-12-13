@@ -4,7 +4,7 @@
    modal, cadastro e animações.
    ============================================================ */
 
-const { API_CONFIG, MOVIES, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -120,11 +120,25 @@ function renderNews(items) {
 /* ============================================================
    2. LINHA DO TEMPO / MAPA DE FILMES
    ============================================================ */
-let activePhase = "all";
+let activeUniverse = "all";
+let searchTerm = "";
+
+function universeChip(universe) {
+  const u = UNIVERSES[universe];
+  return u ? `<span class="universe-tag" style="border-color:${u.color}66;color:${u.color}">${u.label}</span>` : "";
+}
 
 function renderTimeline() {
   const track = document.getElementById("timeline-track");
-  const list = MOVIES.filter((m) => activePhase === "all" || m.phase === Number(activePhase));
+  const list = MOVIES
+    .filter((m) => activeUniverse === "all" || m.universe === activeUniverse)
+    .filter((m) => !searchTerm || m.title.toLowerCase().includes(searchTerm))
+    .sort((a, b) => a.year - b.year);
+
+  if (!list.length) {
+    track.innerHTML = `<p class="empty-state">Nenhum filme encontrado para essa busca. Tente outro herói!</p>`;
+    return;
+  }
 
   track.innerHTML = list
     .map(
@@ -138,7 +152,8 @@ function renderTimeline() {
         <div class="movie-info">
           <h3>${escapeHtml(m.title)}</h3>
           <div class="movie-meta">
-            <span class="phase-tag">Fase ${m.phase}</span>
+            ${universeChip(m.universe)}
+            ${m.phase ? `<span class="phase-tag">Fase ${m.phase}</span>` : ""}
             <span>${m.year}</span>
             <span>${escapeHtml(m.runtime)}</span>
           </div>
@@ -158,14 +173,14 @@ function renderTimeline() {
   observeReveals();
 }
 
-function setupPhaseFilters() {
-  const phases = ["all", ...new Set(MOVIES.map((m) => m.phase))];
+function setupUniverseFilters() {
   const wrap = document.getElementById("phase-filters");
-  wrap.innerHTML = phases
+  const keys = ["all", ...Object.keys(UNIVERSES)];
+  wrap.innerHTML = keys
     .map(
-      (p) =>
-        `<button class="chip ${p === "all" ? "active" : ""}" data-phase="${p}">
-          ${p === "all" ? "Todas as fases" : "Fase " + p}
+      (k) =>
+        `<button class="chip ${k === "all" ? "active" : ""}" data-universe="${k}">
+          ${k === "all" ? "Todo o multiverso" : UNIVERSES[k].label}
         </button>`
     )
     .join("");
@@ -175,9 +190,40 @@ function setupPhaseFilters() {
     if (!chip) return;
     wrap.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
     chip.classList.add("active");
-    activePhase = chip.dataset.phase;
+    activeUniverse = chip.dataset.universe;
     renderTimeline();
   });
+
+  const search = document.getElementById("movie-search");
+  search.addEventListener("input", () => {
+    searchTerm = search.value.trim().toLowerCase();
+    renderTimeline();
+  });
+}
+
+/* ============================================================
+   2b. SÉRIES DO MULTIVERSO
+   ============================================================ */
+function renderSeries() {
+  const strip = document.getElementById("series-strip");
+  strip.innerHTML = SERIES.map(
+    (s, i) => `
+    <article class="series-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="series-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+        <span class="series-symbol">${escapeHtml(s.symbol)}</span>
+      </div>
+      <div class="series-body">
+        <h3>${escapeHtml(s.title)}</h3>
+        <div class="movie-meta">
+          <span>${escapeHtml(s.years)}</span>
+          <span>${escapeHtml(s.seasons)}</span>
+          <span>Disney+</span>
+        </div>
+        <p class="tagline">${escapeHtml(s.tagline)}</p>
+        <a class="mini-btn stan" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer oficial</a>
+      </div>
+    </article>`
+  ).join("");
 }
 
 /* ============================================================
@@ -213,7 +259,7 @@ function openModal(id, tab) {
     <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
     <div class="modal-banner" style="background: linear-gradient(150deg, ${m.gradient[0]}, ${m.gradient[1]})">
       <h3>${escapeHtml(m.title)}</h3>
-      <div class="meta"><span>${m.year}</span><span>Fase ${m.phase}</span><span>${escapeHtml(m.runtime)}</span></div>
+      <div class="meta">${universeChip(m.universe)}${m.phase ? `<span>Fase ${m.phase}</span>` : ""}<span>${m.year}</span><span>${escapeHtml(m.runtime)}</span></div>
     </div>
     <div class="modal-body">
       ${
@@ -277,7 +323,9 @@ function animateCounters() {
   const statFilms = document.getElementById("stat-films");
   const statCameos = document.getElementById("stat-cameos");
   const statMoments = document.getElementById("stat-moments");
+  const statUniverses = document.getElementById("stat-universes");
   const totalMoments = MOVIES.reduce((acc, m) => acc + m.moments.length, 0);
+  const totalUniverses = new Set(MOVIES.map((m) => m.universe)).size;
 
   const animate = (el, target) => {
     if (!el) return;
@@ -300,6 +348,7 @@ function animateCounters() {
         animate(statFilms, MOVIES.length);
         animate(statCameos, totalCameos);
         animate(statMoments, totalMoments);
+        animate(statUniverses, totalUniverses);
         io.disconnect();
       }
     },
@@ -477,8 +526,9 @@ function setupMarquee() {
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
   loadNews();
-  setupPhaseFilters();
+  setupUniverseFilters();
   renderTimeline();
+  renderSeries();
   renderCameos();
   animateCounters();
   setupForm();
