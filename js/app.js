@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -290,7 +290,7 @@ function renderSeries() {
         <div class="movie-meta">
           <span data-tip="Ano(s) de exibição">${escapeHtml(s.years)}</span>
           <span data-tip="Quantidade de temporadas">${escapeHtml(s.seasons)}</span>
-          <span data-tip="Disponível no streaming da Disney">Disney+</span>
+          <a href="${escapeHtml(s.justwatch)}" target="_blank" rel="noopener noreferrer" data-tip="Disponível no Disney+ — o link confirma as opções atuais no JustWatch">${escapeHtml(s.streaming)} ↗</a>
         </div>
         <p class="tagline">${escapeHtml(s.tagline)}</p>
         <a class="mini-btn stan" data-tip="Abre o trailer oficial no YouTube (nova aba)" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer oficial</a>
@@ -381,7 +381,7 @@ function renderCommunities() {
 }
 
 /* ============================================================
-   2f. VILÕES — Thanos em destaque + galeria
+   2f. VILÕES — Thanos e Doom em destaque + galeria
    ============================================================ */
 function renderVillains() {
   const spot = document.getElementById("thanos-spotlight");
@@ -399,6 +399,22 @@ function renderVillains() {
           <ul class="thanos-facts">
             ${THANOS.facts.map((f) => `<li data-tip="Fato marcante do Thanos no MCU — com minutagem da cena"><span>${escapeHtml(f.icon)}</span> ${escapeHtml(f.text)}</li>`).join("")}
           </ul>
+        </div>
+      </div>
+      <div class="thanos-card doom-card reveal" data-tip="O maior vilão das HQs da Marvel — agora no MCU com o rosto de Robert Downey Jr.">
+        <div class="thanos-body">
+          <h3>${escapeHtml(DOOM.name)} <span class="thanos-alias doom-alias">${escapeHtml(DOOM.alias)}</span></h3>
+          <p class="thanos-meta" data-tip="Primeira aparição nos quadrinhos e no MCU">🗓 ${escapeHtml(DOOM.firstAppearance)}</p>
+          <p class="doom-quote">${escapeHtml(DOOM.quote)}</p>
+          <ul class="thanos-facts">
+            ${DOOM.facts.map((f) => `<li data-tip="Fato marcante do Doutor Destino"><span>${escapeHtml(f.icon)}</span> ${escapeHtml(f.text)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="thanos-img doom-img" data-tip="Cena real do trailer oficial de Quarteto Fantástico: Primeiros Passos">
+          <img src="${escapeHtml(DOOM.img)}" alt="Cena do trailer de Quarteto Fantástico: Primeiros Passos" loading="lazy" />
+          <div class="doom-movies">
+            ${DOOM.movies.map((mv) => `<p data-tip="Onde o Doom aparece ou vai aparecer"><b>🎬 ${escapeHtml(mv.title)}</b><br>${escapeHtml(mv.note)}</p>`).join("")}
+          </div>
         </div>
       </div>`;
   }
@@ -539,7 +555,7 @@ function openModal(id, tab) {
     <button class="modal-close tip-bottom" data-tip="Fechar (ou aperte Esc)" onclick="closeModal()" aria-label="Fechar">✕</button>
     <div class="modal-banner" style="background: linear-gradient(150deg, ${m.gradient[0]}, ${m.gradient[1]})">
       <h3>${escapeHtml(m.title)}</h3>
-      <div class="meta">${universeChip(m.universe)}${m.phase ? `<span data-tip="A Marvel organiza os filmes do MCU em 'fases'">Fase ${m.phase}</span>` : ""}<span data-tip="Ano de lançamento">${m.year}</span><span data-tip="Duração do filme">${escapeHtml(m.runtime)}</span></div>
+      <div class="meta">${universeChip(m.universe)}${m.phase ? `<span data-tip="A Marvel organiza os filmes do MCU em 'fases'">Fase ${m.phase}</span>` : ""}<span data-tip="Ano de lançamento">${m.year}</span><span data-tip="Duração do filme">${escapeHtml(m.runtime)}</span><span class="meta-stream" data-tip="Onde assistir: plataforma principal (catálogos mudam — o link verifica no JustWatch)">▶ ${escapeHtml(m.streaming)} · <a href="${escapeHtml(m.justwatch)}" target="_blank" rel="noopener noreferrer" data-tip="Ver onde este filme está disponível agora no Brasil (JustWatch)">JustWatch ↗</a></span></div>
     </div>
     <div class="modal-body">
       ${

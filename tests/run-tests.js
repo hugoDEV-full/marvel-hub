@@ -276,6 +276,26 @@ test("frases épicas têm citação, autor, filme e minutagem", () => {
   }
 });
 
+test("todo filme e série informa onde assistir + link JustWatch", () => {
+  const d = global.window.MARVEL_DATA;
+  for (const m of d.MOVIES) {
+    assert.ok(m.streaming && m.streaming.length > 2, `sem streaming: ${m.id}`);
+    assert.ok(m.justwatch.startsWith("https://www.justwatch.com/br/busca"), `sem link JustWatch: ${m.id}`);
+  }
+  for (const s of d.SERIES) {
+    assert.ok(s.streaming === "Disney+", `série sem Disney+: ${s.id}`);
+    assert.ok(s.justwatch.startsWith("https://www.justwatch.com/br/busca"), `série sem JustWatch: ${s.id}`);
+  }
+});
+
+test("Doutor Destino tem spotlight completo", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.DOOM.name && d.DOOM.alias && d.DOOM.quote, "Doom incompleto");
+  assert.ok(d.DOOM.facts.length >= 5, "poucos fatos do Doom");
+  assert.ok(d.DOOM.movies.length >= 3, "filmes do Doom ausentes");
+  assert.ok(d.DOOM.img.includes("i.ytimg.com"), "Doom sem imagem");
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

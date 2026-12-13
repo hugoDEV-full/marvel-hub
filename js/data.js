@@ -1112,6 +1112,46 @@ MOVIES.forEach((m) => {
   if (TRAILERS[m.id]) m.trailer = TRAILERS[m.id];
 });
 
+/* ---------- ONDE ASSISTIR (streaming) ----------
+   Plataforma principal de cada filme. Os catálogos mudam com o
+   tempo — por isso cada modal também tem link para o JustWatch,
+   que mostra as opções atualizadas no Brasil.
+--------------------------------------------------------- */
+const STREAMING = {
+  // MCU: casa oficial é o Disney+
+  "iron-man": "Disney+", "hulk": "Disney+", "iron-man-2": "Disney+", "thor": "Disney+",
+  "cap1": "Disney+", "avengers": "Disney+", "iron-man-3": "Disney+", "thor2": "Disney+",
+  "cap2": "Disney+", "gotg": "Disney+", "ultron": "Disney+", "ant-man": "Disney+",
+  "civil-war": "Disney+", "doctor-strange": "Disney+", "gotg2": "Disney+",
+  "spiderman-homecoming": "Disney+", "thor3": "Disney+", "black-panther": "Disney+",
+  "infinity-war": "Disney+", "ant-man-wasp": "Disney+", "captain-marvel": "Disney+",
+  "endgame": "Disney+", "spiderman-far-from-home": "Disney+", "black-widow": "Disney+",
+  "shang-chi": "Disney+", "eternals": "Disney+", "spiderman-no-way-home": "Disney+",
+  "doctor-strange-2": "Disney+", "thor4": "Disney+", "black-panther-2": "Disney+",
+  "ant-man-3": "Disney+", "gotg3": "Disney+", "the-marvels": "Disney+",
+  "deadpool-wolverine": "Disney+", "cap4": "Disney+", "thunderbolts": "Disney+",
+  "fantastic-four": "Disney+",
+  // Fox (X-Men, Deadpool, Logan): no Disney+ via hub Star
+  "xmen-2000": "Disney+ (Star)", "days-of-future-past": "Disney+ (Star)",
+  "deadpool": "Disney+ (Star)", "deadpool-2": "Disney+ (Star)", "logan": "Disney+ (Star)",
+  // Sony: catálogo rotativo entre Netflix/Prime — confirmar no JustWatch
+  "spiderman-2002": "Netflix / Prime Video (varia)", "spiderman-2": "Netflix / Prime Video (varia)",
+  "spiderman-3": "Netflix / Prime Video (varia)", "amazing-spiderman": "Netflix / Prime Video (varia)",
+  "amazing-spiderman-2": "Netflix / Prime Video (varia)", "venom": "Netflix / Prime Video (varia)",
+  "venom-2": "Netflix / Prime Video (varia)",
+  // Aranhaverso (Sony animado)
+  "spider-verse": "Netflix (varia)", "across-spider-verse": "Netflix / Prime Video (varia)",
+};
+MOVIES.forEach((m) => {
+  m.streaming = STREAMING[m.id] || "Consulte o JustWatch";
+  m.justwatch = `https://www.justwatch.com/br/busca?q=${encodeURIComponent(m.title)}`;
+});
+/* Séries do MCU: todas exclusivas do Disney+ */
+SERIES.forEach((s) => {
+  s.streaming = "Disney+";
+  s.justwatch = `https://www.justwatch.com/br/busca?q=${encodeURIComponent(s.title)}`;
+});
+
 /* ---------- VITRINE DE MÍDIA (stills em destaque) ---------- */
 const FEATURED = [
   "endgame",
@@ -1620,6 +1660,28 @@ const EPIC_QUOTES = [
   { quote: "Excelsior!", who: "Stan Lee", film: "O lema eterno da lenda", time: "1922 — 2018" },
 ];
 
+/* ---------- DOCTOR DOOM — spotlight do maior vilão das HQs ---------- */
+const DOOM = {
+  name: "Doutor Destino",
+  alias: "Victor Von Doom",
+  img: YT("18QQWa5MEcs", "hq2"),
+  quote: "\"Doom não faz prisioneiros. Doom faz súditos.\"",
+  firstAppearance: "Fantastic Four #5 (HQ, 1962) — no MCU, no meio dos créditos de Quarteto Fantástico: Primeiros Passos (2025)",
+  facts: [
+    { icon: "👑", text: "Rei absoluto da Latvéria, país fictício europeu que ele governa com punho de ferro — diplomacia internacional não o alcança." },
+    { icon: "🧠", text: "Segundo o próprio Reed Richards, Doom é a mente mais brilhante do planeta — acima até dele." },
+    { icon: "🔮", text: "Mestre da ciência E da magia: armadura que rivaliza com a do Homem de Ferro e feitiços que rivalizam com o Doutor Estranho." },
+    { icon: "⚡", text: "Em Guerras Secretas (2015), rouba o poder dos Beyonders e vira Deus Imperador do Mundo de Batalha — a saga que inspirou Avengers: Doomsday e Secret Wars." },
+    { icon: "🎭", text: "No MCU é interpretado por Robert Downey Jr. — o rosto do Homem de Ferro virou o rosto do maior vilão. A escolha que quebrou a internet." },
+    { icon: "🤖", text: "Nunca viaja sozinho: seus Doombots (robôs idênticos a ele) morrem em seu lugar — ninguém sabe quando enfrentou o Doom de verdade." },
+  ],
+  movies: [
+    { title: "Quarteto Fantástico: Primeiros Passos (2025)", note: "Primeira aparição no MCU — meio dos créditos (~1:46:20), de capuz diante do pequeno Franklin Richards." },
+    { title: "Avengers: Doomsday", note: "O vilão-título da saga: Doom cruza o multiverso caçando algo (ou alguém) — os Irmãos Russo dirigem." },
+    { title: "Avengers: Secret Wars", note: "A adaptação do arco em que Doom vira Deus Imperador do Mundo de Batalha — o ápice do personagem nas HQs." },
+  ],
+};
+
 /* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
    Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
 --------------------------------------------------------- */
@@ -1775,5 +1837,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM };
 })();

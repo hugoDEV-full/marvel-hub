@@ -205,6 +205,21 @@ async function main() {
     assert.notEqual($("#epic-quote-text").textContent, first, "frase não trocou após 10 cliques");
   });
 
+  test("modal informa onde assistir com link JustWatch", () => {
+    window.eval("openModal('endgame', 'moments')");
+    const stream = $("#modal-overlay .meta-stream");
+    assert.ok(stream && stream.textContent.includes("Disney+"), "streaming ausente no modal");
+    assert.ok(stream.querySelector("a").href.includes("justwatch.com/br/busca"), "link JustWatch ausente");
+    window.eval("closeModal()");
+  });
+
+  test("spotlight do Doutor Destino renderiza com fatos e filmes", () => {
+    const doom = $("#thanos-spotlight .doom-card");
+    assert.ok(doom, "card do Doom ausente");
+    assert.ok(doom.textContent.includes("Latvéria"), "fatos do Doom ausentes");
+    assert.ok(doom.textContent.includes("Doomsday"), "filmes do Doom ausentes");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");
