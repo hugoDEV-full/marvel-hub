@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -377,6 +377,46 @@ function renderCommunities() {
         <span class="community-cta">Visitar comunidade ↗</span>
       </div>
     </a>`
+  ).join("");
+}
+
+/* ============================================================
+   2f. VILÕES — Thanos em destaque + galeria
+   ============================================================ */
+function renderVillains() {
+  const spot = document.getElementById("thanos-spotlight");
+  if (spot) {
+    spot.innerHTML = `
+      <div class="thanos-card reveal" data-tip="O Titã Louco: o vilão que venceu — e apagou metade do universo">
+        <div class="thanos-img" data-tip="Cena real do trailer oficial de Guerra Infinita">
+          <img src="${escapeHtml(THANOS.img)}" alt="Thanos em cena do trailer de Vingadores: Guerra Infinita" loading="lazy" />
+          <span class="thanos-quote">${escapeHtml(THANOS.quote)}</span>
+        </div>
+        <div class="thanos-body">
+          <h3>${escapeHtml(THANOS.name)} <span class="thanos-alias">${escapeHtml(THANOS.alias)}</span></h3>
+          <p class="thanos-meta" data-tip="Primeira aparição nos quadrinhos e no cinema">🗓 ${escapeHtml(THANOS.firstAppearance)}</p>
+          <p class="thanos-goal" data-tip="O plano do Titã Louco">${escapeHtml(THANOS.goal)}</p>
+          <ul class="thanos-facts">
+            ${THANOS.facts.map((f) => `<li data-tip="Fato marcante do Thanos no MCU — com minutagem da cena"><span>${escapeHtml(f.icon)}</span> ${escapeHtml(f.text)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>`;
+  }
+  const grid = document.getElementById("villain-grid");
+  if (!grid) return;
+  grid.innerHTML = VILLAINS.map(
+    (v, i) => `
+    <article class="villain-card reveal" data-tip="Vilão do multiverso — ${escapeHtml(v.film)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="villain-img" data-tip="Cena real do trailer oficial do filme">
+        <img src="${escapeHtml(v.img)}" alt="Cena de ${escapeHtml(v.name)} no trailer oficial" loading="lazy" />
+      </div>
+      <div class="villain-body">
+        <h3>${escapeHtml(v.name)}</h3>
+        <span class="villain-alias" data-tip="Codinome ou identidade secreta">${escapeHtml(v.alias)}</span>
+        <span class="villain-film" data-tip="Filme(s) onde o vilão aparece">🎬 ${escapeHtml(v.film)}</span>
+        <p>${escapeHtml(v.desc)}</p>
+      </div>
+    </article>`
   ).join("");
 }
 
@@ -812,6 +852,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCuriosities();
   renderComics();
   renderSpiderVerse();
+  renderVillains();
   renderCommunities();
   renderCameos();
   animateCounters();

@@ -1562,11 +1562,44 @@ const STAN_LEE = {
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
 
-/* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
-   Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
+/* ---------- VILÕES DO MULTIVERSO ----------
+   Thanos em destaque + galeria dos grandes vilões.
+   img: frame real do trailer oficial do filme do vilão.
 --------------------------------------------------------- */
 const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
 
+const THANOS = {
+  name: "Thanos",
+  alias: "O Titã Louco",
+  img: YT("6ZfuNTqbHE8", "hqdefault"),
+  firstAppearance: "Iron Man #55 (HQ, 1973) — no cinema, no pós-créditos de Os Vingadores (2012)",
+  goal: "Equilibrar o universo apagando metade de toda a vida com as 6 Joias do Infinito reunidas na Manopla.",
+  quote: "\"Eu sou... inevitável.\"",
+  facts: [
+    { icon: "💎", text: "Caçou as 6 Joias do Infinito por 6 anos de filmes — da cena pós-créditos de Os Vingadores até Guerra Infinita." },
+    { icon: "🫰", text: "O Estalo: em Guerra Infinita (~2:04:00), apaga metade do universo em Wakanda — a cena mais chocante do cinema de heróis." },
+    { icon: "🪓", text: "Em Ultimato (~0:10:00), os Vingadores encontram o Thanos aposentado no Jardim — e Thor 'foi para a cabeça'." },
+    { icon: "⚔️", text: "O Thanos de 2014 volta em Ultimato e quebra o escudo do Capitão América golpe a golpe (~2:08:00)." },
+    { icon: "🧤", text: "Só é derrotado quando Tony Stark rouba as Joias e estala os dedos: \"Eu sou o Homem de Ferro\" (~2:40:00)." },
+  ],
+};
+
+const VILLAINS = [
+  { name: "Loki", alias: "O Deus da Mentira", film: "Thor (2011) · Os Vingadores (2012)", img: YT("JOddp-nlNvQ", "hq1"), desc: "O vilão que o público amou mais que o herói: invadiu Nova York com um exército Chitauri, morreu, voltou e virou protagonista da própria série — e, no fim, o Deus das Histórias que segura o multiverso." },
+  { name: "Duende Verde", alias: "Norman Osborn", film: "Homem-Aranha (2002) · Sem Volta para Casa (2021)", img: YT("JfVOs4VSpmA", "hq3"), desc: "O arqui-inimigo do Miranha: matou a Gwen Stacy nas HQs, atravessou universos em Sem Volta para Casa e destruiu a vida do Peter com um sorriso — Willem Dafoe, lendário duas vezes." },
+  { name: "Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "hq1"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
+  { name: "Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "hq2"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
+  { name: "Kang, o Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "hq1"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
+  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: YT("18QQWa5MEcs", "hq3"), desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
+  { name: "Mysterio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "hq1"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
+  { name: "Doutor Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "hq1"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
+  { name: "Venom", alias: "Eddie Brock + simbionte", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "hq1"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
+  { name: "Abutre", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "hq2"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
+];
+
+/* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
+   Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
+--------------------------------------------------------- */
 const COMMUNITIES = [
   {
     name: "r/MarvelStudios",
@@ -1719,5 +1752,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS };
 })();

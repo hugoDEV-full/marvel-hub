@@ -257,6 +257,17 @@ test("comunidades de fãs têm nome, plataforma, escopo, link e descrição", ()
   }
 });
 
+test("Thanos em destaque e vilões completos com imagem", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.THANOS.name === "Thanos" && d.THANOS.facts.length >= 5, "Thanos incompleto");
+  assert.ok(d.THANOS.img.includes("i.ytimg.com"), "Thanos sem imagem");
+  assert.ok(d.VILLAINS.length >= 10, "poucos vilões catalogados");
+  for (const v of d.VILLAINS) {
+    assert.ok(v.name && v.alias && v.film && v.desc, `vilão incompleto: ${v.name}`);
+    assert.ok(v.img && v.img.includes("i.ytimg.com"), `vilão sem imagem: ${v.name}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

@@ -182,6 +182,13 @@ async function main() {
     assert.ok(cards.every((a) => a.target === "_blank" && a.rel.includes("noopener")), "link externo sem noopener");
   });
 
+  test("seção de vilões renderiza Thanos em destaque + galeria", () => {
+    assert.ok($("#thanos-spotlight .thanos-card"), "card do Thanos ausente");
+    assert.ok($$("#thanos-spotlight .thanos-facts li").length >= 5, "fatos do Thanos ausentes");
+    assert.ok($$("#villain-grid .villain-card").length >= 10, "vilões insuficientes");
+    assert.ok($("#villain-grid .villain-card").textContent.length > 0);
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");
