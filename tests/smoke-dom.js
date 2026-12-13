@@ -242,6 +242,17 @@ async function main() {
     window.eval("closeModal()");
   });
 
+  test("tiras de personagens espalhadas renderizam em várias seções", () => {
+    const strips = $$(".char-strip");
+    assert.ok(strips.length >= 5, `poucas tiras: ${strips.length}`);
+    for (const id of ["top", "noticias", "timeline", "curiosidades", "cadastro"]) {
+      assert.ok($(`#${id} .char-strip`), `tira ausente na seção #${id}`);
+    }
+    assert.ok($$("#top .strip-card").length >= 4, "hero sem cards de personagem");
+    assert.ok($("#top .strip-card img").src.includes("i.ytimg.com"), "card sem imagem real");
+    assert.ok($$(".strip-card .character-tag").length >= strips.length, "cards sem selo de alinhamento");
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {

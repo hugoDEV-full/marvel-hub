@@ -318,6 +318,26 @@ test("personagens têm arco completo (começo/meio/fim), multiverso e imagem HD"
   }
 });
 
+test("tiras de personagens espalhadas: seções válidas e nomes resolvíveis", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(Array.isArray(d.CHAR_STRIPS) && d.CHAR_STRIPS.length >= 5, "poucas tiras de personagens");
+  const sections = d.CHAR_STRIPS.map((s) => s.section);
+  assert.ok(new Set(sections).size === sections.length, "seção com tira duplicada");
+  for (const must of ["top", "timeline", "noticias"]) {
+    assert.ok(sections.includes(must), `tira obrigatória ausente na seção: ${must}`);
+  }
+  for (const strip of d.CHAR_STRIPS) {
+    assert.ok(strip.title && strip.tip, `tira sem título/tooltip: ${strip.section}`);
+    for (const n of strip.names) {
+      const c =
+        d.CHARACTERS.find((x) => x.name === n) ||
+        d.SPIDER_PEOPLE.find((x) => x.name === n);
+      assert.ok(c, `nome não resolvido na tira ${strip.section}: ${n}`);
+      assert.ok(c.img, `personagem sem imagem na tira ${strip.section}: ${n}`);
+    }
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

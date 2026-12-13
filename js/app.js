@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -488,6 +488,60 @@ function renderCharacters() {
   ).join("");
 }
 
+/* ============================================================
+   2j. TIRAS DE PERSONAGENS — Thanos, Doom, Aranhas e X-Men
+       espalhados por várias seções, com link para a história
+   ============================================================ */
+function resolveStripChar(name) {
+  return (
+    CHARACTERS.find((c) => c.name === name) ||
+    SPIDER_PEOPLE.find((s) => s.name === name) ||
+    null
+  );
+}
+
+function renderCharStrips() {
+  if (!Array.isArray(CHAR_STRIPS)) return;
+  CHAR_STRIPS.forEach((strip, si) => {
+    const sec = document.getElementById(strip.section);
+    if (!sec) return;
+    const container = sec.querySelector(".container") || sec;
+    if (container.querySelector(".char-strip")) return; // não duplicar em re-render
+
+    const cards = strip.names
+      .map(resolveStripChar)
+      .filter((c) => c && c.img)
+      .map((c, i) => {
+        const tag = c.tag || "Aranhaverso";
+        const tagClass =
+          tag === "Vilão" ? "villain" : tag === "Anti-herói" ? "anti" : tag === "Vilão redimido" ? "redeemed" : "";
+        return `
+        <a href="#personagens" class="strip-card reveal" style="transition-delay:${Math.min(i * 70, 350)}ms"
+           data-tip="${escapeHtml(c.name)} — ${escapeHtml(c.alias)}. Clique para ver a história completa (começo, meio, fim e multiverso)">
+          <img src="${escapeHtml(c.img)}" alt="Cena de ${escapeHtml(c.name)}" loading="lazy" />
+          <div class="strip-card-info">
+            <b>${escapeHtml(c.name)}</b>
+            <span>${escapeHtml(c.alias)}</span>
+          </div>
+          <span class="character-tag ${tagClass}" data-tip="Alinhamento do personagem">${escapeHtml(tag)}</span>
+        </a>`;
+      })
+      .join("");
+    if (!cards) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "char-strip";
+    wrap.innerHTML = `
+      <div class="strip-head reveal" data-tip="${escapeHtml(strip.tip)}">
+        <span class="strip-web" aria-hidden="true">🕸</span>
+        <h3>${escapeHtml(strip.title)}</h3>
+        <span class="strip-hint">arraste para o lado →</span>
+      </div>
+      <div class="strip-track" data-tip="Galeria de personagens — role na horizontal">${cards}</div>`;
+    container.appendChild(wrap);
+  });
+}
+
 /* Atalho da seção Aranhaverso: filtra o mapa de filmes */
 function filterSpiderverse(e) {
   if (e) e.preventDefault();
@@ -961,6 +1015,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderVillains();
   renderVillainCases();
   renderCharacters();
+  renderCharStrips();
   renderCommunities();
   renderCameos();
   animateCounters();

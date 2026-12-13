@@ -2071,5 +2071,49 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS };
+/* ---------- TIRAS DE PERSONAGENS ESPALHADAS PELO SITE ----------
+   Cada tira é injetada no fim de uma seção. Os nomes são resolvidos
+   primeiro em CHARACTERS e depois em SPIDER_PEOPLE (ambos com imagem
+   verificada). Assim Thanos, Doom, Aranhas e X-Men aparecem do hero
+   ao cadastro, não só na seção de personagens. */
+const CHAR_STRIPS = [
+  {
+    section: "top",
+    title: "Os titãs do multiverso",
+    tip: "Os maiores nomes do portal: o Titã Louco, o Doutor Destino e os dois Aranhas — clique em qualquer card para ver a história completa",
+    names: ["Thanos", "Victor Von Doom", "Peter Parker", "Miles Morales"],
+  },
+  {
+    section: "noticias",
+    title: "Os Homens-Aranha em destaque",
+    tip: "As versões do Aranha espalhadas pelo multiverso — cada uma com universo, poderes e estilo próprios",
+    names: ["Peter Parker", "Miles Morales", "Gwen Stacy", "Miguel O'Hara", "Hobie Brown"],
+  },
+  {
+    section: "timeline",
+    title: "Os mutantes do universo X-Men",
+    tip: "Wolverine, Professor X, Magneto e Deadpool: a saga mutante que agora faz parte do MCU",
+    names: ["Logan", "Charles Xavier", "Erik Lehnsherr", "Wade Wilson"],
+  },
+  {
+    section: "series",
+    title: "Os donos das séries",
+    tip: "Os personagens que ganharam séries próprias no Disney+ e expandiram o multiverso",
+    names: ["Wanda Maximoff", "Loki", "Stephen Strange", "Peter Quill"],
+  },
+  {
+    section: "curiosidades",
+    title: "Os Vingadores originais",
+    tip: "O quarteto que segurou a Saga do Infinito — cada um com começo, meio e fim catalogados na aba Personagens",
+    names: ["Tony Stark", "Steve Rogers", "Thor", "Natasha Romanoff"],
+  },
+  {
+    section: "cadastro",
+    title: "Escolha seu lado antes de se alistar",
+    tip: "Herói, anti-herói ou vilão: no cadastro você escolhe seu time do multiverso",
+    names: ["T'Challa", "Eddie Brock", "Thanos", "Victor Von Doom"],
+  },
+];
+
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS };
 })();

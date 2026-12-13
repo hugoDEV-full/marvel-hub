@@ -1986,3 +1986,82 @@ footer.site {
 }
 .arc-multiverse b { font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: #7db8ff; }
 .arc-multiverse p { color: var(--text-dim); font-size: 0.86rem; line-height: 1.5; margin-top: 4px; }
+
+/* ============================================================
+   TIRAS DE PERSONAGENS (espalhadas pelas seções)
+   ============================================================ */
+.char-strip {
+  margin-top: 56px;
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 28px;
+}
+.strip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.strip-head .strip-web { font-size: 1.3rem; }
+.strip-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.strip-hint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.strip-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) transparent;
+}
+.strip-track::-webkit-scrollbar { height: 6px; }
+.strip-track::-webkit-scrollbar-thumb { background: var(--red); border-radius: 999px; }
+.strip-card {
+  position: relative;
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.strip-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(230, 36, 41, 0.6);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.strip-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.strip-card-info {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.strip-card-info b { font-size: 0.92rem; color: var(--text); }
+.strip-card-info span { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 0.4px; }
+.strip-card .character-tag { top: 8px; right: 8px; font-size: 0.62rem; padding: 3px 9px; }
+
+/* No hero a tira precisa respiro extra sobre o fundo escuro */
+.hero .char-strip { margin-top: 40px; }
+
+@media (max-width: 640px) {
+  .strip-card { flex-basis: 170px; }
+  .strip-hint { display: none; }
+}
