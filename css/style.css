@@ -1804,3 +1804,45 @@ footer.site {
 .villain-alias { display: block; font-size: 0.8rem; color: #b07fd4; font-weight: 700; letter-spacing: 0.5px; margin: 2px 0 4px; }
 .villain-film { display: block; font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
 .villain-body p { color: var(--text-dim); font-size: 0.92rem; }
+
+/* ---------- Frase épica rotativa no hero ---------- */
+.epic-quote {
+  margin: 26px 0 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--red, #e62429);
+  background: rgba(230, 36, 41, 0.07);
+  border-radius: 0 14px 14px 0;
+  max-width: 520px;
+}
+.epic-quote p {
+  font-family: var(--font-comic);
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  line-height: 1.35;
+}
+.epic-quote footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.epic-quote footer span { font-size: 0.8rem; color: var(--text-dim); font-weight: 700; }
+.quote-voice {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.quote-voice:hover { border-color: var(--red); background: rgba(230, 36, 41, 0.15); }
+.quote-in { animation: quoteIn 0.6s cubic-bezier(0.2, 1, 0.3, 1); }
+@keyframes quoteIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}

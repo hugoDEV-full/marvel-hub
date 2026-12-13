@@ -1597,6 +1597,29 @@ const VILLAINS = [
   { name: "Abutre", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "hq2"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
 ];
 
+/* ---------- FRASES ÉPICAS (rotativas a cada visita) ----------
+   Uma frase aleatória aparece no hero a cada recarga, com botão
+   de voz (speechSynthesis — o navegador lê em voz alta).
+--------------------------------------------------------- */
+const EPIC_QUOTES = [
+  { quote: "Eu sou o Homem de Ferro.", who: "Tony Stark", film: "Homem de Ferro (2008)", time: "~1:57:00" },
+  { quote: "Eu sou... inevitável.", who: "Thanos", film: "Vingadores: Ultimato (2019)", time: "~2:40:00" },
+  { quote: "E eu sou... o Homem de Ferro.", who: "Tony Stark, antes do estalo final", film: "Vingadores: Ultimato (2019)", time: "~2:41:00" },
+  { quote: "Vingadores... avante.", who: "Capitão América", film: "Vingadores: Ultimato (2019)", time: "~2:15:00" },
+  { quote: "Com grandes poderes vêm grandes responsabilidades.", who: "Tio Ben", film: "Homem-Aranha (2002)", time: "~1:35:00" },
+  { quote: "Eu posso fazer isso o dia inteiro.", who: "Steve Rogers", film: "Capitão América: Guerra Civil (2016)", time: "~2:12:00" },
+  { quote: "Wakanda para sempre!", who: "T'Challa", film: "Pantera Negra (2018)", time: "~1:05:00" },
+  { quote: "Nós somos os Guardiões da Galáxia.", who: "Peter Quill", film: "Guardiões da Galáxia (2014)", time: "~1:45:00" },
+  { quote: "Dormammu, eu vim negociar.", who: "Doutor Estranho", film: "Doutor Estranho (2016)", time: "~1:40:00" },
+  { quote: "Você me conhece. Eu sou o Peter Parker.", who: "Peter Parker", film: "Homem-Aranha: Sem Volta para Casa (2021)", time: "~1:52:00" },
+  { quote: "À sua esquerda.", who: "Sam Wilson / o retorno dos heróis", film: "Vingadores: Ultimato (2019)", time: "~2:12:00" },
+  { quote: "Puny god... (deus fraco)", who: "Hulk, despedaçando o Loki", film: "Os Vingadores (2012)", time: "~1:55:00" },
+  { quote: "Eu sou Groot.", who: "Groot", film: "Guardiões da Galáxia (2014)", time: "~1:44:00" },
+  { quote: "O sol está se pondo de verdade agora.", who: "Natasha e Bruce", film: "Vingadores: Era de Ultron (2015)", time: "~1:12:00" },
+  { quote: "Qualquer um pode vestir a máscara.", who: "Miles Morales", film: "Homem-Aranha no Aranhaverso (2018)", time: "~1:40:00" },
+  { quote: "Excelsior!", who: "Stan Lee", film: "O lema eterno da lenda", time: "1922 — 2018" },
+];
+
 /* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
    Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
 --------------------------------------------------------- */
@@ -1752,5 +1775,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES };
 })();

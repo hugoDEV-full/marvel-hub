@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/style.css?v=15" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e62429'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -78,6 +78,16 @@
             <a href="#timeline" class="btn btn-primary" data-tip="Vai direto para o mapa com os 51 filmes do multiverso"><span>⚡ Explorar o mapa</span></a>
             <a href="#cadastro" class="btn btn-ghost" data-tip="Cadastro rápido: nome, e-mail e herói favorito — dados ficam no seu navegador"><span>Receber novidades</span></a>
           </div>
+
+          <!-- Frase épica rotativa: muda a cada recarga, com botão de voz -->
+          <blockquote class="epic-quote" id="epic-quote" data-tip="Frase icônica sorteada a cada visita — clique no alto-falante para OUVIR a frase">
+            <p id="epic-quote-text"></p>
+            <footer>
+              <span id="epic-quote-who"></span>
+              <button type="button" class="quote-voice" id="quote-voice" data-tip="Ouvir a frase lida em voz alta pelo navegador" aria-label="Ouvir a frase">🔊 ouvir</button>
+              <button type="button" class="quote-voice" id="quote-next" data-tip="Sortear outra frase épica" aria-label="Outra frase">🎲 outra</button>
+            </footer>
+          </blockquote>
         </div>
 
         <div class="hero-visual">
@@ -471,9 +481,9 @@
     <button class="btn btn-primary" id="welcome-ok"><span>Bora explorar</span></button>
   </div>
 
-  <script src="js/lib.js?v=14"></script>
-  <script src="js/data.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/lib.js?v=15"></script>
+  <script src="js/data.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 
   <!-- Vigia de carregamento: se em 4s o mapa de filmes estiver vazio,
        algo bloqueou o JS — mostra instruções em vez de site vazio. -->

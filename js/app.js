@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -433,6 +433,42 @@ function filterSpiderverse(e) {
 window.filterSpiderverse = filterSpiderverse;
 
 /* ============================================================
+   2g. FRASES ÉPICAS — sorteio a cada visita + voz do navegador
+   ============================================================ */
+function setupEpicQuote() {
+  const box = document.getElementById("epic-quote");
+  if (!box || !EPIC_QUOTES.length) return;
+  const textEl = document.getElementById("epic-quote-text");
+  const whoEl = document.getElementById("epic-quote-who");
+  let current = null;
+
+  const draw = () => {
+    let next;
+    do {
+      next = EPIC_QUOTES[Math.floor(Math.random() * EPIC_QUOTES.length)];
+    } while (EPIC_QUOTES.length > 1 && next === current);
+    current = next;
+    box.classList.remove("quote-in");
+    void box.offsetWidth; // reinicia a animação CSS
+    box.classList.add("quote-in");
+    textEl.textContent = `“${current.quote}”`;
+    whoEl.textContent = `${current.who} — ${current.film} (${current.time})`;
+  };
+
+  document.getElementById("quote-next").addEventListener("click", draw);
+  document.getElementById("quote-voice").addEventListener("click", () => {
+    if (!("speechSynthesis" in window) || !current) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(current.quote);
+    u.lang = "pt-BR";
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  });
+
+  draw();
+}
+
+/* ============================================================
    3. MODAL — momentos épicos + cameo
    ============================================================ */
 const overlay = document.getElementById("modal-overlay");
@@ -573,11 +609,6 @@ function renderCameos() {
 
 function animateCounters() {
   const totalCameos = MOVIES.filter((m) => m.cameo).length;
-  const counterEl = document.getElementById("cameo-count");
-  const statFilms = document.getElementById("stat-films");
-  const statCameos = document.getElementById("stat-cameos");
-  const statMoments = document.getElementById("stat-moments");
-  const statUniverses = document.getElementById("stat-universes");
   const totalMoments = MOVIES.reduce((acc, m) => acc + m.moments.length, 0);
   const totalUniverses = new Set(MOVIES.map((m) => m.universe)).size;
 
@@ -595,20 +626,35 @@ function animateCounters() {
     requestAnimationFrame(step);
   };
 
+  // Cada contador anima quando ELE aparece na tela (antes, só o
+  // cameo-count era observado — os stats do hero ficavam em 0).
+  const targets = [
+    ["cameo-count", totalCameos],
+    ["stat-films", MOVIES.length],
+    ["stat-cameos", totalCameos],
+    ["stat-moments", totalMoments],
+    ["stat-universes", totalUniverses],
+  ];
   const io = new IntersectionObserver(
     (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        animate(counterEl, totalCameos);
-        animate(statFilms, MOVIES.length);
-        animate(statCameos, totalCameos);
-        animate(statMoments, totalMoments);
-        animate(statUniverses, totalUniverses);
-        io.disconnect();
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        io.unobserve(el);
+        animate(el, Number(el.dataset.target));
       }
     },
     { threshold: 0.3 }
   );
-  io.observe(counterEl || statFilms);
+  for (const [id, value] of targets) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.dataset.target = value;
+    // valor final já fica no lugar: se o observer não disparar
+    // (aba em segundo plano etc.), o número nunca fica em 0
+    el.textContent = value;
+    io.observe(el);
+  }
 }
 
 /* ============================================================
@@ -856,6 +902,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCommunities();
   renderCameos();
   animateCounters();
+  setupEpicQuote();
   setupForm();
   setupUnsubscribe();
   setupNav();

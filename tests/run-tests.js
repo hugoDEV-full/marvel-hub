@@ -268,6 +268,14 @@ test("Thanos em destaque e vilões completos com imagem", () => {
   }
 });
 
+test("frases épicas têm citação, autor, filme e minutagem", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.EPIC_QUOTES.length >= 12, "poucas frases épicas");
+  for (const q of d.EPIC_QUOTES) {
+    assert.ok(q.quote && q.who && q.film && q.time, `frase incompleta: ${q.quote}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

@@ -189,6 +189,22 @@ async function main() {
     assert.ok($("#villain-grid .villain-card").textContent.length > 0);
   });
 
+  test("contadores do hero mostram os valores reais (nunca 0)", () => {
+    assert.equal($("#stat-films").textContent, "51");
+    assert.ok(Number($("#stat-moments").textContent) > 150, "momentos zerados");
+    assert.ok(Number($("#stat-cameos").textContent) > 30, "cameos zerados");
+    assert.ok(Number($("#stat-universes").textContent) >= 4, "universos zerados");
+  });
+
+  test("frase épica sorteada aparece no hero e troca ao clicar", () => {
+    const first = $("#epic-quote-text").textContent;
+    assert.ok(first.length > 5, "frase épica vazia");
+    assert.ok($("#epic-quote-who").textContent.includes("—"), "autor/filme ausente");
+    const btn = $("#quote-next");
+    for (let i = 0; i < 10 && $("#epic-quote-text").textContent === first; i++) btn.click();
+    assert.notEqual($("#epic-quote-text").textContent, first, "frase não trocou após 10 cliques");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");
