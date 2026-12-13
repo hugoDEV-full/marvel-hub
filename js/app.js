@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -323,6 +323,39 @@ function renderComics() {
     </article>`
   ).join("");
 }
+
+/* ============================================================
+   2d. ARANHAVERSO — os Aranhas de cada universo
+   ============================================================ */
+function renderSpiderVerse() {
+  const grid = document.getElementById("spider-grid");
+  if (!grid) return;
+  grid.innerHTML = SPIDER_PEOPLE.map(
+    (s, i) => `
+    <article class="spider-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="spider-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+        <span class="spider-symbol">${escapeHtml(s.symbol)}</span>
+      </div>
+      <div class="spider-body-card">
+        <h3>${escapeHtml(s.name)}</h3>
+        <span class="spider-alias">${escapeHtml(s.alias)}</span>
+        <p>${escapeHtml(s.desc)}</p>
+      </div>
+    </article>`
+  ).join("");
+}
+
+/* Atalho da seção Aranhaverso: filtra o mapa de filmes */
+function filterSpiderverse(e) {
+  if (e) e.preventDefault();
+  activeUniverse = "ARANHAVERSO";
+  document.querySelectorAll("#phase-filters .chip").forEach((c) => {
+    c.classList.toggle("active", c.dataset.universe === "ARANHAVERSO");
+  });
+  renderTimeline();
+  document.getElementById("timeline").scrollIntoView({ behavior: "smooth" });
+}
+window.filterSpiderverse = filterSpiderverse;
 
 /* ============================================================
    3. MODAL — momentos épicos + cameo
@@ -695,6 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSeries();
   renderCuriosities();
   renderComics();
+  renderSpiderVerse();
   renderCameos();
   animateCounters();
   setupForm();

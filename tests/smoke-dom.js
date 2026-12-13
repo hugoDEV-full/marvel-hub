@@ -109,6 +109,16 @@ async function main() {
     assert.equal($$("#comics-strip .comic-card").length, 6);
   });
 
+  test("aranhaverso renderiza os 8 Aranhas", () => {
+    assert.equal($$("#spider-grid .spider-card").length, 8);
+  });
+
+  test("atalho do aranhaverso filtra o mapa para os 7 filmes do universo", () => {
+    window.eval("filterSpiderverse(null)");
+    assert.equal($$("#timeline-track .movie-card").length, 7);
+    [...$$("#phase-filters .chip")].find((c) => c.dataset.universe === "all").click();
+  });
+
   test("filtros de universo renderizam 5 opções", () => {
     assert.equal($$("#phase-filters .chip").length, 5);
   });

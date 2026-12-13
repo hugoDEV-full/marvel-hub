@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e62429'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -44,6 +44,7 @@
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#aranha">Aranhaverso</a></li>
         <li><a href="#timeline">Mapa de Filmes</a></li>
         <li><a href="#series">Séries</a></li>
         <li><a href="#curiosidades">Curiosidades</a></li>
@@ -60,15 +61,16 @@
     <div class="container">
       <div class="hero-inner">
         <div>
-          <span class="hero-kicker">✦ O portal definitivo dos fãs</span>
+          <span class="hero-kicker">🕷 O portal definitivo do Aranha e do multiverso</span>
           <h1 class="hero-title">
-            <span class="line"><span>UNIVERSO</span></span>
+            <span class="line"><span>TODO O</span></span>
+            <span class="line"><span>ARANHAVERSO</span></span>
             <span class="line"><span>MARVEL</span></span>
-            <span class="line"><span>SEM LIMITES</span></span>
           </h1>
           <p class="hero-desc">
-            Notícias fresquinhas, o mapa completo dos filmes com os momentos mais épicos
-            e o radar de todos os cameos do Stan Lee — tudo em um só lugar, feito de fã para fã.
+            Do Peter Parker clássico ao Miles Morales: filmes, séries, momentos épicos,
+            cameos do Stan Lee e as HQs que começaram tudo — com grandes poderes,
+            vem um grande portal.
           </p>
           <div class="hero-actions">
             <a href="#timeline" class="btn btn-primary"><span>⚡ Explorar o mapa</span></a>
@@ -78,7 +80,43 @@
 
         <div class="hero-visual">
           <div class="hero-glow"></div>
-          <div class="shield" aria-hidden="true"></div>
+          <!-- Emblema do Aranha desenhado em SVG original -->
+          <div class="spider-emblem" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="emblem-svg">
+              <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(230,36,41,0.5)" stroke-width="2"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+              <circle cx="100" cy="100" r="46" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <g stroke="rgba(255,255,255,0.35)" stroke-width="1">
+                <line x1="100" y1="8" x2="100" y2="192"/><line x1="8" y1="100" x2="192" y2="100"/>
+                <line x1="35" y1="35" x2="165" y2="165"/><line x1="165" y1="35" x2="35" y2="165"/>
+              </g>
+              <g class="spider-body">
+                <ellipse cx="100" cy="108" rx="16" ry="24" fill="#e62429"/>
+                <circle cx="100" cy="80" r="10" fill="#e62429"/>
+                <g stroke="#e62429" stroke-width="5" stroke-linecap="round" fill="none">
+                  <path d="M90 76 Q66 60 58 34"/><path d="M110 76 Q134 60 142 34"/>
+                  <path d="M86 92 Q58 88 44 66"/><path d="M114 92 Q142 88 156 66"/>
+                  <path d="M86 112 Q56 118 44 142"/><path d="M114 112 Q144 118 156 142"/>
+                  <path d="M92 128 Q74 148 72 172"/><path d="M108 128 Q126 148 128 172"/>
+                </g>
+                <circle cx="96" cy="78" r="2.6" fill="#fff"/><circle cx="104" cy="78" r="2.6" fill="#fff"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Aranha descendo pela teia -->
+          <div class="hanging-spider" aria-hidden="true">
+            <div class="thread"></div>
+            <svg viewBox="0 0 60 60" class="mini-spider">
+              <ellipse cx="30" cy="34" rx="9" ry="13" fill="#0d0d0d"/>
+              <circle cx="30" cy="19" r="6" fill="#0d0d0d"/>
+              <g stroke="#0d0d0d" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M24 18 Q12 10 8 2"/><path d="M36 18 Q48 10 52 2"/>
+                <path d="M22 28 Q8 26 2 14"/><path d="M38 28 Q52 26 58 14"/>
+                <path d="M22 38 Q8 42 4 54"/><path d="M38 38 Q52 42 56 54"/>
+                <path d="M26 45 Q18 54 18 58"/><path d="M34 45 Q42 54 42 58"/>
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -178,6 +216,20 @@
         <input type="search" id="movie-search" class="search-input" placeholder="Buscar filme… ex: Aranha, Logan, Thor" aria-label="Buscar filme" data-tip="Digite qualquer parte do título e o mapa filtra na hora" />
       </div>
       <div class="timeline-track" id="timeline-track"></div>
+    </div>
+  </section>
+
+  <!-- ============ ARANHAVERSO ============ -->
+  <section class="section section-spider" id="aranha">
+    <div class="container">
+      <span class="section-tag">Em qualquer universo</span>
+      <h2 class="section-title">Os <span class="accent">Aranhas</span> do multiverso</h2>
+      <p class="section-sub">
+        "Qualquer um pode usar a máscara." Cada universo tem o seu — conheça os Aranhas
+        que atravessam dimensões nos filmes, nas séries animadas e nos quadrinhos.
+      </p>
+      <div class="spider-grid" id="spider-grid"></div>
+      <p class="spider-cta reveal">Quer ver todos os filmes do Aranha em ordem? <a href="#timeline" onclick="filterSpiderverse(event)">Abrir o mapa filtrado pelo Aranhaverso ↓</a></p>
     </div>
   </section>
 
@@ -385,9 +437,9 @@
     <button class="btn btn-primary" id="welcome-ok"><span>Bora explorar</span></button>
   </div>
 
-  <script src="js/lib.js?v=5"></script>
-  <script src="js/data.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/lib.js?v=6"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 
   <!-- Vigia de carregamento: se em 4s o mapa de filmes estiver vazio,
        algo bloqueou o JS — mostra instruções em vez de site vazio. -->

@@ -1288,6 +1288,66 @@ const COMICS = [
   },
 ];
 
+/* ---------- OS ARANHAS DO MULTIVERSO ---------- */
+const SPIDER_PEOPLE = [
+  {
+    name: "Peter Parker",
+    alias: "O Homem-Aranha original",
+    gradient: ["#8e1616", "#1f4e9c"],
+    symbol: "🕷",
+    desc: "Queens, 1962: o estudante picado por uma aranha radioativa que aprendeu na dor que grandes poderes cobram grandes responsabilidades.",
+  },
+  {
+    name: "Miles Morales",
+    alias: "O Aranha do Brooklyn",
+    gradient: ["#0d0d0d", "#e62429"],
+    symbol: "⚡",
+    desc: "Herdeiro do manto no universo Ultimate e protagonista do Aranhaverso animado — com veneno de choque e camuflagem que o Peter nunca teve.",
+  },
+  {
+    name: "Gwen Stacy",
+    alias: "Spider-Gwen / Ghost-Spider",
+    gradient: ["#e8e8f0", "#c94bc9"],
+    symbol: "🥁",
+    desc: "Na Terra-65, foi ela quem levou a picada. Baterista, bailarina e a Aranha mais estilosa do multiverso.",
+  },
+  {
+    name: "Peter B. Parker",
+    alias: "O Aranha veterano",
+    gradient: ["#5c1a1a", "#3d3d3d"],
+    symbol: "🍕",
+    desc: "Vinte anos de teia, uma separação e uma pizza no bolso: o mentor improvável que o Miles precisava.",
+  },
+  {
+    name: "Miguel O'Hara",
+    alias: "Homem-Aranha 2099",
+    gradient: ["#1a2e3d", "#e62429"],
+    symbol: "◮",
+    desc: "O Aranha do futuro: garras, presas e a missão de proteger a linha do tempo — custe o que custar para cada universo.",
+  },
+  {
+    name: "Spider-Man Noir",
+    alias: "O detetive das sombras",
+    gradient: ["#0d0d0d", "#4a4a5a"],
+    symbol: "🔍",
+    desc: "Nova York, 1933: trench coat, revólver e sombras. O Aranha em preto e branco de um mundo sem cores.",
+  },
+  {
+    name: "Peni Parker",
+    alias: "Piloto do SP//dr",
+    gradient: ["#1f4e9c", "#e62429"],
+    symbol: "🤖",
+    desc: "Uma garota, uma aranha psíquica e um robô gigante: a dupla mecha mais fofa do multiverso, direto de uma Nova York futurista.",
+  },
+  {
+    name: "Hobie Brown",
+    alias: "Spider-Punk",
+    gradient: ["#e62429", "#f1c40f"],
+    symbol: "🎸",
+    desc: "Anarquia, colagem rasgada e guitarra alta: o Aranha que derruba regimes e não segue roteiro de ninguém.",
+  },
+];
+
 /* ---------- ESTATÍSTICAS ---------- */
 const STAN_LEE = {
   name: "Stan Lee",
@@ -1314,5 +1374,5 @@ const FEATURED = [
   "amazing-spiderman",
 ];
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE };
 })();

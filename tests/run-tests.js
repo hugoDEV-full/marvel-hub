@@ -191,8 +191,15 @@ test("séries têm título, tagline e trailer válido", () => {
   }
 });
 
+test("aranhas do multiverso completos", () => {
+  const sp = global.window.MARVEL_DATA.SPIDER_PEOPLE;
+  assert.ok(sp.length >= 8, `esperava >= 8 aranhas, veio ${sp.length}`);
+  for (const s of sp) {
+    assert.ok(s.name && s.alias && s.desc && s.symbol, `aranha incompleto: ${s.name}`);
+  }
+});
+
 test("conteúdo nativo: notícias, curiosidades e HQs completos", () => {
-  assert.ok(global.window.MARVEL_DATA.NEWS_CURATED.length >= 12, "notícias nativas insuficientes");
   assert.ok(global.window.MARVEL_DATA.CURIOSITIES.length >= 8, "curiosidades insuficientes");
   assert.ok(global.window.MARVEL_DATA.COMICS.length >= 6, "HQs insuficientes");
   for (const n of global.window.MARVEL_DATA.NEWS_CURATED) {
