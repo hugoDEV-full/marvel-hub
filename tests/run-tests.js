@@ -158,12 +158,19 @@ test("ids de filmes são únicos", () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test("todo filme tem momentos épicos", () => {
+test("todo momento tem minutagem E localização da cena", () => {
   for (const m of MOVIES) {
     assert.ok(Array.isArray(m.moments) && m.moments.length > 0, `sem momentos: ${m.id}`);
     for (const mo of m.moments) {
       assert.ok(mo.time && mo.title && mo.desc, `momento incompleto em ${m.id}`);
+      assert.ok(mo.where && mo.where.length > 3, `momento sem localização em ${m.id}: ${mo.title}`);
     }
+  }
+});
+
+test("todo cameo tem minutagem E localização", () => {
+  for (const m of MOVIES.filter((x) => x.cameo)) {
+    assert.ok(m.cameo.time && m.cameo.where && m.cameo.desc, `cameo incompleto em ${m.id}`);
   }
 });
 

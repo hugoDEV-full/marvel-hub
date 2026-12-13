@@ -123,6 +123,20 @@ async function main() {
     assert.equal($$("#phase-filters .chip").length, 5);
   });
 
+  test("modal mostra localização da cena e nota de minutagem", () => {
+    window.eval("openModal('endgame', 'moments')");
+    assert.ok($$("#modal-overlay .moment .where").length >= 4, "momentos sem localização");
+    assert.ok($("#modal-overlay .time-note"), "nota de minutagem ausente");
+    assert.ok($("#modal-overlay .stan-box .where"), "cameo sem localização");
+    window.eval("closeModal()");
+  });
+
+  test("cenas marcadas como 'no trailer' aparecem com o selo", () => {
+    window.eval("openModal('avengers', 'moments')");
+    assert.ok($$("#modal-overlay .in-trailer").length >= 1, "selo in-trailer ausente");
+    window.eval("closeModal()");
+  });
+
   test("vigia de JS existe mas fica oculto quando o conteúdo carrega", () => {
     const warn = $("#js-warning");
     assert.ok(warn, "aviso #js-warning ausente do HTML");

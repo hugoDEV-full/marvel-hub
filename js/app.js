@@ -370,15 +370,20 @@ function openModal(id, tab) {
     .map(
       (mo) => `
       <div class="moment">
-        <div class="t">${escapeHtml(mo.time)}</div>
-        <div><h5>${escapeHtml(mo.title)}</h5><p>${escapeHtml(mo.desc)}</p></div>
+        <div class="t">~${escapeHtml(mo.time)}</div>
+        <div>
+          <h5>${escapeHtml(mo.title)}</h5>
+          <span class="where">📍 ${escapeHtml(mo.where)}${mo.inTrailer ? ' &nbsp;·&nbsp; <span class="in-trailer">🎬 aparece no trailer acima</span>' : ""}</span>
+          <p>${escapeHtml(mo.desc)}</p>
+        </div>
       </div>`
     )
     .join("");
 
   const stanHtml = m.cameo
     ? `<div class="stan-box">
-         <h5>★ CAMEO DO STAN LEE — <span class="time">${escapeHtml(m.cameo.time)}</span></h5>
+         <h5>★ CAMEO DO STAN LEE — <span class="time">~${escapeHtml(m.cameo.time)}</span></h5>
+         <span class="where">📍 ${escapeHtml(m.cameo.where)}</span>
          <p>${escapeHtml(m.cameo.desc)}</p>
        </div>`
     : `<div class="stan-box">
@@ -401,6 +406,7 @@ function openModal(id, tab) {
           : ""
       }
       <div class="moments-list">${momentsHtml}</div>
+      <p class="time-note">⏱ Minutagem aproximada: edições de cinema, Blu-ray e streaming variam alguns minutos entre si. Use como guia de maratona.</p>
       ${stanHtml}
     </div>`;
 

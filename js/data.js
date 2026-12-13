@@ -6,14 +6,19 @@
    Escopo isolado em IIFE: scripts clássicos compartilham o
    escopo global no navegador, então cada arquivo protege suas
    próprias declarações e expõe apenas window.MARVEL_DATA.
+
+   MINUTAGEM: os tempos são aproximados (edições de cinema,
+   Blu-ray e streaming variam alguns minutos). Cada momento
+   indica também ONDE a cena acontece e, quando confirmado,
+   se ela aparece no trailer oficial (inTrailer: true).
    ============================================================ */
 (function () {
 "use strict";
 
 /* ---------- CONFIGURAÇÃO DE APIs (opcional) ----------
-   O site tenta buscar notícias reais via API. Se nenhuma chave
-   estiver configurada (ou a API falhar), ele usa a curadoria
-   local em NEWS_FALLBACK.
+   O site renderiza conteúdo nativo imediatamente. Se uma chave
+   estiver configurada (ou a busca ao vivo responder), a seção
+   de notícias é atualizada com as manchetes do momento.
 
    Opção gratuita:
    - TMDB: https://developer.themoviedb.org (lançamentos/busca)
@@ -37,7 +42,8 @@ const UNIVERSES = {
 };
 
 /* ---------- LINHA DO TEMPO / MAPA DE FILMES ----------
-   Timestamps aproximados (h:mm) para facilitar a maratona.
+   time: minutagem aproximada (h:mm) · where: onde a cena acontece
+   inTrailer: a cena aparece no trailer oficial embutido no modal
    phase: número da fase do MCU, ou null fora do MCU.
 --------------------------------------------------------- */
 const MOVIES = [
@@ -52,12 +58,12 @@ const MOVIES = [
     symbol: "I",
     tagline: "O gênio, bilionário, playboy e filantropo que começou tudo.",
     moments: [
-      { time: "0:12", title: "O ataque do comboio", desc: "Tony é capturado após o teste do míssil Jericho — o ferimento que muda tudo." },
-      { time: "0:38", title: "Nascimento do Mark I", desc: "A fuga da caverna com a primeira armadura: o nascimento do Homem de Ferro." },
-      { time: "1:05", title: "Primeiro voo do Mark II", desc: "O teste de voo noturno sobre Malibu, com direito a pouso no carro." },
-      { time: "1:52", title: "\"Eu sou o Homem de Ferro\"", desc: "Tony revela sua identidade ao mundo — a frase que definiu o MCU." },
+      { time: "0:12", where: "Estrada de Kunar, Afeganistão", title: "O ataque do comboio", desc: "Tony é capturado após o teste do míssil Jericho — o ferimento que muda tudo." },
+      { time: "0:38", where: "Caverna dos Dez Anéis", title: "Nascimento do Mark I", desc: "A fuga da caverna com a primeira armadura: o nascimento do Homem de Ferro.", inTrailer: true },
+      { time: "1:05", where: "Céu de Malibu", title: "Primeiro voo do Mark II", desc: "O teste de voo noturno sobre Malibu, com direito a pouso no carro.", inTrailer: true },
+      { time: "1:57", where: "Coletiva de imprensa da Stark Industries", title: "\"Eu sou o Homem de Ferro\"", desc: "Tony revela sua identidade ao mundo — a frase que definiu o MCU." },
     ],
-    cameo: { time: "1:44", desc: "Na festa de gala, Stan Lee aparece de smoking rodeado de modelos e é confundido por Tony com Hugh Hefner." },
+    cameo: { time: "1:44", where: "Gala beneficente na Disney Concert Hall", desc: "Na festa de gala, Stan Lee aparece de smoking rodeado de modelos e é confundido por Tony com Hugh Hefner." },
   },
   {
     id: "hulk",
@@ -70,11 +76,11 @@ const MOVIES = [
     symbol: "H",
     tagline: "Bruce Banner foge do exército enquanto tenta domar o gigante esmeralda.",
     moments: [
-      { time: "0:55", title: "Hulk na fábrica de refrigerantes", desc: "A primeira transformação completa do filme, nas sombras da fábrica." },
-      { time: "1:18", title: "Batalha no campus", desc: "Hulk enfrenta o exército de Blonsky em campo aberto, com os canhões sônicos." },
-      { time: "1:38", title: "Hulk vs. Abominável", desc: "O confronto final nas ruas do Harlem, com o famoso aplauso-trovão." },
+      { time: "0:55", where: "Fábrica de refrigerantes, Rocinha (RJ)", title: "Hulk na fábrica", desc: "A primeira transformação completa do filme, nas sombras da fábrica.", inTrailer: true },
+      { time: "1:18", where: "Campus da Universidade de Culver", title: "Batalha no campus", desc: "Hulk enfrenta o exército de Blonsky em campo aberto, com os canhões sônicos." },
+      { time: "1:38", where: "Ruas do Harlem, Nova York", title: "Hulk vs. Abominável", desc: "O confronto final no Harlem, com o famoso aplauso-trovão rachando o chão.", inTrailer: true },
     ],
-    cameo: { time: "0:07", desc: "Stan Lee bebe o refrigerante contaminado com o sangue de Banner — a pista que leva o exército até Bruce." },
+    cameo: { time: "0:07", where: "Milwaukee, EUA (cena da casa)", desc: "Stan Lee bebe o refrigerante contaminado com o sangue de Banner — a pista que leva o exército até Bruce." },
   },
   {
     id: "iron-man-2",
@@ -87,11 +93,11 @@ const MOVIES = [
     symbol: "II",
     tagline: "O paládio está matando Tony, e o mundo quer sua armadura.",
     moments: [
-      { time: "0:30", title: "Ataque em Mônaco", desc: "Chicote corta carros de corrida ao meio no circuito de Monte Carlo." },
-      { time: "1:30", title: "Homem de Ferro + Máquina de Combate", desc: "Tony e Rhodes lutam lado a lado contra os drones de Hammer." },
-      { time: "1:50", title: "Pós-créditos: o martelo", desc: "O agente Coulson encontra o Mjolnir no deserto — Thor estava a caminho." },
+      { time: "0:30", where: "Circuito de Monte Carlo, Mônaco", title: "Ataque em Mônaco", desc: "Chicote corta carros de corrida ao meio no meio do circuito.", inTrailer: true },
+      { time: "1:30", where: "Stark Expo, Nova York", title: "Homem de Ferro + Máquina de Combate", desc: "Tony e Rhodes lutam lado a lado contra os drones de Hammer.", inTrailer: true },
+      { time: "1:50", where: "Deserto do Novo México (pós-créditos)", title: "Pós-créditos: o martelo", desc: "O agente Coulson encontra o Mjolnir no deserto — Thor estava a caminho." },
     ],
-    cameo: { time: "0:08", desc: "Na Stark Expo, Stan Lee é apresentado ao público como o apresentador Larry King." },
+    cameo: { time: "0:08", where: "Palco da Stark Expo", desc: "Stan Lee é apresentado ao público como o apresentador Larry King." },
   },
   {
     id: "thor",
@@ -104,12 +110,12 @@ const MOVIES = [
     symbol: "⚡",
     tagline: "O deus do trovão aprende humildade na Terra.",
     moments: [
-      { time: "0:15", title: "Thor vs. Gigantes de Gelo", desc: "O arrogante príncipe de Asgard quebra a trégua em Jotunheim." },
-      { time: "0:55", title: "\"Não é digno\"", desc: "Thor tenta erguer o Mjolnir no deserto e falha — o fundo do poço." },
-      { time: "1:20", title: "Sacrifício contra o Destruidor", desc: "Ao se entregar para salvar a cidade, Thor volta a ser digno." },
-      { time: "1:38", title: "Destruição da Bifrost", desc: "Thor quebra a ponte do arco-íris para salvar Jotunheim — e se isola de Jane." },
+      { time: "0:15", where: "Jotunheim", title: "Thor vs. Gigantes de Gelo", desc: "O arrogante príncipe de Asgard quebra a trégua em Jotunheim.", inTrailer: true },
+      { time: "0:55", where: "Cratera do Mjolnir, Novo México", title: "\"Não é digno\"", desc: "Thor tenta erguer o Mjolnir no deserto e falha — o fundo do poço." },
+      { time: "1:20", where: "Puente Antiguo, Novo México", title: "Sacrifício contra o Destruidor", desc: "Ao se entregar para salvar a cidade, Thor volta a ser digno." },
+      { time: "1:38", where: "Observatório da Bifrost, Asgard", title: "Destruição da Bifrost", desc: "Thor quebra a ponte do arco-íris para salvar Jotunheim — e se isola de Jane." },
     ],
-    cameo: { time: "0:47", desc: "Stan Lee é o caipira que amarra o Mjolnir na caminhonete e arranca a caçamba tentando arrancá-lo do chão." },
+    cameo: { time: "0:47", where: "Cratera do Mjolnir, Novo México", desc: "Stan Lee é o caipira que amarra o Mjolnir na caminhonete e arranca a caçamba tentando arrancá-lo do chão." },
   },
   {
     id: "cap1",
@@ -122,12 +128,12 @@ const MOVIES = [
     symbol: "★",
     tagline: "Steve Rogers prova que a força vem do coração, não do soro.",
     moments: [
-      { time: "0:35", title: "A transformação", desc: "O franzino Steve vira o supersoldado no laboratório do Dr. Erskine." },
-      { time: "1:05", title: "Resgate dos prisioneiros", desc: "Cap invade a base da HIDRA e liberta 400 soldados sozinho." },
-      { time: "1:50", title: "\"Eu tive um encontro marcado\"", desc: "Steve mergulha o avião no gelo, abrindo mão da dança com Peggy." },
-      { time: "2:00", title: "Despertar em Nova York", desc: "Steve acorda 70 anos depois e percebe que o mundo seguiu sem ele." },
+      { time: "0:35", where: "Laboratório da SSR, Brooklyn", title: "A transformação", desc: "O franzino Steve vira o supersoldado no laboratório do Dr. Erskine.", inTrailer: true },
+      { time: "1:05", where: "Base da HIDRA, Áustria", title: "Resgate dos prisioneiros", desc: "Cap invade a base da HIDRA e liberta 400 soldados sozinho." },
+      { time: "1:50", where: "Sobre o Ártico (hidroavião Valkyrie)", title: "\"Eu tive um encontro marcado\"", desc: "Steve mergulha o avião no gelo, abrindo mão da dança com Peggy." },
+      { time: "2:00", where: "Times Square, Nova York (2011)", title: "Despertar", desc: "Steve acorda 70 anos depois e percebe que o mundo seguiu sem ele." },
     ],
-    cameo: { time: "1:12", desc: "Stan Lee é um general na plateia da cerimônia de homenagem e comenta: \"Pensei que ele fosse mais alto.\"" },
+    cameo: { time: "1:12", where: "Cerimônia de homenagem ao Capitão", desc: "Stan Lee é um general na plateia e comenta: \"Pensei que ele fosse mais alto.\"" },
   },
   {
     id: "avengers",
@@ -140,12 +146,12 @@ const MOVIES = [
     symbol: "A",
     tagline: "A iniciativa Vingadores finalmente se reúne.",
     moments: [
-      { time: "1:42", title: "O portal se abre", desc: "O exército Chitauri invade Nova York através do cubo espacial." },
-      { time: "1:52", title: "O círculo dos heróis", desc: "A câmera gira em torno dos seis Vingadores reunidos: a imagem mais icônica do MCU." },
-      { time: "1:55", title: "\"Puny god\"", desc: "Hulk despedaça Loki no chão da Torre Stark sem dizer uma palavra." },
-      { time: "2:05", title: "O sacrifício de Tony", desc: "Homem de Ferro carrega o míssil nuclear através do portal." },
+      { time: "1:42", where: "Torre Stark, Manhattan", title: "O portal se abre", desc: "O exército Chitauri invade Nova York através do cubo espacial.", inTrailer: true },
+      { time: "1:52", where: "Park Avenue, em frente à Grand Central", title: "O círculo dos heróis", desc: "A câmera gira em torno dos seis Vingadores reunidos: a imagem mais icônica do MCU.", inTrailer: true },
+      { time: "1:55", where: "Saguão da Torre Stark", title: "\"Puny god\"", desc: "Hulk despedaça Loki no chão da torre sem dizer uma palavra." },
+      { time: "2:05", where: "Espaço, através do portal", title: "O sacrifício de Tony", desc: "Homem de Ferro carrega o míssil nuclear através do portal.", inTrailer: true },
     ],
-    cameo: { time: "2:02", desc: "Stan Lee aparece no noticiário duvidando dos heróis: \"Super-heróis em Nova York? Me poupe.\"" },
+    cameo: { time: "2:02", where: "Noticiário de TV (montagem final)", desc: "Stan Lee aparece no noticiário duvidando dos heróis: \"Super-heróis em Nova York? Me poupe.\"" },
   },
   {
     id: "iron-man-3",
@@ -158,11 +164,11 @@ const MOVIES = [
     symbol: "III",
     tagline: "Sem a armadura, Tony Stark ainda é o Homem de Ferro?",
     moments: [
-      { time: "0:55", title: "Ataque à mansão", desc: "Helicópteros destroem a casa de Tony em Malibu — ele afunda com ela." },
-      { time: "1:25", title: "Resgate no ar", desc: "Tony salva 13 pessoas em queda livre do Air Force One com uma corrente humana." },
-      { time: "1:55", title: "House Party Protocol", desc: "Dezenas de armaduras chegam voando para a batalha no porto." },
+      { time: "0:55", where: "Mansão Stark, Malibu", title: "Ataque à mansão", desc: "Helicópteros destroem a casa de Tony em Malibu — ele afunda com ela.", inTrailer: true },
+      { time: "1:25", where: "Céu sobre o Atlântico", title: "Resgate no ar", desc: "Tony salva 13 pessoas em queda livre do Air Force One com uma corrente humana." },
+      { time: "1:55", where: "Porto de Miami", title: "House Party Protocol", desc: "Dezenas de armaduras chegam voando para a batalha no porto.", inTrailer: true },
     ],
-    cameo: { time: "0:33", desc: "Stan Lee é o jurado de um concurso de beleza e levanta a nota 10 com entusiasmo." },
+    cameo: { time: "0:33", where: "Concurso de beleza em Chattanooga", desc: "Stan Lee é o jurado que levanta a nota 10 com entusiasmo." },
   },
   {
     id: "thor2",
@@ -175,11 +181,11 @@ const MOVIES = [
     symbol: "☾",
     tagline: "A Convergência dos Nove Reinos ameaça a realidade.",
     moments: [
-      { time: "0:40", title: "A morte de Frigga", desc: "A rainha de Asgard morre protegendo Jane — o evento que une Thor e Loki." },
-      { time: "1:05", title: "Fuga de Asgard", desc: "Thor liberta Loki da prisão para o plano mais improvável dos dois." },
-      { time: "1:35", title: "Batalha entre portais", desc: "Thor e Malekith lutam atravessando mundos por causa da Convergência." },
+      { time: "0:40", where: "Palácio de Asgard", title: "A morte de Frigga", desc: "A rainha de Asgard morre protegendo Jane — o evento que une Thor e Loki." },
+      { time: "1:05", where: "Masmorras de Asgard", title: "Fuga de Asgard", desc: "Thor liberta Loki da prisão para o plano mais improvável dos dois." },
+      { time: "1:35", where: "Greenwich, Londres (entre portais)", title: "Batalha entre portais", desc: "Thor e Malekith lutam atravessando mundos por causa da Convergência.", inTrailer: true },
     ],
-    cameo: { time: "0:28", desc: "Stan Lee está no hospício com Erik Selvig e pergunta: \"Posso ficar com meu sapato de volta?\"" },
+    cameo: { time: "0:28", where: "Instituição psiquiátrica, Londres", desc: "Stan Lee está no hospício com Erik Selvig e pergunta: \"Posso ficar com meu sapato de volta?\"" },
   },
   {
     id: "cap2",
@@ -192,12 +198,12 @@ const MOVIES = [
     symbol: "◉",
     tagline: "A HIDRA cresceu dentro da S.H.I.E.L.D. — e o passado de Steve voltou.",
     moments: [
-      { time: "0:10", title: "\"On your left\"", desc: "Steve ultrapassa Sam Wilson correndo no National Mall — nasce uma amizade." },
-      { time: "0:50", title: "Luta no elevador", desc: "Cap enfrenta sozinho dez agentes da HIDRA num elevador de vidro." },
-      { time: "1:15", title: "\"Bucky?\"", desc: "O Soldado Invernal tira a máscara: o melhor amigo de Steve está vivo." },
-      { time: "1:55", title: "Queda dos Helicarriers", desc: "Cap derruba o Projeto Insight trocando os alvos entre as naves." },
+      { time: "0:10", where: "National Mall, Washington D.C.", title: "\"On your left\"", desc: "Steve ultrapassa Sam Wilson correndo — nasce uma amizade.", inTrailer: true },
+      { time: "0:50", where: "Elevador do Triskelion", title: "Luta no elevador", desc: "Cap enfrenta sozinho dez agentes da HIDRA num elevador de vidro.", inTrailer: true },
+      { time: "1:15", where: "Ponte em Washington D.C.", title: "\"Bucky?\"", desc: "O Soldado Invernal tira a máscara: o melhor amigo de Steve está vivo." },
+      { time: "1:55", where: "Triskelion, rio Potomac", title: "Queda dos Helicarriers", desc: "Cap derruba o Projeto Insight trocando os alvos entre as naves." },
     ],
-    cameo: { time: "1:05", desc: "Stan Lee é o vigia noturno do museu do Capitão América: \"Ah, eu estou tão demitido...\"" },
+    cameo: { time: "1:05", where: "Museu do Ar, Washington D.C.", desc: "Stan Lee é o vigia noturno do museu do Capitão América: \"Ah, eu estou tão demitido...\"" },
   },
   {
     id: "gotg",
@@ -210,12 +216,12 @@ const MOVIES = [
     symbol: "✦",
     tagline: "Um bando de desajustados, um guaxinim e uma árvore salvam a galáxia.",
     moments: [
-      { time: "0:02", title: "Abertura com Awesome Mix", desc: "Peter Quill dança \"Come and Get Your Love\" em Morag — o tom do filme." },
-      { time: "1:05", title: "Fuga de Kyln", desc: "Os cinco se unem pela primeira vez na fuga da prisão espacial." },
-      { time: "1:45", title: "\"Somos os Guardiões da Galáxia\"", desc: "O grupo segura a Joia do Poder de mãos dadas, algo impossível para qualquer um sozinho." },
-      { time: "1:50", title: "Duelo de dança", desc: "Quill distrai Ronan dançando: \"Dance off, bro. Me and you.\"" },
+      { time: "0:02", where: "Ruínas de Morag", title: "Abertura com Awesome Mix", desc: "Peter Quill dança \"Come and Get Your Love\" em Morag — o tom do filme.", inTrailer: true },
+      { time: "1:05", where: "Prisão Kyln", title: "Fuga de Kyln", desc: "Os cinco se unem pela primeira vez na fuga da prisão espacial." },
+      { time: "1:45", where: "Xandar (batalha final)", title: "\"Somos os Guardiões da Galáxia\"", desc: "O grupo segura a Joia do Poder de mãos dadas, algo impossível para qualquer um sozinho." },
+      { time: "1:50", where: "Xandar (batalha final)", title: "Duelo de dança", desc: "Quill distrai Ronan dançando: \"Dance off, bro. Me and you.\"", inTrailer: true },
     ],
-    cameo: { time: "0:58", desc: "Em Xandar, Stan Lee aparece flertando com uma jovem alienígena — Rocket o classifica como pervertido." },
+    cameo: { time: "0:58", where: "Praça de Xandar", desc: "Stan Lee aparece flertando com uma jovem alienígena — Rocket o classifica como pervertido." },
   },
   {
     id: "ultron",
@@ -228,12 +234,12 @@ const MOVIES = [
     symbol: "Ω",
     tagline: "A IA criada para proteger a Terra decide extingui-la.",
     moments: [
-      { time: "0:55", title: "Todos tentam erguer o Mjolnir", desc: "A festa na Torre: ninguém é digno, mas Cap faz o martelo tremer." },
-      { time: "1:10", title: "Hulkbuster vs. Hulk", desc: "Tony e o Hulk descontrolado destroem Johanesburgo: \"Vá dormir, vá dormir.\"" },
-      { time: "1:45", title: "Nascimento do Visão", desc: "O sintozoide ergue o Mjolnir sem esforço — provando sua pureza." },
-      { time: "1:58", title: "Sokovia flutua", desc: "Os Vingadores evacuam uma cidade inteira suspensa no céu." },
+      { time: "0:55", where: "Torre dos Vingadores (festa)", title: "Todos tentam erguer o Mjolnir", desc: "A festa na Torre: ninguém é digno, mas Cap faz o martelo tremer.", inTrailer: true },
+      { time: "1:10", where: "Johanesburgo, África do Sul", title: "Hulkbuster vs. Hulk", desc: "Tony e o Hulk descontrolado destroem a cidade: \"Vá dormir, vá dormir.\"", inTrailer: true },
+      { time: "1:45", where: "Torre dos Vingadores (laboratório)", title: "Nascimento do Visão", desc: "O sintozoide ergue o Mjolnir sem esforço — provando sua pureza." },
+      { time: "1:58", where: "Sokovia (cidade flutuante)", title: "Sokovia flutua", desc: "Os Vingadores evacuam uma cidade inteira suspensa no céu.", inTrailer: true },
     ],
-    cameo: { time: "0:58", desc: "Stan Lee é um veterano da Segunda Guerra na festa e, bêbado, é carregado gritando \"Excelsior!\"" },
+    cameo: { time: "0:58", where: "Torre dos Vingadores (festa)", desc: "Stan Lee é um veterano da Segunda Guerra que prova a bebida asgardiana e, bêbado, é carregado gritando \"Excelsior!\"" },
   },
   {
     id: "ant-man",
@@ -246,11 +252,11 @@ const MOVIES = [
     symbol: "🐜",
     tagline: "Pequeno no tamanho, gigante no coração.",
     moments: [
-      { time: "0:45", title: "Primeiro encolhimento", desc: "Scott quase morre na banheira na primeira vez que encolhe." },
-      { time: "1:10", title: "Infiltração na sede dos Vingadores", desc: "O teste final de Scott: roubar uma peça debaixo do nariz do Falcão." },
-      { time: "1:40", title: "Batalha no trenzinho", desc: "A luta final no quarto da Cassie, com o Thomas the Tank Engine gigante." },
+      { time: "0:45", where: "Apartamento do Scott, São Francisco", title: "Primeiro encolhimento", desc: "Scott quase morre na banheira na primeira vez que encolhe.", inTrailer: true },
+      { time: "1:10", where: "Nova Instalação dos Vingadores", title: "Infiltração na base dos heróis", desc: "O teste final de Scott: roubar uma peça debaixo do nariz do Falcão." },
+      { time: "1:40", where: "Quarto da Cassie", title: "Batalha no trenzinho", desc: "A luta final no quarto da Cassie, com o Thomas the Tank Engine gigante.", inTrailer: true },
     ],
-    cameo: { time: "1:30", desc: "Stan Lee é o bartender na história exagerada de Luis: \"O cara era tipo, superlegal.\"" },
+    cameo: { time: "1:30", where: "Bar (história do Luis)", desc: "Stan Lee é o bartender na história exagerada de Luis: \"O cara era tipo, superlegal.\"" },
   },
   {
     id: "civil-war",
@@ -263,12 +269,12 @@ const MOVIES = [
     symbol: "✊",
     tagline: "Vingador contra Vingador. De que lado você está?",
     moments: [
-      { time: "0:40", title: "Steve segura o helicóptero", desc: "Com os braços nus, Cap impede a fuga de Bucky — a cena dos bíceps." },
-      { time: "1:05", title: "Entrada do Homem-Aranha", desc: "Peter Parker rouba o escudo do Capitão: \"Ei, pessoal!\"" },
-      { time: "1:20", title: "Batalha no aeroporto", desc: "Doze heróis divididos no combate mais divertido do MCU." },
-      { time: "2:10", title: "Cap vs. Tony", desc: "A luta final no bunker: escudo contra reator, amizade despedaçada." },
+      { time: "0:55", where: "Edifício em Bucareste", title: "Steve segura o helicóptero", desc: "Com os braços nus, Cap impede a fuga de Bucky — a cena dos bíceps.", inTrailer: true },
+      { time: "1:05", where: "Aeroporto de Leipzig", title: "Entrada do Homem-Aranha", desc: "Peter Parker rouba o escudo do Capitão: \"Ei, pessoal!\"", inTrailer: true },
+      { time: "1:20", where: "Aeroporto de Leipzig", title: "Batalha no aeroporto", desc: "Doze heróis divididos no combate mais divertido do MCU.", inTrailer: true },
+      { time: "2:10", where: "Bunker da HIDRA, Sibéria", title: "Cap vs. Tony", desc: "A luta final no bunker: escudo contra reator, amizade despedaçada." },
     ],
-    cameo: { time: "2:20", desc: "Stan Lee é o entregador da FedEx que chama Tony de \"Tony Stank\" — e Rhodey morre de rir." },
+    cameo: { time: "2:20", where: "Aeroporto (cena do pacote FedEx)", desc: "Stan Lee é o entregador da FedEx que chama Tony de \"Tony Stank\" — e Rhodey morre de rir." },
   },
   {
     id: "doctor-strange",
@@ -281,11 +287,11 @@ const MOVIES = [
     symbol: "◬",
     tagline: "Um cirurgião arrogante descobre que o universo é infinitamente maior.",
     moments: [
-      { time: "0:30", title: "Viagem astral", desc: "A Anciã lança Strange numa viagem psicodélica pelas dimensões." },
-      { time: "1:25", title: "Batalha no tempo reverso", desc: "Nova York se desfaz ao contrário enquanto todos lutam." },
-      { time: "1:40", title: "\"Dormammu, vim negociar\"", desc: "Strange prende o demônio num loop temporal — a vitória mais criativa do MCU." },
+      { time: "0:30", where: "Kamar-Taj (dimensões alternativas)", title: "Viagem astral", desc: "A Anciã lança Strange numa viagem psicodélica pelas dimensões.", inTrailer: true },
+      { time: "1:25", where: "Hong Kong (tempo revertido)", title: "Batalha no tempo reverso", desc: "A cidade se desfaz ao contrário enquanto todos lutam." },
+      { time: "1:40", where: "Dimensão Negra", title: "\"Dormammu, vim negociar\"", desc: "Strange prende o demônio num loop temporal — a vitória mais criativa do MCU.", inTrailer: true },
     ],
-    cameo: { time: "0:42", desc: "Stan Lee está no ônibus lendo \"As Portas da Percepção\" enquanto Strange e Mordo atravessam o vidro lutando." },
+    cameo: { time: "0:42", where: "Ônibus em Nova York", desc: "Stan Lee está no ônibus lendo \"As Portas da Percepção\" enquanto Strange e Mordo atravessam o vidro lutando." },
   },
   {
     id: "gotg2",
@@ -298,11 +304,11 @@ const MOVIES = [
     symbol: "❀",
     tagline: "O pai de Peter Quill é um planeta. Isso não é uma boa notícia.",
     moments: [
-      { time: "0:03", title: "Baby Groot na abertura", desc: "Enquanto todos lutam contra o monstro, Groot dança \"Mr. Blue Sky\"." },
-      { time: "1:10", title: "Fuga com Yondu e Rocket", desc: "Yondu e sua flecha massacram os Saqueadores em câmera lenta." },
-      { time: "1:55", title: "O funeral de Yondu", desc: "\"Ele pode ter sido seu pai, mas não seu papai.\" O adeus mais emocionante do MCU." },
+      { time: "0:03", where: "Plataforma dos Sovereign", title: "Baby Groot na abertura", desc: "Enquanto todos lutam contra o monstro, Groot dança \"Mr. Blue Sky\".", inTrailer: true },
+      { time: "1:10", where: "Nave Eclector", title: "Fuga com Yondu e Rocket", desc: "Yondu e sua flecha massacram os Saqueadores em câmera lenta." },
+      { time: "1:55", where: "Espaço (despedida)", title: "O funeral de Yondu", desc: "\"Ele pode ter sido seu pai, mas não seu papai.\" O adeus mais emocionante do MCU." },
     ],
-    cameo: { time: "0:35", desc: "Stan Lee é um astronauta contando histórias de seus cameos para um grupo de Vigias — confirmando a teoria dos fãs." },
+    cameo: { time: "0:35", where: "Planeta dos Vigias", desc: "Stan Lee é um astronauta contando histórias de seus cameos para um grupo de Vigias — confirmando a teoria dos fãs." },
   },
   {
     id: "spiderman-homecoming",
@@ -315,11 +321,11 @@ const MOVIES = [
     symbol: "🕷",
     tagline: "Peter Parker quer ser Vingador, mas ainda tem lição de casa.",
     moments: [
-      { time: "0:05", title: "O vlog da Guerra Civil", desc: "A batalha do aeroporto do ponto de vista do Peter, com celular na mão." },
-      { time: "1:00", title: "Resgate no Monumento a Washington", desc: "Peter escala o obelisco e salva a turma no elevador em queda." },
-      { time: "1:35", title: "\"Se você não é nada sem o traje...\"", desc: "Preso sob os escombros, Peter levanta o teto na força do desespero — a cena mais fiel aos quadrinhos." },
+      { time: "0:05", where: "Aeroporto de Leipzig (vlog)", title: "O vlog da Guerra Civil", desc: "A batalha do aeroporto do ponto de vista do Peter, com celular na mão.", inTrailer: true },
+      { time: "1:00", where: "Monumento a Washington", title: "Resgate no obelisco", desc: "Peter escala o monumento e salva a turma no elevador em queda." },
+      { time: "1:35", where: "Escombros do galpão do Abutre", title: "\"Se você não é nada sem o traje...\"", desc: "Preso sob os escombros, Peter levanta o teto na força do desespero — a cena mais fiel aos quadrinhos.", inTrailer: true },
     ],
-    cameo: { time: "0:38", desc: "Stan Lee é o vizinho Gary, gritando da janela: \"Não me faça descer aí, seu moleque!\"" },
+    cameo: { time: "0:38", where: "Rua do Queens (janela)", desc: "Stan Lee é o vizinho Gary, gritando da janela: \"Não me faça descer aí, seu moleque!\"" },
   },
   {
     id: "thor3",
@@ -332,11 +338,11 @@ const MOVIES = [
     symbol: "⚒",
     tagline: "Asgard cai, Thor vira gladiador e o Hulk vira astro de arena.",
     moments: [
-      { time: "0:05", title: "Thor vs. Surtur", desc: "A abertura ao som de \"Immigrant Song\": Thor despacha o demônio de fogo." },
-      { time: "0:55", title: "Thor vs. Hulk na arena", desc: "A luta dos \"amigos do trabalho\" — o confronto que os fãs pediam há anos." },
-      { time: "1:50", title: "O Deus do Trovão desperta", desc: "Sem martelo, Thor canaliza o trovão puro e desce do Bifrost voando entre raios." },
+      { time: "0:05", where: "Muspelheim", title: "Thor vs. Surtur", desc: "A abertura ao som de \"Immigrant Song\": Thor despacha o demônio de fogo.", inTrailer: true },
+      { time: "0:55", where: "Arena do Grão-Mestre, Sakaar", title: "Thor vs. Hulk na arena", desc: "A luta dos \"amigos do trabalho\" — o confronto que os fãs pediam há anos.", inTrailer: true },
+      { time: "1:50", where: "Bifrost, Asgard", title: "O Deus do Trovão desperta", desc: "Sem martelo, Thor canaliza o trovão puro e desce do Bifrost voando entre raios.", inTrailer: true },
     ],
-    cameo: { time: "0:30", desc: "Stan Lee é o barbeiro sádico de Sakaar que corta o cabelo de Thor com uma máquina de múltiplas lâminas." },
+    cameo: { time: "0:30", where: "Sala de corte de cabelo, Sakaar", desc: "Stan Lee é o barbeiro sádico que corta o cabelo de Thor com uma máquina de múltiplas lâminas." },
   },
   {
     id: "black-panther",
@@ -349,11 +355,11 @@ const MOVIES = [
     symbol: "◆",
     tagline: "Wakanda para sempre.",
     moments: [
-      { time: "0:20", title: "Ritual na Cachoeira dos Guerreiros", desc: "T'Challa defende o trono em combate ritual diante de toda Wakanda." },
-      { time: "0:50", title: "Perseguição em Busan", desc: "O Pantera surfa em carros na perseguição noturna na Coreia." },
-      { time: "1:50", title: "Guerra por Wakanda", desc: "Rinocerontes de guerra, tribos rivais e T'Challa vs. Killmonger nos trilhos de vibranium." },
+      { time: "0:20", where: "Cachoeira dos Guerreiros, Wakanda", title: "Ritual de combate", desc: "T'Challa defende o trono em combate ritual diante de toda Wakanda.", inTrailer: true },
+      { time: "0:50", where: "Ruas de Busan, Coreia do Sul", title: "Perseguição em Busan", desc: "O Pantera surfa em carros na perseguição noturna.", inTrailer: true },
+      { time: "1:50", where: "Minas de vibranium, Wakanda", title: "Guerra por Wakanda", desc: "Rinocerontes de guerra, tribos rivais e T'Challa vs. Killmonger nos trilhos.", inTrailer: true },
     ],
-    cameo: { time: "0:48", desc: "No cassino de Busan, Stan Lee recolhe as fichas da mesa de T'Challa: \"Vou guardar isso aqui pra você.\"" },
+    cameo: { time: "0:48", where: "Cassino de Busan", desc: "Stan Lee recolhe as fichas da mesa de T'Challa: \"Vou guardar isso aqui pra você.\"" },
   },
   {
     id: "infinity-war",
@@ -366,12 +372,12 @@ const MOVIES = [
     symbol: "∞",
     tagline: "Thanos chegou. E desta vez, os heróis perdem.",
     moments: [
-      { time: "0:05", title: "Loki vs. Thanos", desc: "\"Temos um Hulk.\" — os primeiros dez minutos já mudam tudo." },
-      { time: "1:10", title: "A chegada de Thor em Wakanda", desc: "Trovões rasgam o céu: \"Tragam-me Thanos!\" — a entrada mais aplaudida dos cinemas." },
-      { time: "2:10", title: "O estalo", desc: "Thanos estala os dedos. Metade do universo vira pó, começando por Bucky: \"Steve?\"" },
-      { time: "2:15", title: "\"Sr. Stark... eu não me sinto bem\"", desc: "Peter Parker se desfaz nos braços de Tony — a cena que fez o mundo chorar." },
+      { time: "0:05", where: "Nave Statesman", title: "Loki vs. Thanos", desc: "\"Temos um Hulk.\" — os primeiros dez minutos já mudam tudo.", inTrailer: true },
+      { time: "2:05", where: "Campo de batalha de Wakanda", title: "A chegada de Thor", desc: "Trovões rasgam o céu: \"Tragam-me Thanos!\" — a entrada mais aplaudida dos cinemas.", inTrailer: true },
+      { time: "2:25", where: "Wakanda (floresta)", title: "O estalo", desc: "Thanos estala os dedos. Metade do universo vira pó, começando por Bucky: \"Steve?\"" },
+      { time: "2:28", where: "Wakanda (floresta)", title: "\"Sr. Stark... eu não me sinto bem\"", desc: "Peter Parker se desfaz nos braços de Tony — a cena que fez o mundo chorar." },
     ],
-    cameo: { time: "0:25", desc: "Stan Lee é o motorista do ônibus escolar: \"Qual é o problema, crianças? Nunca viram uma nave espacial?\"" },
+    cameo: { time: "0:25", where: "Ônibus escolar, Queens", desc: "Stan Lee é o motorista do ônibus: \"Qual é o problema, crianças? Nunca viram uma nave espacial?\"" },
   },
   {
     id: "ant-man-wasp",
@@ -384,11 +390,11 @@ const MOVIES = [
     symbol: "∿",
     tagline: "Uma missão no Reino Quântico no meio do caos do estalo.",
     moments: [
-      { time: "0:35", title: "A Vespa na cozinha", desc: "Hope despacha capangas deslizando pela bancada em tamanho miniatura." },
-      { time: "1:10", title: "Perseguição em São Francisco", desc: "Carros que encolhem e crescem no meio do trânsito." },
-      { time: "1:50", title: "Pós-créditos devastador", desc: "Scott fica preso no Reino Quântico enquanto a família Pym vira pó no estalo." },
+      { time: "0:35", where: "Cozinha do restaurante", title: "A Vespa na cozinha", desc: "Hope despacha capangas deslizando pela bancada em tamanho miniatura.", inTrailer: true },
+      { time: "1:10", where: "Ruas de São Francisco", title: "Perseguição em miniatura", desc: "Carros que encolhem e crescem no meio do trânsito.", inTrailer: true },
+      { time: "1:50", where: "Túnel quântico (pós-créditos)", title: "Pós-créditos devastador", desc: "Scott fica preso no Reino Quântico enquanto a família Pym vira pó no estalo." },
     ],
-    cameo: { time: "0:40", desc: "Stan Lee tenta abrir o próprio carro bem na hora em que ele encolhe: \"Os anos 60 foram ótimos, mas agora estou pagando o preço.\"" },
+    cameo: { time: "0:40", where: "Rua de São Francisco", desc: "Stan Lee tenta abrir o próprio carro bem na hora em que ele encolhe: \"Os anos 60 foram ótimos, mas agora estou pagando o preço.\"" },
   },
   {
     id: "captain-marvel",
@@ -401,11 +407,11 @@ const MOVIES = [
     symbol: "✰",
     tagline: "Mais alto, mais longe, mais rápido.",
     moments: [
-      { time: "0:25", title: "Luta no trem", desc: "Carol enfrenta um Skrull disfarçado de senhorinha no metrô de Los Angeles." },
-      { time: "1:35", title: "Poder total desbloqueado", desc: "Carol se liberta do inibidor Kree e vira binária: pura energia cósmica." },
-      { time: "1:50", title: "Atravessando a nave de Ronan", desc: "Carol destrói a nave de guerra Kree sozinha, voando de ponta a ponta." },
+      { time: "0:25", where: "Metrô de Los Angeles", title: "Luta no trem", desc: "Carol enfrenta um Skrull disfarçado de senhorinha no metrô.", inTrailer: true },
+      { time: "1:35", where: "Base Kree (laboratório)", title: "Poder total desbloqueado", desc: "Carol se liberta do inibidor Kree e vira binária: pura energia cósmica." },
+      { time: "1:50", where: "Órbita da Terra", title: "Atravessando a nave de Ronan", desc: "Carol destrói a nave de guerra Kree sozinha, voando de ponta a ponta.", inTrailer: true },
     ],
-    cameo: { time: "0:28", desc: "No trem, Stan Lee lê o roteiro de \"O Balconista\" (filme em que atuou em 1995) — o primeiro cameo exibido após sua morte, com tributo na abertura do filme." },
+    cameo: { time: "0:28", where: "Metrô de Los Angeles", desc: "Stan Lee lê o roteiro de \"O Balconista\" (filme em que atuou em 1995) — o primeiro cameo exibido após sua morte, com tributo na abertura do filme." },
   },
   {
     id: "endgame",
@@ -418,13 +424,13 @@ const MOVIES = [
     symbol: "◈",
     tagline: "Custe o que custar.",
     moments: [
-      { time: "0:55", title: "Cap levanta o Mjolnir", desc: "Onze anos de espera: Steve Rogers é digno e enfrenta Thanos sozinho." },
-      { time: "2:20", title: "\"À sua esquerda\"", desc: "Os portais se abrem e todos os heróis retornam para a batalha final — o ápice do cinema de heróis." },
-      { time: "2:25", title: "\"Avante, Vingadores\"", desc: "Cap finalmente diz a frase completa antes do ataque em massa." },
-      { time: "2:40", title: "\"Eu sou... o Homem de Ferro\"", desc: "Tony estala os dedos com as Joias e encerra a saga como começou." },
-      { time: "2:50", title: "A dança com Peggy", desc: "Steve devolve as Joias, vive a vida que merecia e entrega o escudo a Sam." },
+      { time: "1:58", where: "Ruínas da base dos Vingadores", title: "Cap levanta o Mjolnir", desc: "Onze anos de espera: Steve Rogers é digno e enfrenta Thanos sozinho." },
+      { time: "2:19", where: "Ruínas da base dos Vingadores", title: "\"À sua esquerda\"", desc: "Os portais se abrem e todos os heróis retornam para a batalha final — o ápice do cinema de heróis." },
+      { time: "2:22", where: "Ruínas da base dos Vingadores", title: "\"Avante, Vingadores\"", desc: "Cap finalmente diz a frase completa antes do ataque em massa." },
+      { time: "2:42", where: "Campo de batalha final", title: "\"Eu sou... o Homem de Ferro\"", desc: "Tony estala os dedos com as Joias e encerra a saga como começou." },
+      { time: "2:50", where: "Casa da Peggy, década de 1940", title: "A dança com Peggy", desc: "Steve devolve as Joias, vive a vida que merecia e entrega o escudo a Sam." },
     ],
-    cameo: { time: "1:55", desc: "Último cameo de Stan Lee no MCU: dirigindo em 1970, ele grita pela janela \"Façam amor, não guerra!\" — um adeus perfeito." },
+    cameo: { time: "1:55", where: "Estrada em Nova Jersey, 1970", desc: "Último cameo de Stan Lee no MCU: dirigindo em 1970, ele grita pela janela \"Façam amor, não guerra!\" — um adeus perfeito." },
   },
   {
     id: "spiderman-far-from-home",
@@ -437,9 +443,9 @@ const MOVIES = [
     symbol: "✈",
     tagline: "Peter tenta tirar férias. O multiverso não deixa.",
     moments: [
-      { time: "1:15", title: "A ilusão de Mysterio", desc: "O pesadelo em que o túmulo de Tony ganha vida — efeitos visuais de cair o queixo." },
-      { time: "1:45", title: "Batalha na Tower Bridge", desc: "Peter usa o sentido aranha de olhos fechados para derrotar os drones." },
-      { time: "2:05", title: "Pós-créditos histórico", desc: "Mysterio revela a identidade de Peter para o mundo inteiro." },
+      { time: "1:15", where: "Berlim (ilusão do Mysterio)", title: "A ilusão de Mysterio", desc: "O pesadelo em que o túmulo de Tony ganha vida — efeitos visuais de cair o queixo." },
+      { time: "1:45", where: "Tower Bridge, Londres", title: "Batalha na Tower Bridge", desc: "Peter usa o sentido aranha de olhos fechados para derrotar os drones.", inTrailer: true },
+      { time: "2:05", where: "Telões de Nova York (pós-créditos)", title: "Pós-créditos histórico", desc: "Mysterio revela a identidade de Peter para o mundo inteiro." },
     ],
     cameo: null,
     cameoNote: "Primeiro filme do MCU sem cameo de Stan Lee, falecido em novembro de 2018. O filme abre com uma homenagem a ele e a Tony Stark.",
@@ -455,9 +461,9 @@ const MOVIES = [
     symbol: "⌛",
     tagline: "Natasha confronta o passado que a transformou em assassina.",
     moments: [
-      { time: "0:15", title: "A fuga de Ohio", desc: "A família falsa revela sua verdadeira natureza numa fuga desesperada de avião." },
-      { time: "0:45", title: "Irmãs contra Treinador", desc: "Natasha e Yelena enfrentam o Treinador numa perseguição pelas ruas de Budapeste." },
-      { time: "1:50", title: "Queda da Sala Vermelha", desc: "Natasha derruba a fortaleza voadora de Dreykov e liberta as Viúvas do controle mental." },
+      { time: "0:15", where: "Ohio, EUA (1995)", title: "A fuga de Ohio", desc: "A família falsa revela sua verdadeira natureza numa fuga desesperada de avião." },
+      { time: "0:45", where: "Ruas de Budapeste", title: "Irmãs contra Treinador", desc: "Natasha e Yelena enfrentam o Treinador numa perseguição pela cidade.", inTrailer: true },
+      { time: "1:50", where: "Sala Vermelha (fortaleza voadora)", title: "Queda da Sala Vermelha", desc: "Natasha derruba a fortaleza de Dreykov e liberta as Viúvas do controle mental.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Sem cameo: Stan Lee faleceu em 2018. O MCU segue em frente carregando o universo que ele ajudou a criar.",
@@ -473,9 +479,9 @@ const MOVIES = [
     symbol: "⑩",
     tagline: "O filho do Mandarim foge do próprio legado — até ele bater à porta.",
     moments: [
-      { time: "0:30", title: "Luta no ônibus", desc: "A melhor cena de ação à la Jackie Chan do MCU: um ônibus desgovernado em São Francisco." },
-      { time: "1:15", title: "Ta Lo", desc: "A vila mística aparece entre as montanhas, com criaturas saídas do folclore chinês." },
-      { time: "1:50", title: "Os anéis mudam de dono", desc: "Shang-Chi domina os Dez Anéis e cavalga o Grande Protetor contra o Devorador de Almas." },
+      { time: "0:30", where: "Ônibus articulado, São Francisco", title: "Luta no ônibus", desc: "A melhor cena de ação à la Jackie Chan do MCU: um ônibus desgovernado nas ladeiras.", inTrailer: true },
+      { time: "1:15", where: "Ta Lo (dimensão mística)", title: "Ta Lo", desc: "A vila mística aparece entre as montanhas, com criaturas saídas do folclore chinês." },
+      { time: "1:50", where: "Ta Lo (batalha final)", title: "Os anéis mudam de dono", desc: "Shang-Chi domina os Dez Anéis e cavalga o Grande Protetor contra o Devorador de Almas.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. Fique ligado na cena pós-créditos: os anéis estão emitindo um sinal para algo maior.",
@@ -491,9 +497,9 @@ const MOVIES = [
     symbol: "✺",
     tagline: "Sete mil anos protegendo a humanidade — sem nunca interferir.",
     moments: [
-      { time: "0:10", title: "Mesopotâmia, 5000 a.C.", desc: "Os Eternos chegam à Terra e enfrentam os Deviantes diante dos primeiros humanos." },
-      { time: "1:20", title: "A verdade sobre a missão", desc: "A Emergência é revelada: salvar a Terra significa destruí-la." },
-      { time: "2:10", title: "Congelando Tiamut", desc: "Sersi transforma o Celestial nascente em mármore, com o planeta inteiro em jogo." },
+      { time: "0:10", where: "Mesopotâmia, 5000 a.C.", title: "A chegada à Terra", desc: "Os Eternos enfrentam os Deviantes diante dos primeiros humanos.", inTrailer: true },
+      { time: "1:20", where: "Nave Domo", title: "A verdade sobre a missão", desc: "A Emergência é revelada: salvar a Terra significa destruí-la." },
+      { time: "2:10", where: "Ilha no Oceano Índico", title: "Congelando Tiamut", desc: "Sersi transforma o Celestial nascente em mármore, com o planeta inteiro em jogo." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. O filme abre as portas cósmicas do MCU: Celestiais, Deviantes e até um certo vampiro citado nos créditos.",
@@ -509,9 +515,9 @@ const MOVIES = [
     symbol: "◭",
     tagline: "Três gerações de Aranhas. Um único filme.",
     moments: [
-      { time: "1:30", title: "Os três Aranhas se encontram", desc: "Tobey Maguire e Andrew Garfield atravessam o portal: o cinema veio abaixo." },
-      { time: "1:55", title: "O resgate da MJ", desc: "O Aranha de Garfield salva a queda de MJ — redenção pela Gwen Stacy." },
-      { time: "2:20", title: "O sacrifício final", desc: "Peter pede que o mundo o esqueça para fechar o multiverso — incluindo MJ e Ned." },
+      { time: "1:35", where: "Laboratório da Happy / teias no apartamento", title: "Os três Aranhas se encontram", desc: "Tobey Maguire e Andrew Garfield atravessam o multiverso: o cinema veio abaixo." },
+      { time: "2:00", where: "Estátua da Liberdade", title: "O resgate da MJ", desc: "O Aranha de Garfield salva a queda de MJ — redenção pela Gwen Stacy." },
+      { time: "2:15", where: "Estátua da Liberdade", title: "O sacrifício final", desc: "Peter pede que o mundo o esqueça para fechar o multiverso — incluindo MJ e Ned." },
     ],
     cameo: null,
     cameoNote: "Sem cameo, mas Stan Lee é homenageado: o táxi que passa na cena final traz o número 1228, seu aniversário (28/12).",
@@ -527,9 +533,9 @@ const MOVIES = [
     symbol: "◉",
     tagline: "Wanda quer seus filhos de volta — em qualquer universo, a qualquer custo.",
     moments: [
-      { time: "0:20", title: "Strange vs. Gargantos", desc: "Um polvo gigante interdimensional destrói Nova York caçando America Chavez." },
-      { time: "1:10", title: "Wanda vs. Illuminati", desc: "A Feiticeira Escarlate despacha os heróis mais poderosos da Terra-838 sozinha." },
-      { time: "1:45", title: "Strange Zumbi", desc: "Possuindo o próprio cadáver e com uma capa de espíritos, Strange enfrenta Wanda no Monte Wundagore." },
+      { time: "0:20", where: "Ruas de Nova York", title: "Strange vs. Gargantos", desc: "Um polvo gigante interdimensional destrói Nova York caçando America Chavez.", inTrailer: true },
+      { time: "1:10", where: "Quartel dos Illuminati, Terra-838", title: "Wanda vs. Illuminati", desc: "A Feiticeira Escarlate despacha os heróis mais poderosos da Terra-838 sozinha." },
+      { time: "1:45", where: "Monte Wundagore", title: "Strange Zumbi", desc: "Possuindo o próprio cadáver e com uma capa de espíritos, Strange enfrenta Wanda." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee, mas o filme é uma carta de amor ao multiverso dos quadrinhos que ele ajudou a imaginar.",
@@ -545,9 +551,9 @@ const MOVIES = [
     symbol: "♥",
     tagline: "O Mjolnir voltou — mas escolheu outra digna.",
     moments: [
-      { time: "0:25", title: "Jane, a Poderosa Thor", desc: "O martelo reforjado voa para as mãos de Jane Foster no meio da batalha." },
-      { time: "0:55", title: "Omnipotence City", desc: "Thor invade a cidade dos deuses e sai sem roupa, cortesia de Zeus." },
-      { time: "1:40", title: "Crianças de Asgard", desc: "Thor empresta seu trovão às crianças sequestradas para a batalha final contra Gorr." },
+      { time: "0:25", where: "Nova Asgard", title: "Jane, a Poderosa Thor", desc: "O martelo reforjado voa para as mãos de Jane Foster no meio da batalha.", inTrailer: true },
+      { time: "0:55", where: "Omnipotence City", title: "A cidade dos deuses", desc: "Thor invade a cidade dos deuses e sai sem roupa, cortesia de Zeus.", inTrailer: true },
+      { time: "1:40", where: "Reino Sombrio de Gorr", title: "Crianças de Asgard", desc: "Thor empresta seu trovão às crianças sequestradas para a batalha final." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. Taika Waititi volta com o mesmo caos colorido de Ragnarok.",
@@ -563,9 +569,9 @@ const MOVIES = [
     symbol: "◆",
     tagline: "Wakanda chora seu rei — e encara o fundo do mar.",
     moments: [
-      { time: "0:05", title: "O funeral de T'Challa", desc: "O cortejo silencioso pelas ruas de Wakanda: cinema e despedida real de Chadwick Boseman." },
-      { time: "0:50", title: "Namor ataca", desc: "Os talokanos emergem do rio e inundam a capital de Wakanda." },
-      { time: "2:15", title: "Shuri assume o manto", desc: "Movida por luto e fúria, Shuri toma a erva em forma de coração e vira a nova Pantera." },
+      { time: "0:05", where: "Capital de Wakanda", title: "O funeral de T'Challa", desc: "O cortejo silencioso pelas ruas de Wakanda: cinema e despedida real de Chadwick Boseman." },
+      { time: "0:50", where: "Rio que corta Wakanda", title: "Namor ataca", desc: "Os talokanos emergem do rio e inundam a capital de Wakanda." },
+      { time: "2:15", where: "Navio talokano (batalha final)", title: "Shuri assume o manto", desc: "Movida por luto e fúria, Shuri toma a erva em forma de coração e vira a nova Pantera.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Sem cameo. O filme é uma homenagem dupla: a T'Challa/Chadwick Boseman e ao legado que Stan Lee e Jack Kirby criaram em 1966.",
@@ -581,9 +587,9 @@ const MOVIES = [
     symbol: "⏣",
     tagline: "O Reino Quântico esconde o próximo Thanos: Kang, o Conquistador.",
     moments: [
-      { time: "0:20", title: "Queda no Reino Quântico", desc: "A família inteira é sugada para um universo subatômico cheio de vida estranha." },
-      { time: "1:10", title: "Kang em ação", desc: "O Conquistador mostra por que os próximos filmes dos Vingadores levam seu nome." },
-      { time: "1:45", title: "O exército de formigas", desc: "As formigas de Scott, evoluídas por milênios, chegam para virar a batalha." },
+      { time: "0:20", where: "São Francisco → Reino Quântico", title: "Queda no Reino Quântico", desc: "A família inteira é sugada para um universo subatômico cheio de vida estranha.", inTrailer: true },
+      { time: "1:10", where: "Axia, capital do Reino Quântico", title: "Kang em ação", desc: "O Conquistador mostra por que os próximos filmes dos Vingadores levam seu nome.", inTrailer: true },
+      { time: "1:45", where: "Axia (batalha final)", title: "O exército de formigas", desc: "As formigas de Scott, evoluídas por milênios, chegam para virar a batalha." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. As duas cenas pós-créditos apresentam o Conselho de Kangs — o futuro do multiverso.",
@@ -599,9 +605,9 @@ const MOVIES = [
     symbol: "❂",
     tagline: "A última missão dos Guardiões é salvar um dos seus.",
     moments: [
-      { time: "0:35", title: "O passado de Rocket", desc: "Os flashbacks do Lote 89 explicam o guaxinim — prepare o lenço." },
-      { time: "1:40", title: "O corredor", desc: "Plano-sequência insano dos Guardiões lutando ao som de \"No Sleep Till Brooklyn\"." },
-      { time: "2:10", title: "Todos os seres importam", desc: "O grupo arrisca tudo para salvar não só Rocket, mas todas as crianças e animais do Alto Evolucionário." },
+      { time: "0:35", where: "Laboratório do Alto Evolucionário (flashbacks)", title: "O passado de Rocket", desc: "Os flashbacks do Lote 89 explicam o guaxinim — prepare o lenço." },
+      { time: "1:40", where: "Nave do Alto Evolucionário (corredor)", title: "O corredor", desc: "Plano-sequência insano dos Guardiões lutando ao som de \"No Sleep Till Brooklyn\".", inTrailer: true },
+      { time: "2:10", where: "Nave do Alto Evolucionário", title: "Todos os seres importam", desc: "O grupo arrisca tudo para salvar não só Rocket, mas todas as crianças e animais." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee, mas a despedida de James Gunn honra o espírito dos desajustados que Stan sempre defendeu.",
@@ -617,9 +623,9 @@ const MOVIES = [
     symbol: "✵",
     tagline: "Carol, Monica e Kamala trocam de lugar toda vez que usam seus poderes.",
     moments: [
-      { time: "0:25", title: "A troca de lugares", desc: "A luta sincronizada em três planetas ao mesmo tempo, com Kamala surtando de alegria." },
-      { time: "0:50", title: "O planeta musical", desc: "Em Aladna, todos se comunicam cantando — e Carol vira princesa por acidente." },
-      { time: "1:20", title: "Fugindo com os Flerken", desc: "A evacuação da estação espacial usando gatinhos Flerken como... transporte." },
+      { time: "0:25", where: "Três planetas simultaneamente", title: "A troca de lugares", desc: "A luta sincronizada em três lugares ao mesmo tempo, com Kamala surtando de alegria.", inTrailer: true },
+      { time: "0:50", where: "Planeta Aladna", title: "O planeta musical", desc: "Em Aladna, todos se comunicam cantando — e Carol vira princesa por acidente." },
+      { time: "1:20", where: "Estação espacial S.A.B.E.R.", title: "Fugindo com os Flerken", desc: "A evacuação da estação usando gatinhos Flerken como... transporte.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. A cena pós-créditos abre uma porta enorme para os mutantes no MCU.",
@@ -635,9 +641,9 @@ const MOVIES = [
     symbol: "✕",
     tagline: "O Mercenário Tagarela recruta o pior Wolverine do multiverso.",
     moments: [
-      { time: "0:05", title: "Abertura na fossa", desc: "Deadpool 'dança' com os restos do Logan de 2017 ao som de *NSYNC — o tom está dado." },
-      { time: "0:55", title: "A resistência no Vazio", desc: "Elektra, Blade, Gambit e X-23: o retorno de heróis que o tempo esqueceu." },
-      { time: "1:45", title: "Batalha ao som de Like a Prayer", desc: "Deadpool e Wolverine lado a lado contra o exército de variantes — fan service no volume máximo." },
+      { time: "0:05", where: "Floresta de North Dakota (tumba do Logan)", title: "Abertura na fossa", desc: "Deadpool 'dança' com os restos do Logan de 2017 ao som de *NSYNC — o tom está dado.", inTrailer: true },
+      { time: "0:55", where: "O Vazio (fim do tempo)", title: "A resistência no Vazio", desc: "Elektra, Blade, Gambit e X-23: o retorno de heróis que o tempo esqueceu." },
+      { time: "1:45", where: "O Vazio (batalha final)", title: "Batalha ao som de Like a Prayer", desc: "Deadpool e Wolverine lado a lado contra o exército de variantes — fan service no volume máximo." },
     ],
     cameo: null,
     cameoNote: "Sem cameo físico, mas Stan Lee é homenageado em um letreiro de ônibus: 'Stan Lee 1922–2018'. O filme inteiro é uma carta de amor à era Fox.",
@@ -653,9 +659,9 @@ const MOVIES = [
     symbol: "★",
     tagline: "Sam Wilson prova que o escudo escolheu certo.",
     moments: [
-      { time: "0:30", title: "Asas de vibranium", desc: "O novo traje do Cap voa, fatia e devolve o escudo como bumerangue de energia." },
-      { time: "1:00", title: "A Ilha Celestial", desc: "O corpo de Tiamut vira a fonte de adamantium mais disputada do planeta." },
-      { time: "1:40", title: "Hulk Vermelho na Casa Branca", desc: "O presidente Ross perde o controle e destrói o jardim da Casa Branca em plena fúria gama." },
+      { time: "0:30", where: "Céu do México", title: "Asas de vibranium", desc: "O novo traje do Cap voa, fatia e devolve o escudo como bumerangue de energia.", inTrailer: true },
+      { time: "1:00", where: "Ilha Celestial, Oceano Índico", title: "A Ilha Celestial", desc: "O corpo de Tiamut vira a fonte de adamantium mais disputada do planeta." },
+      { time: "1:40", where: "Casa Branca, Washington D.C.", title: "Hulk Vermelho", desc: "O presidente Ross perde o controle e destrói o jardim da Casa Branca em plena fúria gama.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. O legado do Capitão América que ele co-criou segue vivo nas mãos de Sam Wilson.",
@@ -671,9 +677,9 @@ const MOVIES = [
     symbol: "ϟ",
     tagline: "Os descartáveis do MCU descobrem que ninguém é descartável.",
     moments: [
-      { time: "0:25", title: "O cofre da Valentina", desc: "Yelena, Walker, Fantasma e Treinador tentam se matar numa sala projetada para isso." },
-      { time: "1:05", title: "Sentinela desperta", desc: "Bob descobre que é a arma mais poderosa — e mais instável — do planeta." },
-      { time: "1:50", title: "O abraço no Vazio", desc: "A batalha final não é de socos: o grupo atravessa as memórias de Bob para tirá-lo da escuridão." },
+      { time: "0:25", where: "Cofre da O.X.E., deserto de Utah", title: "O cofre da Valentina", desc: "Yelena, Walker, Fantasma e Treinador tentam se matar numa sala projetada para isso.", inTrailer: true },
+      { time: "1:05", where: "Torre dos Vingadores (Watchtower)", title: "Sentinela desperta", desc: "Bob descobre que é a arma mais poderosa — e mais instável — do planeta." },
+      { time: "1:50", where: "O Vazio (mente do Bob)", title: "O abraço no Vazio", desc: "A batalha final não é de socos: o grupo atravessa as memórias de Bob para tirá-lo da escuridão." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. O asterisco do título é explicado na cena pós-créditos — assista até o fim.",
@@ -689,9 +695,9 @@ const MOVIES = [
     symbol: "4",
     tagline: "A Primeira Família da Marvel finalmente chega ao MCU — numa Terra retrô-futurista.",
     moments: [
-      { time: "0:15", title: "Terra-828", desc: "Nova York dos anos 60 como nunca existiu: carros voadores, robôs caseiros e o Baxter Building." },
-      { time: "0:40", title: "A chegada de Shalla-Bal", desc: "A Surfista Prateada desce dos céus com um recado: Galactus está a caminho." },
-      { time: "1:30", title: "Esconder a Terra", desc: "Reed propõe o plano mais insano da história: teleportar o planeta inteiro para longe de Galactus." },
+      { time: "0:15", where: "Nova York, Terra-828", title: "Terra-828", desc: "Nova York dos anos 60 como nunca existiu: carros voadores, robôs caseiros e o Baxter Building.", inTrailer: true },
+      { time: "0:40", where: "Times Square, Terra-828", title: "A chegada de Shalla-Bal", desc: "A Surfista Prateada desce dos céus com um recado: Galactus está a caminho.", inTrailer: true },
+      { time: "1:30", where: "Órbita da Terra-828", title: "Esconder a Terra", desc: "Reed propõe o plano mais insano da história: teleportar o planeta inteiro para longe de Galactus." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee — mas o Quarteto foi a primeira HQ que ele e Jack Kirby criaram juntos, em 1961. O ciclo se fecha.",
@@ -707,11 +713,11 @@ const MOVIES = [
     symbol: "🕷",
     tagline: "O filme que ensinou Hollywood a fazer cinema de herói.",
     moments: [
-      { time: "0:25", title: "A picada da aranha", desc: "Uma aranha geneticamente modificada muda a vida de Peter Parker para sempre." },
-      { time: "1:05", title: "O beijo de cabeça para baixo", desc: "Chuva, beco e a cena mais romântica da história dos filmes de herói." },
-      { time: "1:45", title: "O teleférico", desc: "O Duende Verde obriga Peter a escolher entre MJ e um teleférico cheio de crianças — e Nova York revida com tijolos." },
+      { time: "0:25", where: "Laboratório da Columbia University", title: "A picada da aranha", desc: "Uma aranha geneticamente modificada muda a vida de Peter Parker para sempre." },
+      { time: "1:05", where: "Beco chuvoso, Nova York", title: "O beijo de cabeça para baixo", desc: "Chuva, beco e a cena mais romântica da história dos filmes de herói." },
+      { time: "1:45", where: "Ponte Queensboro, Nova York", title: "O teleférico", desc: "O Duende Verde obriga Peter a escolher entre MJ e um teleférico cheio de crianças — e Nova York revida com tijolos.", inTrailer: true },
     ],
-    cameo: { time: "0:58", desc: "Durante o ataque do Duende Verde no festival, Stan Lee protege uma garotinha dos escombros que caem." },
+    cameo: { time: "0:58", where: "Festival na Times Square", desc: "Durante o ataque do Duende Verde, Stan Lee protege uma garotinha dos escombros que caem." },
   },
   {
     id: "spiderman-2",
@@ -724,11 +730,11 @@ const MOVIES = [
     symbol: "🕸",
     tagline: "Considerado por muitos o melhor filme de super-herói já feito.",
     moments: [
-      { time: "0:45", title: "Pizza em 8 minutos", desc: "Peter tenta equilibrar entregas de pizza e heroísmo — e falha gloriosamente." },
-      { time: "1:20", title: "A cena do trem", desc: "Peter para um trem desgovernado com as próprias teias e o corpo. Nova York devolve o favor carregando-o nos braços." },
-      { time: "1:55", title: "O sol no rio", desc: "Octavius afunda o próprio reator de fusão: \"Não morrerei como um monstro.\"" },
+      { time: "0:45", where: "Ruas de Manhattan", title: "Pizza em 8 minutos", desc: "Peter tenta equilibrar entregas de pizza e heroísmo — e falha gloriosamente." },
+      { time: "1:20", where: "Trem elevado, Nova York", title: "A cena do trem", desc: "Peter para um trem desgovernado com as próprias teias e o corpo. Nova York devolve o favor carregando-o nos braços.", inTrailer: true },
+      { time: "1:55", where: "Píer no East River", title: "O sol no rio", desc: "Octavius afunda o próprio reator de fusão: \"Não morrerei como um monstro.\"" },
     ],
-    cameo: { time: "1:18", desc: "Stan Lee puxa uma pessoa para longe dos escombros durante a luta entre o Aranha e o Doutor Octopus." },
+    cameo: { time: "1:18", where: "Calçada em Manhattan", desc: "Stan Lee puxa uma pessoa para longe dos escombros durante a luta entre o Aranha e o Doutor Octopus." },
   },
   {
     id: "spiderman-3",
@@ -741,11 +747,11 @@ const MOVIES = [
     symbol: "🕷",
     tagline: "O traje negro traz à tona o pior de Peter Parker.",
     moments: [
-      { time: "0:35", title: "O simbionte chega", desc: "A gosma negra se funde ao traje durante a noite — e Peter acorda pendurado de cabeça para baixo." },
-      { time: "1:10", title: "Peter malvado", desc: "O Peter do mal arrasa corações e dança pelas ruas de Nova York. Vergonha alheia icônica." },
-      { time: "1:55", title: "Três contra dois", desc: "Peter e Harry, lado a lado uma última vez, contra Venom e Homem-Areia." },
+      { time: "0:35", where: "Apartamento do Peter", title: "O simbionte chega", desc: "A gosma negra se funde ao traje durante a noite — e Peter acorda pendurado de cabeça para baixo.", inTrailer: true },
+      { time: "1:10", where: "Ruas de Nova York", title: "Peter malvado", desc: "O Peter do mal arrasa corações e dança pelas ruas. Vergonha alheia icônica." },
+      { time: "1:55", where: "Canteiro de obras (batalha final)", title: "Três contra dois", desc: "Peter e Harry, lado a lado uma última vez, contra Venom e Homem-Areia.", inTrailer: true },
     ],
-    cameo: { time: "0:52", desc: "Stan Lee lê o letreiro ao lado de Peter: \"Sabe, acho que uma pessoa pode fazer a diferença. 'Nuff said.\"" },
+    cameo: { time: "0:52", where: "Letreiro da Times Square", desc: "Stan Lee lê o letreiro ao lado de Peter: \"Sabe, acho que uma pessoa pode fazer a diferença. 'Nuff said.\"" },
   },
   {
     id: "amazing-spiderman",
@@ -758,11 +764,11 @@ const MOVIES = [
     symbol: "🕷",
     tagline: "Andrew Garfield traz um Peter mais skate, mais ciência, mais Gwen.",
     moments: [
-      { time: "0:30", title: "Skate e teias", desc: "Peter testa seus poderes no skatepark num dos treinos mais estilosos do personagem." },
-      { time: "1:00", title: "Luta na escola", desc: "O Lagarto invade o colégio — com um bibliotecário muito especial de fones de ouvido." },
-      { time: "1:50", title: "Os guindastes", desc: "Os operários de Nova York alinham guindastes para o Aranha ferido balançar até Oscorp. Arrepio garantido." },
+      { time: "0:30", where: "Skatepark do Queens", title: "Skate e teias", desc: "Peter testa seus poderes no skatepark num dos treinos mais estilosos do personagem." },
+      { time: "1:00", where: "Colégio Midtown (biblioteca)", title: "Luta na escola", desc: "O Lagarto invade o colégio — com um bibliotecário muito especial de fones de ouvido.", inTrailer: true },
+      { time: "1:50", where: "Ruas de Manhattan", title: "Os guindastes", desc: "Os operários de Nova York alinham guindastes para o Aranha ferido balançar até Oscorp. Arrepio garantido." },
     ],
-    cameo: { time: "1:02", desc: "Stan Lee é o bibliotecário que ouve música clássica de olhos fechados enquanto Aranha e Lagarto destroem a biblioteca atrás dele." },
+    cameo: { time: "1:02", where: "Biblioteca do colégio Midtown", desc: "Stan Lee é o bibliotecário que ouve música clássica de olhos fechados enquanto Aranha e Lagarto destroem tudo atrás dele." },
   },
   {
     id: "amazing-spiderman-2",
@@ -775,11 +781,11 @@ const MOVIES = [
     symbol: "⚡",
     tagline: "O dia em que o herói falhou — e o cinema de heróis nunca mais foi o mesmo.",
     moments: [
-      { time: "0:15", title: "Electro na Times Square", desc: "Max Dillon vira pura eletricidade no coração de Nova York, com direito a dubstep dos neurônios." },
-      { time: "1:25", title: "O duende de Harry", desc: "Harry Osborn descobre o soro e vira o Duende Verde diante de Peter." },
-      { time: "2:00", title: "A queda da torre", desc: "A teia em forma de mão chega um segundo tarde demais. A cena mais dolorosa de qualquer filme do Aranha." },
+      { time: "0:15", where: "Times Square", title: "Electro na Times Square", desc: "Max Dillon vira pura eletricidade no coração de Nova York.", inTrailer: true },
+      { time: "1:25", where: "Torre Oscorp", title: "O duende de Harry", desc: "Harry Osborn descobre o soro e vira o Duende Verde diante de Peter." },
+      { time: "2:00", where: "Torre do relógio", title: "A queda da torre", desc: "A teia em forma de mão chega um segundo tarde demais. A cena mais dolorosa de qualquer filme do Aranha." },
     ],
-    cameo: { time: "0:22", desc: "Na formatura, Stan Lee aponta para o palco: \"Acho que conheço aquele cara!\"" },
+    cameo: { time: "0:22", where: "Formatura do colégio Midtown", desc: "Stan Lee aponta para o palco: \"Acho que conheço aquele cara!\"" },
   },
   {
     id: "spider-verse",
@@ -792,11 +798,11 @@ const MOVIES = [
     symbol: "🕸",
     tagline: "Qualquer um pode usar a máscara. Animação que mudou a animação.",
     moments: [
-      { time: "0:40", title: "Os Aranhas chegam", desc: "Peter B. Parker, Gwen, Noir, Porco-Aranha e Peni: o multiverso bate à porta do Miles." },
-      { time: "1:10", title: "O salto de fé", desc: "Miles pula do prédio ao som de \"What's Up Danger\" — o maior momento de cinema de 2018." },
-      { time: "1:45", title: "Um novo Aranha", desc: "Miles, finalmente com seu próprio traje, derrota o Rei do Crime e assume o manto do seu universo." },
+      { time: "0:40", where: "Brooklyn, universo do Miles", title: "Os Aranhas chegam", desc: "Peter B. Parker, Gwen, Noir, Porco-Aranha e Peni: o multiverso bate à porta do Miles.", inTrailer: true },
+      { time: "1:10", where: "Telhado de um arranha-céu, Brooklyn", title: "O salto de fé", desc: "Miles pula do prédio ao som de \"What's Up Danger\" — o maior momento de cinema de 2018.", inTrailer: true },
+      { time: "1:45", where: "Acelerador de partículas", title: "Um novo Aranha", desc: "Miles, finalmente com seu próprio traje, derrota o Rei do Crime e assume o manto do seu universo." },
     ],
-    cameo: { time: "0:35", desc: "Stan Lee é o vendedor da loja de fantasias: \"A fantasia sempre acaba servindo... eventualmente.\" Exibido semanas após sua morte." },
+    cameo: { time: "0:35", where: "Loja de fantasias do Brooklyn", desc: "Stan Lee é o vendedor da loja: \"A fantasia sempre acaba servindo... eventualmente.\" Exibido semanas após sua morte." },
   },
   {
     id: "across-spider-verse",
@@ -809,9 +815,9 @@ const MOVIES = [
     symbol: "∞",
     tagline: "Miles contra o multiverso inteiro — e contra o próprio roteiro.",
     moments: [
-      { time: "0:30", title: "Gwen na Terra-65", desc: "A abertura em aquarela com a bateria da Gwen vale um filme inteiro." },
-      { time: "1:15", title: "A perseguição da Sociedade Aranha", desc: "Centenas de Aranhas caçando Miles por todos os universos — easter egg por segundo." },
-      { time: "2:05", title: "Terra-42", desc: "Miles acorda no universo errado, diante de si mesmo como Gatuno. Gancho brutal para o próximo filme." },
+      { time: "0:30", where: "Terra-65", title: "Gwen na Terra-65", desc: "A abertura em aquarela com a bateria da Gwen vale um filme inteiro.", inTrailer: true },
+      { time: "1:35", where: "Nova York 2099 / Sociedade Aranha", title: "A perseguição da Sociedade", desc: "Centenas de Aranhas caçando Miles por todos os universos — easter egg por segundo.", inTrailer: true },
+      { time: "2:05", where: "Terra-42", title: "Terra-42", desc: "Miles acorda no universo errado, diante de si mesmo como Gatuno. Gancho brutal para o próximo filme." },
     ],
     cameo: null,
     cameoNote: "Sem cameo físico, mas Stan Lee aparece em recortes e homenagens visuais espalhados pelo multiverso animado.",
@@ -827,11 +833,11 @@ const MOVIES = [
     symbol: "✕",
     tagline: "O filme que provou, em 2000, que quadrinhos levavam a sério no cinema.",
     moments: [
-      { time: "0:10", title: "A jaula do Wolverine", desc: "Logan luta por dinheiro numa jaula em Alberta — a apresentação perfeita do personagem." },
-      { time: "0:50", title: "Ataque à escola", desc: "A Irmandade invade a mansão Xavier e os alunos mostram seus poderes pela primeira vez." },
-      { time: "1:30", title: "A Estátua da Liberdade", desc: "O plano de Magneto no topo da estátua, com a equipe unida pela primeira vez." },
+      { time: "0:10", where: "Alberta, Canadá", title: "A jaula do Wolverine", desc: "Logan luta por dinheiro numa jaula — a apresentação perfeita do personagem." },
+      { time: "0:50", where: "Mansão Xavier, Westchester", title: "Ataque à escola", desc: "A Irmandade invade a mansão Xavier e os alunos mostram seus poderes pela primeira vez." },
+      { time: "1:30", where: "Estátua da Liberdade, Nova York", title: "O plano de Magneto", desc: "O confronto no topo da estátua, com a equipe unida pela primeira vez.", inTrailer: true },
     ],
-    cameo: { time: "0:42", desc: "Stan Lee é o vendedor de cachorro-quente na praia quando o Senador Kelly emerge do mar, transformado." },
+    cameo: { time: "0:42", where: "Praia (resgate do Senador Kelly)", desc: "Stan Lee é o vendedor de cachorro-quente na praia quando o Senador Kelly emerge do mar, transformado." },
   },
   {
     id: "days-of-future-past",
@@ -844,9 +850,9 @@ const MOVIES = [
     symbol: "⌛",
     tagline: "Passado e futuro colidem para impedir o fim dos mutantes.",
     moments: [
-      { time: "0:10", title: "O futuro sombrio", desc: "Os Sentinelas caçam os últimos mutantes num futuro devastado — os X-Men morrem, voltam e lutam de novo." },
-      { time: "0:55", title: "A cozinha do Mercúrio", desc: "Quicksilver corre em câmera ultra-lenta ao som de \"Time in a Bottle\": a cena mais inventiva da franquia." },
-      { time: "1:50", title: "O estádio voador", desc: "Magneto arranca um estádio inteiro do chão e o derruba ao redor da Casa Branca." },
+      { time: "0:10", where: "Futuro devastado (2023)", title: "O futuro sombrio", desc: "Os Sentinelas caçam os últimos mutantes — os X-Men morrem, voltam e lutam de novo.", inTrailer: true },
+      { time: "0:55", where: "Pentágono (cozinha), 1973", title: "A cozinha do Mercúrio", desc: "Quicksilver corre em câmera ultra-lenta ao som de \"Time in a Bottle\": a cena mais inventiva da franquia.", inTrailer: true },
+      { time: "1:50", where: "Washington D.C., 1973", title: "O estádio voador", desc: "Magneto arranca um estádio inteiro do chão e o derruba ao redor da Casa Branca.", inTrailer: true },
     ],
     cameo: null,
     cameoNote: "Um dos raros filmes X-Men sem cameo de Stan Lee — ele estava afastado das gravações na época.",
@@ -862,11 +868,11 @@ const MOVIES = [
     symbol: "⚔",
     tagline: "Com grande poder, vem uma total irresponsabilidade.",
     moments: [
-      { time: "0:05", title: "A abertura em câmera lenta", desc: "Créditos sarcásticos sobre um massacre em câmera lenta no viaduto. O tom está definido." },
-      { time: "0:30", title: "12 balas", desc: "Deadpool conta as balas que restam enquanto massacra os capangas de Ajax." },
-      { time: "1:25", title: "A quarta parede cai", desc: "Deadpool vira para a câmera no meio da luta final e reclama do orçamento do filme." },
+      { time: "0:05", where: "Viaduto (abertura)", title: "A abertura em câmera lenta", desc: "Créditos sarcásticos sobre um massacre em câmera lenta no viaduto. O tom está definido.", inTrailer: true },
+      { time: "0:30", where: "Viaduto", title: "12 balas", desc: "Deadpool conta as balas que restam enquanto massacra os capangas de Ajax.", inTrailer: true },
+      { time: "1:25", where: "Porta-aviões sucateado", title: "A quarta parede cai", desc: "Deadpool vira para a câmera no meio da luta final e reclama do orçamento do filme." },
     ],
-    cameo: { time: "0:38", desc: "Stan Lee é o DJ do clube de strip onde Vanessa trabalha — apresentando a atração principal." },
+    cameo: { time: "0:38", where: "Clube noturno (cena da Vanessa)", desc: "Stan Lee é o DJ do clube onde Vanessa trabalha — apresentando a atração principal." },
   },
   {
     id: "deadpool-2",
@@ -879,9 +885,9 @@ const MOVIES = [
     symbol: "②",
     tagline: "Mais sorte, mais X-Force, mais problemas.",
     moments: [
-      { time: "0:45", title: "A X-Force em ação", desc: "A equipe recém-formada salta de paraquedas num dia de vento. Termina como você imagina." },
-      { time: "1:10", title: "Domino e a sorte", desc: "A prova de que 'sorte' é o superpoder mais cinematográfico já criado." },
-      { time: "1:50", title: "Pós-créditos definitivo", desc: "Deadpool viaja no tempo 'corrigindo' a linha do tempo — incluindo certos filmes que preferimos esquecer." },
+      { time: "0:45", where: "Céu (salto da X-Force)", title: "A X-Force em ação", desc: "A equipe recém-formada salta de paraquedas num dia de vento. Termina como você imagina.", inTrailer: true },
+      { time: "1:10", where: "Ruas da cidade (comboio)", title: "Domino e a sorte", desc: "A prova de que 'sorte' é o superpoder mais cinematográfico já criado.", inTrailer: true },
+      { time: "1:50", where: "Pós-créditos", title: "Pós-créditos definitivo", desc: "Deadpool viaja no tempo 'corrigindo' a linha do tempo — incluindo certos filmes que preferimos esquecer." },
     ],
     cameo: null,
     cameoNote: "Sem cameo físico: Stan Lee aparece apenas como grafite num muro. Foi seu último ano de vida — Deadpool & Wolverine o homenagearia anos depois.",
@@ -897,9 +903,9 @@ const MOVIES = [
     symbol: "✕",
     tagline: "O faroeste definitivo dos super-heróis. O adeus de Hugh Jackman.",
     moments: [
-      { time: "0:08", title: "O velho Logan", desc: "Um Wolverine envelhecido, com garras que falham, ainda enfrenta uma gangue inteira por um carro." },
-      { time: "1:10", title: "O hotel cassino", desc: "Laura, Charles e Logan: a família improvisada no que é quase uma cena de paz." },
-      { time: "2:00", title: "A floresta", desc: "Logan usa o soro pela última vez para salvar as crianças. A cruz no túmulo vira um X." },
+      { time: "0:08", where: "Posto de gasolina, El Paso", title: "O velho Logan", desc: "Um Wolverine envelhecido, com garras que falham, ainda enfrenta uma gangue inteira por um carro." },
+      { time: "1:10", where: "Hotel cassino, Oklahoma City", title: "O hotel", desc: "Laura, Charles e Logan: a família improvisada no que é quase uma cena de paz." },
+      { time: "2:00", where: "Floresta na fronteira do Canadá", title: "A floresta", desc: "Logan usa o soro pela última vez para salvar as crianças. A cruz no túmulo vira um X." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee: o tom sombrio do filme dispensou a tradição. A cena pós-créditos imaginada nunca aconteceu.",
@@ -915,11 +921,11 @@ const MOVIES = [
     symbol: "𝕍",
     tagline: "Nós somos Venom.",
     moments: [
-      { time: "0:35", title: "A primeira transformação", desc: "O simbionte toma conta de Eddie no restaurante — e o anti-herói nasce comendo lagosta viva." },
-      { time: "0:55", title: "Perseguição de moto", desc: "Venom estica braços, derruba drones e vira a moto no ar pelas ladeiras de São Francisco." },
-      { time: "1:30", title: "Venom vs. Riot", desc: "Dois simbiontes se fundem e se rasgam numa luta de CGI gloriosamente exagerada." },
+      { time: "0:35", where: "Restaurante em São Francisco", title: "A primeira transformação", desc: "O simbionte toma conta de Eddie no restaurante — e o anti-herói nasce comendo lagosta viva.", inTrailer: true },
+      { time: "0:55", where: "Ladeiras de São Francisco", title: "Perseguição de moto", desc: "Venom estica braços, derruba drones e vira a moto no ar.", inTrailer: true },
+      { time: "1:30", where: "Plataforma de lançamento", title: "Venom vs. Riot", desc: "Dois simbiontes se fundem e se rasgam numa luta gloriosamente exagerada." },
     ],
-    cameo: { time: "1:40", desc: "Stan Lee passeia com o cachorro e aconselha Eddie: \"Não desista dela. Nenhum dos dois.\" — falando com os dois, simbionte incluso." },
+    cameo: { time: "1:40", where: "Rua de São Francisco", desc: "Stan Lee passeia com o cachorro e aconselha Eddie: \"Não desista dela. Nenhum dos dois.\" — falando com os dois, simbionte incluso." },
   },
   {
     id: "venom-2",
@@ -932,9 +938,9 @@ const MOVIES = [
     symbol: "🩸",
     tagline: "O caos vermelho de Cletus Kasady chega às telas.",
     moments: [
-      { time: "0:40", title: "A fuga de Kasady", desc: "O serial killer vira Carnificina na câmara de injeção letal — e o caos sai do controle." },
-      { time: "0:55", title: "Venom na festa", desc: "Coração partido por Eddie, o simbionte vai sozinho a uma festa rave. Série de TV material." },
-      { time: "1:30", title: "Pós-créditos multiversal", desc: "A TV do motel mostra o Homem-Aranha de Tom Holland — os universos acabaram de se tocar." },
+      { time: "0:40", where: "Prisão de San Quentin", title: "A fuga de Kasady", desc: "O serial killer vira Carnificina na câmara de injeção letal — e o caos sai do controle.", inTrailer: true },
+      { time: "0:55", where: "Festa rave", title: "Venom na festa", desc: "Coração partido por Eddie, o simbionte vai sozinho a uma festa rave." },
+      { time: "1:30", where: "Quarto de motel (pós-créditos)", title: "Pós-créditos multiversal", desc: "A TV do motel mostra o Homem-Aranha de Tom Holland — os universos acabaram de se tocar." },
     ],
     cameo: null,
     cameoNote: "Sem cameo de Stan Lee. A cena pós-créditos, porém, mudou para sempre a relação entre Sony e MCU.",
@@ -1106,6 +1112,24 @@ MOVIES.forEach((m) => {
   if (TRAILERS[m.id]) m.trailer = TRAILERS[m.id];
 });
 
+/* ---------- VITRINE DE MÍDIA (stills em destaque) ---------- */
+const FEATURED = [
+  "endgame",
+  "infinity-war",
+  "spiderman-no-way-home",
+  "spider-verse",
+  "across-spider-verse",
+  "deadpool-wolverine",
+  "civil-war",
+  "avengers",
+  "black-panther",
+  "gotg3",
+  "thor3",
+  "logan",
+  "fantastic-four",
+  "amazing-spiderman",
+];
+
 /* ---------- NOTÍCIAS / CONTEÚDO NATIVO ----------
    Base local sempre disponível: renderiza na hora, sem depender
    de API. Se a busca ao vivo (Google News) responder, a seção
@@ -1270,7 +1294,7 @@ const COMICS = [
     year: 1991,
     creators: "Jim Starlin · George Pérez",
     gradient: ["#1a1a3d", "#f1c40f"],
-    why: "Thanos estala os dedos pela primeira vez. A saga que inspirou Guerra Infinita e Ultimato, com o Manopla reunida e metade do universo apagada.",
+    why: "Thanos estala os dedos pela primeira vez. A saga que inspirou Guerra Infinita e Ultimato, com a Manopla reunida e metade do universo apagada.",
   },
   {
     title: "Guerras Secretas",
@@ -1355,24 +1379,6 @@ const STAN_LEE = {
   motto: "Excelsior!",
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
-
-/* ---------- VITRINE DE MÍDIA (stills em destaque) ---------- */
-const FEATURED = [
-  "endgame",
-  "infinity-war",
-  "spiderman-no-way-home",
-  "spider-verse",
-  "across-spider-verse",
-  "deadpool-wolverine",
-  "civil-war",
-  "avengers",
-  "black-panther",
-  "gotg3",
-  "thor3",
-  "logan",
-  "fantastic-four",
-  "amazing-spiderman",
-];
 
 window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE };
 })();

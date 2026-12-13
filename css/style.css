@@ -1250,7 +1250,23 @@ body {
   padding: 6px 0;
 }
 .moment h5 { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.5px; margin-bottom: 4px; }
-.moment p { color: var(--text-dim); font-size: 0.95rem; }
+.moment p { color: var(--text-dim); font-size: 0.95rem; margin-top: 4px; }
+.moment .where, .stan-box .where {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.in-trailer { color: #2ecc71; }
+.time-note {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 14px;
+  letter-spacing: 0.3px;
+}
 
 .modal .stan-box {
   margin-top: 20px;
