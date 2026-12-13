@@ -90,6 +90,50 @@ test("rejeita nome acima do tamanho máximo", () => {
   assert.equal(lib.validateName("x".repeat(lib.NAME_MAX_LENGTH)), true);
 });
 
+console.log("\n== stripHtml ==");
+
+test("remove tags mantendo o texto", () => {
+  assert.equal(lib.stripHtml('<a href="https://x.com">Marvel anuncia filme</a>'), "Marvel anuncia filme");
+  assert.equal(lib.stripHtml("<p>Olá <b>mundo</b></p>"), "Olá mundo");
+});
+
+test("lida com entrada vazia e nula", () => {
+  assert.equal(lib.stripHtml(""), "");
+  assert.equal(lib.stripHtml(null), "");
+});
+
+console.log("\n== truncate ==");
+
+test("corta texto longo com reticências", () => {
+  const long = "a".repeat(300);
+  const out = lib.truncate(long, 100);
+  assert.equal(out.length, 101); // 100 + "…"
+  assert.ok(out.endsWith("…"));
+});
+
+test("mantém texto curto intacto", () => {
+  assert.equal(lib.truncate("curto", 100), "curto");
+});
+
+test("não corta palavra no meio quando possível", () => {
+  const out = lib.truncate("homem aranha de volta ao lar", 12);
+  assert.ok(!out.endsWith("an…"), "cortou no meio da palavra");
+});
+
+console.log("\n== safeUrl (defesa contra javascript: e afins) ==");
+
+test("aceita apenas http/https", () => {
+  assert.equal(lib.safeUrl("https://site.com/noticia"), "https://site.com/noticia");
+  assert.equal(lib.safeUrl("http://site.com"), "http://site.com");
+});
+
+test("bloqueia protocolos perigosos", () => {
+  assert.equal(lib.safeUrl("javascript:alert(1)"), "");
+  assert.equal(lib.safeUrl("data:text/html,<script>"), "");
+  assert.equal(lib.safeUrl("vbscript:x"), "");
+  assert.equal(lib.safeUrl(null), "");
+});
+
 console.log("\n== Integridade do catálogo (regressão) ==");
 
 test("catálogo não está vazio", () => {
@@ -113,6 +157,14 @@ test("todo filme tem momentos épicos", () => {
 test("todo filme tem cameo ou nota de tributo", () => {
   for (const m of MOVIES) {
     assert.ok(m.cameo || m.cameoNote, `sem cameo/tributo: ${m.id}`);
+  }
+});
+
+test("trailers são IDs válidos do YouTube (11 caracteres)", () => {
+  const withTrailer = MOVIES.filter((m) => m.trailer);
+  assert.ok(withTrailer.length >= 20, "trailers demais ausentes");
+  for (const m of withTrailer) {
+    assert.match(m.trailer, /^[A-Za-z0-9_-]{11}$/, `ID inválido em ${m.id}`);
   }
 });
 

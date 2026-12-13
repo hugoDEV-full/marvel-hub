@@ -5,45 +5,96 @@
    ============================================================ */
 
 const { API_CONFIG, MOVIES, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
-const { escapeHtml, validateEmail, validateName, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
+const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
-   1. NOTÍCIAS — tenta API real, cai para curadoria local
+   1. NOTÍCIAS REAIS — Google News RSS (sem chave de API),
+      com fallback para TMDB (se houver chave) e curadoria local
    ============================================================ */
+const NEWS_RSS =
+  "https://news.google.com/rss/search?q=" +
+  encodeURIComponent("marvel OR vingadores OR homem-aranha quando:30d") +
+  "&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+
+/* Proxies CORS públicos, tentados em ordem. */
+const CORS_PROXIES = [
+  (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+  (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+];
+
+function formatNewsDate(pubDate) {
+  const d = new Date(pubDate);
+  if (isNaN(d)) return "";
+  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+}
+
+async function fetchGoogleNews() {
+  for (const wrap of CORS_PROXIES) {
+    try {
+      const res = await fetch(wrap(NEWS_RSS));
+      if (!res.ok) continue;
+      const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
+      const items = [...xml.querySelectorAll("item")]
+        .map((item) => ({
+          tag: "AO VIVO",
+          date: formatNewsDate(item.querySelector("pubDate")?.textContent),
+          title: item.querySelector("title")?.textContent || "",
+          summary: truncate(stripHtml(item.querySelector("description")?.textContent), 160),
+          source: item.querySelector("source")?.textContent || "Google News",
+          link: safeUrl(item.querySelector("link")?.textContent),
+        }))
+        .filter((n) => n.title && n.link)
+        .slice(0, 6);
+      if (items.length) return { items, source: "Google News" };
+    } catch (err) {
+      console.warn("Proxy de notícias falhou:", err.message);
+    }
+  }
+  return null;
+}
 async function loadNews() {
   const badge = document.getElementById("api-badge");
-  let items = NEWS_FALLBACK;
-  let live = false;
 
+  // 1) TMDB, se o usuário configurou uma chave
   if (API_CONFIG.tmdbApiKey) {
     try {
       const url = `https://api.themoviedb.org/3/search/movie?api_key=${API_CONFIG.tmdbApiKey}&query=marvel&language=pt-BR&sort_by=popularity.desc`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("TMDB " + res.status);
       const data = await res.json();
-      items = data.results.slice(0, 6).map((m) => ({
+      const items = data.results.slice(0, 6).map((m) => ({
         tag: "TMDB AO VIVO",
         date: m.release_date ? m.release_date.slice(0, 4) : "—",
         title: m.title,
         summary: m.overview || "Sem sinopse disponível em português.",
         source: "The Movie Database",
+        link: "",
       }));
-      live = true;
+      setBadge(badge, "API ao vivo · TMDB");
+      renderNews(items);
+      return;
     } catch (err) {
-      console.warn("Falha na API, usando curadoria local:", err.message);
+      console.warn("TMDB falhou, tentando Google News:", err.message);
     }
   }
 
-  if (badge) {
-    if (live) {
-      badge.classList.add("live");
-      badge.innerHTML = '<span class="dot"></span> API ao vivo';
-    } else {
-      badge.innerHTML = '<span class="dot"></span> Curadoria local · configure uma chave de API';
-    }
+  // 2) Google News RSS — notícias reais, sem chave
+  const live = await fetchGoogleNews();
+  if (live) {
+    setBadge(badge, "API ao vivo · Google News");
+    renderNews(live.items);
+    return;
   }
 
-  renderNews(items);
+  // 3) Curadoria local
+  setBadge(badge, "Curadoria local · API indisponível no momento", false);
+  renderNews(NEWS_FALLBACK);
+}
+
+function setBadge(badge, text, live = true) {
+  if (!badge) return;
+  badge.classList.toggle("live", live);
+  badge.innerHTML = `<span class="dot"></span> ${escapeHtml(text)}`;
 }
 
 function renderNews(items) {
@@ -56,7 +107,10 @@ function renderNews(items) {
         <span class="tag">${escapeHtml(n.tag)}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p>${escapeHtml(n.summary)}</p>
-        <footer><span>${escapeHtml(n.source)}</span><span>${escapeHtml(n.date)}</span></footer>
+        <footer>
+          <span>${escapeHtml(n.source)} · ${escapeHtml(n.date)}</span>
+          ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="news-link">Ler na fonte ↗</a>` : ""}
+        </footer>
       </article>`
     )
     .join("");
@@ -162,6 +216,13 @@ function openModal(id, tab) {
       <div class="meta"><span>${m.year}</span><span>Fase ${m.phase}</span><span>${escapeHtml(m.runtime)}</span></div>
     </div>
     <div class="modal-body">
+      ${
+        m.trailer
+          ? `<div class="trailer-box">
+               <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(m.trailer)}" title="Trailer oficial de ${escapeHtml(m.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+             </div>`
+          : ""
+      }
       <div class="moments-list">${momentsHtml}</div>
       ${stanHtml}
     </div>`;

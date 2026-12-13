@@ -37,5 +37,32 @@
     return trimmed.length >= 2 && trimmed.length <= NAME_MAX_LENGTH;
   }
 
-  return { escapeHtml, validateEmail, validateName, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH };
+  /* Remove marcação HTML de descrições vindas de feeds RSS. */
+  function stripHtml(html) {
+    if (html === null || html === undefined) return "";
+    return String(html)
+      .replace(/<[^>]*>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /* Corta texto em max caracteres sem quebrar a última palavra. */
+  function truncate(text, max) {
+    if (!text) return "";
+    const clean = String(text);
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut) + "…";
+  }
+
+  /* Só devolve a URL se for http(s); qualquer outro protocolo vira "".
+     Evita links javascript:/data: vindos de fontes externas (SECURITY.md). */
+  function safeUrl(url) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+  }
+
+  return { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH };
 });

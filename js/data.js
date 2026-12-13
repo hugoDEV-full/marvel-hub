@@ -469,6 +469,40 @@ const NEWS_FALLBACK = [
   },
 ];
 
+/* ---------- TRAILERS OFICIAIS (YouTube) ----------
+   IDs verificados via API oEmbed — canais Marvel Entertainment
+   e Sony Pictures. Incorporados com youtube-nocookie (privacidade).
+--------------------------------------------------------- */
+const TRAILERS = {
+  "iron-man": "8ugaeA-nMTc",
+  "hulk": "xbqNb2PFKKA",
+  "iron-man-2": "wKtcmiifycU",
+  "thor": "JOddp-nlNvQ",
+  "cap1": "JerVrbLldXw",
+  "avengers": "eOrNdBpGMv8",
+  "iron-man-3": "YLorLVa95Xo",
+  "thor2": "npvJ9FTgZbM",
+  "cap2": "7SlILk2WMTI",
+  "gotg": "d96cjJhvlMA",
+  "ultron": "tmeOjFno6Do",
+  "ant-man": "pWdKf3MneyI",
+  "civil-war": "dKrVegVI0Us",
+  "doctor-strange": "HSzx-zryEgM",
+  "gotg2": "dW1BIid8Osg",
+  "spiderman-homecoming": "rk-dF1lIbIg",
+  "thor3": "ue80QwXMRHg",
+  "black-panther": "xjDjIWPwcPU",
+  "infinity-war": "6ZfuNTqbHE8",
+  "ant-man-wasp": "UUkn-enk2RU",
+  "captain-marvel": "Z1BCujX3pw8",
+  "endgame": "TcMBFSGVi1c",
+  "spiderman-far-from-home": "Nt9L1jCKGnE",
+  "spiderman-no-way-home": "JfVOs4VSpmA",
+};
+MOVIES.forEach((m) => {
+  if (TRAILERS[m.id]) m.trailer = TRAILERS[m.id];
+});
+
 /* ---------- ESTATÍSTICAS ---------- */
 const STAN_LEE = {
   name: "Stan Lee",
