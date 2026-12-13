@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARVEL HUB — Universo, Notícias e Mapa de Filmes</title>
+  <meta name="description" content="Portal de fãs da Marvel: notícias, mapa interativo de filmes com momentos épicos e todos os cameos de Stan Lee. Cadastre-se para receber conteúdo exclusivo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e62429'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-box">MARVEL</span>
+        <span class="sub">HUB</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#timeline">Mapa de Filmes</a></li>
+        <li><a href="#cameos">Stan Lee</a></li>
+        <li><a href="#cadastro" class="nav-cta"><span>Cadastre-se</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <svg class="hero-webs" id="webs" preserveAspectRatio="xMidYMid slice"></svg>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-kicker">✦ O portal definitivo dos fãs</span>
+          <h1 class="hero-title">
+            <span class="line"><span>UNIVERSO</span></span>
+            <span class="line"><span>MARVEL</span></span>
+            <span class="line"><span>SEM LIMITES</span></span>
+          </h1>
+          <p class="hero-desc">
+            Notícias fresquinhas, o mapa completo dos filmes com os momentos mais épicos
+            e o radar de todos os cameos do Stan Lee — tudo em um só lugar, feito de fã para fã.
+          </p>
+          <div class="hero-actions">
+            <a href="#timeline" class="btn btn-primary"><span>⚡ Explorar o mapa</span></a>
+            <a href="#cadastro" class="btn btn-ghost"><span>Receber novidades</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+          <div class="shield" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b id="stat-films">0</b><span>Filmes mapeados</span></div>
+        <div class="stat"><b id="stat-moments">0</b><span>Momentos épicos</span></div>
+        <div class="stat"><b id="stat-cameos">0</b><span>Cameos do Stan</span></div>
+        <div class="stat"><b>4</b><span>Fases do MCU</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <!-- ============ NOTÍCIAS ============ -->
+  <section class="section" id="noticias">
+    <div class="container">
+      <div class="news-head">
+        <div>
+          <span class="section-tag">Direto do multiverso</span>
+          <h2 class="section-title">Últimas <span class="accent">notícias</span></h2>
+          <p class="section-sub">
+            Filmes, séries, quadrinhos e games — o que está rolando no universo Marvel,
+            com foco no Homem-Aranha e nos Vingadores.
+          </p>
+        </div>
+        <span class="api-badge" id="api-badge"><span class="dot"></span> Conectando…</span>
+      </div>
+      <div class="news-grid" id="news-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ MAPA DE FILMES ============ -->
+  <section class="section" id="timeline">
+    <div class="container">
+      <span class="section-tag">Linha do tempo sagrada</span>
+      <h2 class="section-title">Mapa de <span class="accent">filmes</span></h2>
+      <p class="section-sub">
+        Cada filme do MCU com seus momentos mais épicos (e o minuto exato para assistir)
+        e o cameo do Stan Lee em cada um. Filtre por fase e monte sua maratona perfeita.
+      </p>
+
+      <div class="phase-filters" id="phase-filters"></div>
+      <div class="timeline-track" id="timeline-track"></div>
+    </div>
+  </section>
+
+  <!-- ============ STAN LEE ============ -->
+  <section class="section" id="cameos">
+    <div class="container">
+      <div class="cameo-hero">
+        <div class="cameo-counter reveal">
+          <div class="big" id="cameo-count">0</div>
+          <p>Cameos catalogados no MCU</p>
+          <div class="stan-motto">"Excelsior!"</div>
+        </div>
+        <div class="cameo-bio reveal">
+          <span class="section-tag">A lenda</span>
+          <h3>Stan Lee</h3>
+          <div class="years">1922 — 2018</div>
+          <p>
+            Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro
+            e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro
+            para os fãs. Este radar cataloga cada aparição — com o minuto exato de cada uma.
+          </p>
+        </div>
+      </div>
+      <div class="cameo-grid" id="cameo-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ CADASTRO ============ -->
+  <section class="section" id="cadastro">
+    <div class="container signup-wrap">
+      <div class="reveal">
+        <span class="section-tag">Junte-se à iniciativa</span>
+        <h2 class="section-title">Receba conteúdo <span class="accent">exclusivo</span></h2>
+        <p class="section-sub">
+          Cadastre-se na base do Marvel Hub e fique por dentro de tudo antes de todo mundo.
+        </p>
+        <ul class="benefits">
+          <li>
+            <span class="ico">📡</span>
+            <div><b>Alertas de notícias</b>Novidades sobre filmes, séries e trailers assim que saem.</div>
+          </li>
+          <li>
+            <span class="ico">🎬</span>
+            <div><b>Guias de maratona</b>Roteiros completos com os momentos épicos e easter eggs de cada fase.</div>
+          </li>
+          <li>
+            <span class="ico">🕷</span>
+            <div><b>Conteúdo do Aranha</b>Tudo sobre o Teioso: filmes, jogos e as HQs que inspiraram cada cena.</div>
+          </li>
+          <li>
+            <span class="ico">★</span>
+            <div><b>Radar Stan Lee</b>Atualizações do mapa de cameos e curiosidades da lenda.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card reveal" id="form-card">        <form id="signup-form" novalidate>
+          <h3 class="form-title">CADASTRO DE RECRUTA</h3>
+          <p class="form-sub">Preencha seus dados e escolha seu herói. Sem spam — prometido pelo Capitão.</p>
+
+          <div class="field">
+            <span class="msg"></span>
+            <input type="text" id="f-name" maxlength="80" placeholder="Seu nome ou codinome de herói" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <span class="msg"></span>
+            <input type="email" id="f-email" maxlength="254" placeholder="Seu melhor e-mail" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <span class="msg"></span>
+            <select id="f-hero">
+              <option value="">Herói favorito…</option>
+              <option value="homem-aranha">🕷 Homem-Aranha</option>
+              <option value="homem-de-ferro">🤖 Homem de Ferro</option>
+              <option value="capitao-america">🛡 Capitão América</option>
+              <option value="thor">⚡ Thor</option>
+              <option value="hulk">💚 Hulk</option>
+              <option value="pantera-negra">◆ Pantera Negra</option>
+              <option value="doutor-estranho">◬ Doutor Estranho</option>
+              <option value="capita-marvel">✰ Capitã Marvel</option>
+              <option value="viuva-negra">◉ Viúva Negra</option>
+              <option value="guardioes">✦ Guardiões da Galáxia</option>
+            </select>
+          </div>
+
+          <div class="checks">
+            <label><input type="checkbox" name="interests" value="noticias" checked /> Notícias</label>
+            <label><input type="checkbox" name="interests" value="lancamentos" checked /> Lançamentos</label>
+            <label><input type="checkbox" name="interests" value="easter-eggs" /> Easter eggs</label>
+            <label><input type="checkbox" name="interests" value="quadrinhos" /> Quadrinhos</label>
+          </div>
+
+          <div class="field consent">
+            <span class="msg"></span>
+            <label>
+              <input type="checkbox" id="f-consent" />
+              <span>
+                Autorizo o uso do meu nome e e-mail para receber conteúdo do Marvel Hub
+                (consentimento — art. 7º, I da LGPD). Seus dados ficam apenas neste navegador.
+                <a href="privacidade.html" target="_blank">Política de Privacidade</a>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary"><span>Quero entrar para o time ⚡</span></button>
+          <p class="subscribers-count" id="subscribers-count"></p>
+        </form>
+
+        <div class="form-success">
+          <div>
+            <div class="boom">BOOM!</div>
+            <h4>Bem-vindo(a) ao time, <span id="success-name"></span>!</h4>
+            <p>Cadastro confirmado. Os próximos segredos do multiverso chegam primeiro para você.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descadastro (direito de exclusão — art. 18 da LGPD) -->
+    <div class="container">
+      <form class="unsubscribe reveal" id="unsubscribe-form" novalidate>
+        <span>Quer sair da base?</span>
+        <input type="email" id="u-email" maxlength="254" placeholder="Seu e-mail cadastrado" aria-label="E-mail para descadastro" />
+        <button type="submit" class="mini-btn">Remover meus dados</button>
+      </form>
+    </div>
+  </section>
+  <!-- ============ FOOTER ============ -->
+  <footer class="site">
+    <div class="container">
+      <span class="footer-logo">MARVEL</span>
+      <p class="creator-credit">
+        Criado e desenvolvido por
+        <b>Hugo Leonardo</b>
+        <span class="role">Engenheiro de Software · Criador do Marvel Hub</span>
+      </p>
+      <p class="creator-credit">
+        <a href="https://github.com/hugoDEV-full" target="_blank" rel="noopener" style="color: var(--text-dim);">github.com/hugoDEV-full</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:hugo.leonardo.jobs@gmail.com" style="color: var(--text-dim);">hugo.leonardo.jobs@gmail.com</a>
+      </p>
+      <p class="fan-note">
+        Site feito por fãs, para fãs, sem afiliação com Marvel Studios ou Disney.
+        Marvel, Homem-Aranha, Vingadores e todos os personagens citados são marcas de seus respectivos detentores.
+        <br /><a href="privacidade.html" style="color: var(--text-dim);">Política de Privacidade (LGPD)</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL ============ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/lib.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Teia de aranha decorativa do hero (gerada via script inline) -->
+  <script>
+    (function () {
+      const svg = document.getElementById("webs");
+      const W = window.innerWidth, H = window.innerHeight;
+      let paths = "";
+      // Cantos superiores: teias radiais
+      const corners = [[0, 0], [W, 0]];
+      corners.forEach(([cx, cy]) => {
+        for (let i = 0; i <= 5; i++) {
+          const ang = (Math.PI / 2) * (i / 5) + (cx === 0 ? 0 : Math.PI / 2);
+          const x2 = cx + Math.cos(ang) * 340;
+          const y2 = cy + Math.sin(ang) * 340;
+          paths += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>`;
+        }
+        for (let r = 70; r <= 340; r += 70) {
+          let arc = "";
+          for (let i = 0; i <= 20; i++) {
+            const ang = (Math.PI / 2) * (i / 20) + (cx === 0 ? 0 : Math.PI / 2);
+            const sag = r * 0.06 * Math.sin((i / 20) * Math.PI * 5);
+            const x = cx + Math.cos(ang) * (r - sag);
+            const y = cy + Math.sin(ang) * (r - sag);
+            arc += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+          }
+          paths += `<path d="${arc}" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/>`;
+        }
+      });
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = paths;
+    })();
+  </script>
+</body>
+</html>

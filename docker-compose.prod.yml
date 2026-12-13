@@ -1,0 +1,22 @@
+# MARVEL HUB — produção (Docker Compose)
+# Padrão: contexto/DEPLOY.md — sem container_name fixo (isolamento
+# por diretório), env via .env, restart, rotação de logs, limites.
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      - TZ=America/Sao_Paulo
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: ${APP_MEM_LIMIT:-128M}
+          cpus: "${APP_CPU_LIMIT:-0.5}"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

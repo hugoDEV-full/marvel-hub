@@ -1,0 +1,428 @@
+/* ============================================================
+   MARVEL HUB — Lógica da aplicação
+   Notícias via API (com fallback), linha do tempo, cameos,
+   modal, cadastro e animações.
+   ============================================================ */
+
+const { API_CONFIG, MOVIES, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
+const { escapeHtml, validateEmail, validateName, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
+
+/* ============================================================
+   1. NOTÍCIAS — tenta API real, cai para curadoria local
+   ============================================================ */
+async function loadNews() {
+  const badge = document.getElementById("api-badge");
+  let items = NEWS_FALLBACK;
+  let live = false;
+
+  if (API_CONFIG.tmdbApiKey) {
+    try {
+      const url = `https://api.themoviedb.org/3/search/movie?api_key=${API_CONFIG.tmdbApiKey}&query=marvel&language=pt-BR&sort_by=popularity.desc`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("TMDB " + res.status);
+      const data = await res.json();
+      items = data.results.slice(0, 6).map((m) => ({
+        tag: "TMDB AO VIVO",
+        date: m.release_date ? m.release_date.slice(0, 4) : "—",
+        title: m.title,
+        summary: m.overview || "Sem sinopse disponível em português.",
+        source: "The Movie Database",
+      }));
+      live = true;
+    } catch (err) {
+      console.warn("Falha na API, usando curadoria local:", err.message);
+    }
+  }
+
+  if (badge) {
+    if (live) {
+      badge.classList.add("live");
+      badge.innerHTML = '<span class="dot"></span> API ao vivo';
+    } else {
+      badge.innerHTML = '<span class="dot"></span> Curadoria local · configure uma chave de API';
+    }
+  }
+
+  renderNews(items);
+}
+
+function renderNews(items) {
+  const grid = document.getElementById("news-grid");
+  // Dados podem vir de API externa: tudo passa por escapeHtml (XSS — SECURITY.md §9)
+  grid.innerHTML = items
+    .map(
+      (n, i) => `
+      <article class="news-card reveal" style="transition-delay:${i * 70}ms">
+        <span class="tag">${escapeHtml(n.tag)}</span>
+        <h3>${escapeHtml(n.title)}</h3>
+        <p>${escapeHtml(n.summary)}</p>
+        <footer><span>${escapeHtml(n.source)}</span><span>${escapeHtml(n.date)}</span></footer>
+      </article>`
+    )
+    .join("");
+  observeReveals();
+}
+
+/* ============================================================
+   2. LINHA DO TEMPO / MAPA DE FILMES
+   ============================================================ */
+let activePhase = "all";
+
+function renderTimeline() {
+  const track = document.getElementById("timeline-track");
+  const list = MOVIES.filter((m) => activePhase === "all" || m.phase === Number(activePhase));
+
+  track.innerHTML = list
+    .map(
+      (m, i) => `
+      <article class="movie-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+        <div class="poster" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
+          <div class="symbol">${escapeHtml(m.symbol)}</div>
+          <div class="p-title">${escapeHtml(m.title)}</div>
+          <div class="p-year">${m.year}</div>
+        </div>
+        <div class="movie-info">
+          <h3>${escapeHtml(m.title)}</h3>
+          <div class="movie-meta">
+            <span class="phase-tag">Fase ${m.phase}</span>
+            <span>${m.year}</span>
+            <span>${escapeHtml(m.runtime)}</span>
+          </div>
+          <p class="tagline">${escapeHtml(m.tagline)}</p>
+          <div class="movie-actions">
+            <button class="mini-btn" onclick="openModal('${m.id}', 'moments')">⚡ Momentos épicos</button>
+            ${
+              m.cameo
+                ? `<button class="mini-btn stan" onclick="openModal('${m.id}', 'cameo')">★ Cameo do Stan Lee</button>`
+                : `<button class="mini-btn stan none" onclick="openModal('${m.id}', 'cameo')">★ Sem cameo — ver tributo</button>`
+            }
+          </div>
+        </div>
+      </article>`
+    )
+    .join("");
+  observeReveals();
+}
+
+function setupPhaseFilters() {
+  const phases = ["all", ...new Set(MOVIES.map((m) => m.phase))];
+  const wrap = document.getElementById("phase-filters");
+  wrap.innerHTML = phases
+    .map(
+      (p) =>
+        `<button class="chip ${p === "all" ? "active" : ""}" data-phase="${p}">
+          ${p === "all" ? "Todas as fases" : "Fase " + p}
+        </button>`
+    )
+    .join("");
+
+  wrap.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    wrap.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    activePhase = chip.dataset.phase;
+    renderTimeline();
+  });
+}
+
+/* ============================================================
+   3. MODAL — momentos épicos + cameo
+   ============================================================ */
+const overlay = document.getElementById("modal-overlay");
+
+function openModal(id, tab) {
+  const m = MOVIES.find((x) => x.id === id);
+  if (!m) return;
+
+  const momentsHtml = m.moments
+    .map(
+      (mo) => `
+      <div class="moment">
+        <div class="t">${escapeHtml(mo.time)}</div>
+        <div><h5>${escapeHtml(mo.title)}</h5><p>${escapeHtml(mo.desc)}</p></div>
+      </div>`
+    )
+    .join("");
+
+  const stanHtml = m.cameo
+    ? `<div class="stan-box">
+         <h5>★ CAMEO DO STAN LEE — <span class="time">${escapeHtml(m.cameo.time)}</span></h5>
+         <p>${escapeHtml(m.cameo.desc)}</p>
+       </div>`
+    : `<div class="stan-box">
+         <h5>★ SEM CAMEO NESTE FILME</h5>
+         <p>${escapeHtml(m.cameoNote || "")}</p>
+       </div>`;
+
+  overlay.querySelector(".modal").innerHTML = `
+    <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+    <div class="modal-banner" style="background: linear-gradient(150deg, ${m.gradient[0]}, ${m.gradient[1]})">
+      <h3>${escapeHtml(m.title)}</h3>
+      <div class="meta"><span>${m.year}</span><span>Fase ${m.phase}</span><span>${escapeHtml(m.runtime)}</span></div>
+    </div>
+    <div class="modal-body">
+      <div class="moments-list">${momentsHtml}</div>
+      ${stanHtml}
+    </div>`;
+
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  if (tab === "cameo") {
+    setTimeout(() => {
+      const box = overlay.querySelector(".stan-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+  }
+}
+
+function closeModal() {
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
+
+/* ============================================================
+   4. SEÇÃO STAN LEE — contador + grade de cameos
+   ============================================================ */
+function renderCameos() {
+  const grid = document.getElementById("cameo-grid");
+  grid.innerHTML = MOVIES.map((m) => {
+    if (m.cameo) {
+      return `
+        <div class="cameo-card reveal">
+          <header><h4>${escapeHtml(m.title)}</h4><span class="time">${escapeHtml(m.cameo.time)}</span></header>
+          <p>${escapeHtml(m.cameo.desc)}</p>
+        </div>`;
+    }
+    return `
+      <div class="cameo-card tribute reveal">
+        <header><h4>${escapeHtml(m.title)}</h4><span class="time">${m.year}</span></header>
+        <p>${escapeHtml(m.cameoNote)}</p>
+      </div>`;
+  }).join("");
+}
+
+function animateCounters() {
+  const totalCameos = MOVIES.filter((m) => m.cameo).length;
+  const counterEl = document.getElementById("cameo-count");
+  const statFilms = document.getElementById("stat-films");
+  const statCameos = document.getElementById("stat-cameos");
+  const statMoments = document.getElementById("stat-moments");
+  const totalMoments = MOVIES.reduce((acc, m) => acc + m.moments.length, 0);
+
+  const animate = (el, target) => {
+    if (!el) return;
+    let start = null;
+    const duration = 1600;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        animate(counterEl, totalCameos);
+        animate(statFilms, MOVIES.length);
+        animate(statCameos, totalCameos);
+        animate(statMoments, totalMoments);
+        io.disconnect();
+      }
+    },
+    { threshold: 0.3 }
+  );
+  io.observe(counterEl || statFilms);
+}
+
+/* ============================================================
+   5. CADASTRO — validação + armazenamento local (LGPD)
+   - Consentimento explícito obrigatório (art. 7º, I da LGPD)
+   - Dados ficam somente no navegador do titular (localStorage)
+   - Descadastro disponível (direito de exclusão, art. 18)
+   ============================================================ */
+const STORAGE_KEY = "marvelhub_subscribers";
+
+function getSubscribers() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function updateSubscribersCount() {
+  const el = document.getElementById("subscribers-count");
+  const n = getSubscribers().length;
+  el.innerHTML = `<b>${n}</b> recruta${n === 1 ? "" : "s"} já cadastrado${n === 1 ? "" : "s"} nesta base`;
+}
+
+function showToast(message) {
+  let toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => toast.classList.remove("show"), 4000);
+}
+
+function markError(field, message) {
+  field.classList.add("error");
+  field.querySelector(".msg").textContent = message;
+}
+
+function setupForm() {
+  const form = document.getElementById("signup-form");
+  const card = document.getElementById("form-card");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const nameField = form.querySelector("#f-name").closest(".field");
+    const emailField = form.querySelector("#f-email").closest(".field");
+    const heroField = form.querySelector("#f-hero").closest(".field");
+    const consentField = form.querySelector("#f-consent").closest(".field");
+
+    const name = form.querySelector("#f-name").value.trim();
+    const email = form.querySelector("#f-email").value.trim();
+    const hero = form.querySelector("#f-hero").value;
+    const consent = form.querySelector("#f-consent").checked;
+
+    [nameField, emailField, heroField, consentField].forEach((f) => f.classList.remove("error"));
+
+    if (!validateName(name)) {
+      markError(nameField, `Codinome de 2 a ${NAME_MAX_LENGTH} caracteres`);
+      valid = false;
+    }
+    if (!validateEmail(email)) {
+      markError(emailField, "E-mail inválido");
+      valid = false;
+    } else if (getSubscribers().some((s) => s.email.toLowerCase() === email.toLowerCase())) {
+      markError(emailField, "Este e-mail já está cadastrado");
+      valid = false;
+    }
+    if (!hero) {
+      markError(heroField, "Escolha um herói");
+      valid = false;
+    }
+    if (!consent) {
+      markError(consentField, "Consentimento obrigatório (LGPD)");
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const interests = [...form.querySelectorAll('input[name="interests"]:checked')].map((c) => c.value);
+
+    const subscribers = getSubscribers();
+    subscribers.push({ name, email, hero, interests, consent: true, consentAt: new Date().toISOString() });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(subscribers));
+
+    // textContent: entrada do usuário nunca vira HTML (XSS — SECURITY.md §9)
+    document.getElementById("success-name").textContent = name.split(" ")[0].toUpperCase();
+    card.classList.add("done");
+    updateSubscribersCount();
+    form.reset();
+
+    setTimeout(() => card.classList.remove("done"), 6000);
+  });
+
+  updateSubscribersCount();
+}
+
+/* Descadastro (art. 18 da LGPD — eliminação dos dados).
+   Resposta neutra: não confirma se o e-mail existia
+   (proteção contra enumeração — SECURITY.md §14). */
+function setupUnsubscribe() {
+  const form = document.getElementById("unsubscribe-form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = form.querySelector("#u-email").value.trim();
+
+    if (!validateEmail(email)) {
+      showToast("Informe um e-mail válido.");
+      return;
+    }
+
+    const subscribers = getSubscribers();
+    const remaining = subscribers.filter((s) => s.email.toLowerCase() !== email.toLowerCase());
+    if (remaining.length !== subscribers.length) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
+      updateSubscribersCount();
+    }
+
+    form.reset();
+    showToast("Se o e-mail estava cadastrado, os dados foram removidos deste navegador.");
+  });
+}
+
+/* ============================================================
+   6. UI GERAL — navbar, reveal, marquee
+   ============================================================ */
+function setupNav() {
+  const nav = document.getElementById("nav");
+  const toggle = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+
+  toggle.addEventListener("click", () => links.classList.toggle("open"));
+  links.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") links.classList.remove("open");
+  });
+}
+
+let revealObserver;
+function observeReveals() {
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+  }
+  document.querySelectorAll(".reveal:not(.visible)").forEach((el) => revealObserver.observe(el));
+}
+
+function setupMarquee() {
+  const track = document.getElementById("marquee-track");
+  const words = ["HOMEM-ARANHA", "VINGADORES", "STAN LEE", "EXCELSIOR", "WAKANDA", "THOR", "DOUTOR ESTRANHO", "GUARDIÕES", "PANTERA NEGRA", "MULTIVERSO"];
+  const html = words.map((w) => `<span>✦ ${w}</span>`).join("");
+  track.innerHTML = html + html; // duplicado para loop infinito
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  loadNews();
+  setupPhaseFilters();
+  renderTimeline();
+  renderCameos();
+  animateCounters();
+  setupForm();
+  setupUnsubscribe();
+  setupNav();
+  setupMarquee();
+  observeReveals();
+});
