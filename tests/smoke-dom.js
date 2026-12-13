@@ -228,6 +228,14 @@ async function main() {
     assert.equal($$("#villain-cases .case-verdict").length, cards.length, "veredito ausente");
   });
 
+  test("seção de personagens renderiza arco completo e multiverso", () => {
+    const cards = $$("#character-grid .character-card");
+    assert.ok(cards.length >= 15, `poucos personagens: ${cards.length}`);
+    assert.equal($$("#character-grid .arc-step").length, cards.length * 3, "arco começo/meio/fim incompleto");
+    assert.equal($$("#character-grid .arc-multiverse").length, cards.length, "variantes do multiverso ausentes");
+    assert.ok($$("#character-grid .character-tag.villain").length >= 3, "vilões ausentes na seção");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");

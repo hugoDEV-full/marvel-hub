@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -455,6 +455,35 @@ function renderVillainCases() {
         <p>${escapeHtml(c.truth)}</p>
       </div>
       <p class="case-verdict" data-tip="O veredito do Marvel Hub">${escapeHtml(c.verdict)}</p>
+    </article>`
+  ).join("");
+}
+
+/* ============================================================
+   2i. PERSONAGENS — arco completo (começo/meio/fim) + multiverso
+   ============================================================ */
+function renderCharacters() {
+  const grid = document.getElementById("character-grid");
+  if (!grid) return;
+  grid.innerHTML = CHARACTERS.map(
+    (c, i) => `
+    <article class="character-card reveal" data-tip="A jornada completa de ${escapeHtml(c.name)} — passe o mouse e leia" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="character-img" data-tip="Cena real em alta resolução do trailer oficial">
+        <img src="${escapeHtml(c.img)}" alt="Cena de ${escapeHtml(c.name)} no trailer oficial" loading="lazy" />
+        <span class="character-tag ${c.tag === "Vilão" ? "villain" : c.tag === "Anti-herói" ? "anti" : c.tag === "Vilão redimido" ? "redeemed" : ""}" data-tip="Alinhamento do personagem">${escapeHtml(c.tag)}</span>
+      </div>
+      <div class="character-body">
+        <h3>${escapeHtml(c.name)}</h3>
+        <span class="character-alias">${escapeHtml(c.alias)}</span>
+        <div class="arc">
+          <div class="arc-step" data-tip="A origem do personagem"><b>🌱 Começo</b><p>${escapeHtml(c.arc.inicio)}</p></div>
+          <div class="arc-step" data-tip="A grande virada da jornada"><b>⚡ Meio</b><p>${escapeHtml(c.arc.meio)}</p></div>
+          <div class="arc-step" data-tip="O destino final — ou 'em aberto' se a história continua"><b>🏁 Fim</b><p>${escapeHtml(c.arc.fim)}</p></div>
+        </div>
+        <div class="arc-multiverse" data-tip="As variantes deste personagem em outros universos">
+          <b>🌐 Multiverso</b><p>${escapeHtml(c.multiverse)}</p>
+        </div>
+      </div>
     </article>`
   ).join("");
 }
@@ -931,6 +960,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSpiderVerse();
   renderVillains();
   renderVillainCases();
+  renderCharacters();
   renderCommunities();
   renderCameos();
   animateCounters();

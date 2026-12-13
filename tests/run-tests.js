@@ -304,6 +304,20 @@ test("contraditório dos vilões: defesa, acusação e veredito", () => {
   }
 });
 
+test("personagens têm arco completo (começo/meio/fim), multiverso e imagem HD", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.CHARACTERS.length >= 15, "poucos personagens");
+  const names = d.CHARACTERS.map((c) => c.name);
+  for (const must of ["Thanos", "Victor Von Doom", "Peter Parker", "Miles Morales", "Erik Lehnsherr", "Charles Xavier"]) {
+    assert.ok(names.includes(must), `personagem obrigatório ausente: ${must}`);
+  }
+  for (const c of d.CHARACTERS) {
+    assert.ok(c.arc.inicio && c.arc.meio && c.arc.fim, `arco incompleto: ${c.name}`);
+    assert.ok(c.multiverse, `sem multiverso: ${c.name}`);
+    assert.ok(c.img.includes("maxresdefault"), `imagem não está em alta resolução: ${c.name}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

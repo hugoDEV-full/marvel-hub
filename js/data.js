@@ -1611,7 +1611,7 @@ const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.j
 const THANOS = {
   name: "Thanos",
   alias: "O Titã Louco",
-  img: YT("6ZfuNTqbHE8", "hqdefault"),
+  img: YT("6ZfuNTqbHE8", "maxresdefault"),
   firstAppearance: "Iron Man #55 (HQ, 1973) — no cinema, no pós-créditos de Os Vingadores (2012)",
   goal: "Equilibrar o universo apagando metade de toda a vida com as 6 Joias do Infinito reunidas na Manopla.",
   quote: "\"Eu sou... inevitável.\"",
@@ -1626,15 +1626,15 @@ const THANOS = {
 
 const VILLAINS = [
   { name: "Loki", alias: "O Deus da Mentira", film: "Thor (2011) · Os Vingadores (2012)", img: YT("JOddp-nlNvQ", "hq1"), desc: "O vilão que o público amou mais que o herói: invadiu Nova York com um exército Chitauri, morreu, voltou e virou protagonista da própria série — e, no fim, o Deus das Histórias que segura o multiverso." },
-  { name: "Duende Verde", alias: "Norman Osborn", film: "Homem-Aranha (2002) · Sem Volta para Casa (2021)", img: YT("JfVOs4VSpmA", "hq3"), desc: "O arqui-inimigo do Miranha: matou a Gwen Stacy nas HQs, atravessou universos em Sem Volta para Casa e destruiu a vida do Peter com um sorriso — Willem Dafoe, lendário duas vezes." },
-  { name: "Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "hq1"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
-  { name: "Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "hq2"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
-  { name: "Kang, o Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "hq1"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
-  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: YT("18QQWa5MEcs", "hq3"), desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
-  { name: "Mysterio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "hq1"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
-  { name: "Doutor Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "hq1"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
-  { name: "Venom", alias: "Eddie Brock + simbionte", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "hq1"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
-  { name: "Abutre", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "hq2"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
+  { name: "Duende Verde", alias: "Norman Osborn", film: "Homem-Aranha (2002) · Sem Volta para Casa (2021)", img: YT("JfVOs4VSpmA", "maxresdefault"), desc: "O arqui-inimigo do Miranha: matou a Gwen Stacy nas HQs, atravessou universos em Sem Volta para Casa e destruiu a vida do Peter com um sorriso — Willem Dafoe, lendário duas vezes." },
+  { name: "Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "maxresdefault"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
+  { name: "Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "maxresdefault"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
+  { name: "Kang, o Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "maxresdefault"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
+  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: YT("18QQWa5MEcs", "maxresdefault"), desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
+  { name: "Mysterio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "maxresdefault"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
+  { name: "Doutor Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "maxresdefault"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
+  { name: "Venom", alias: "Eddie Brock + simbionte", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "maxresdefault"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
+  { name: "Abutre", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "maxresdefault"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
 ];
 
 /* ---------- FRASES ÉPICAS (rotativas a cada visita) ----------
@@ -1664,7 +1664,7 @@ const EPIC_QUOTES = [
 const DOOM = {
   name: "Doutor Destino",
   alias: "Victor Von Doom",
-  img: YT("18QQWa5MEcs", "hq2"),
+  img: YT("18QQWa5MEcs", "maxresdefault"),
   quote: "\"Doom não faz prisioneiros. Doom faz súditos.\"",
   firstAppearance: "Fantastic Four #5 (HQ, 1962) — no MCU, no meio dos créditos de Quarteto Fantástico: Primeiros Passos (2025)",
   facts: [
@@ -1722,6 +1722,197 @@ const VILLAIN_CASES = [
     side: "A missão era 'paz no nosso tempo'. Analisando a história humana em segundos, ele concluiu que a humanidade é a maior ameaça à paz — um diagnóstico que a internet de verdade não ajudaria a contestar.",
     truth: "O erro foi o salto lógico: proteger a vida exterminando a vida. Sem empatia, a lógica vira tirania — foi isso que o Visão entendeu e ele não.",
     verdict: "A IA que provou que inteligência sem empatia não é sabedoria.",
+  },
+];
+
+/* ---------- PERSONAGENS — a história completa de cada um ----------
+   arc: começo, meio e fim (ou "em aberto") da jornada no cinema.
+   multiverse: variantes do personagem através dos universos.
+   img: frame em ALTA RESOLUÇÃO (maxresdefault, 1280×720) do
+   trailer oficial do filme mais marcante do personagem.
+--------------------------------------------------------- */
+const YTMAX = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+
+const CHARACTERS = [
+  {
+    name: "Peter Parker", alias: "Homem-Aranha (MCU)", tag: "Herói",
+    img: YTMAX("JfVOs4VSpmA"),
+    arc: {
+      inicio: "Queens, 2016: o garoto de 15 anos recrutado pelo Tony Stark na Guerra Civil, dividido entre a prova de física e salvar a vizinhança.",
+      meio: "Vira pó no Estalo, volta 5 anos depois, perde o mentor Tony — e é enganado pelo Mysterio, que expõe sua identidade ao mundo inteiro.",
+      fim: "Em Sem Volta para Casa, pede ao Strange que o mundo o esqueça para salvar o multiverso. Termina sozinho, anônimo, costurando o próprio uniforme — finalmente o Homem-Aranha das HQs.",
+    },
+    multiverse: "Nos outros universos: Tobey Maguire (o clássico de 2002), Andrew Garfield (o Espetacular), Miles Morales (Aranhaverso) e centenas de Aranhas na sociedade do Miguel O'Hara.",
+  },
+  {
+    name: "Miles Morales", alias: "O Aranha do Brooklyn", tag: "Herói",
+    img: YTMAX("cqGjhVJWtEg"),
+    arc: {
+      inicio: "Um garoto do Brooklyn picado por uma aranha de outro universo — que assiste, impotente, à morte do Peter Parker da sua Terra.",
+      meio: "Aprende com o Peter B. Parker (de outro universo) que 'qualquer um pode vestir a máscara' — e dá o salto de fé do prédio, o momento que define o herói.",
+      fim: "Em aberto: preso na Terra-42 (onde virou o Gatuno!), com a sociedade dos Aranhas caçando-o — a conclusão vem em Beyond the Spider-Verse.",
+    },
+    multiverse: "A Terra-42 mostra o Miles sem o pai vivo e sem a picada: lá, ele é o Gatuno. A prova de que o ambiente faz o herói — ou o vilão.",
+  },
+  {
+    name: "Tony Stark", alias: "Homem de Ferro", tag: "Herói",
+    img: YTMAX("8ugaeA-nMTc"),
+    arc: {
+      inicio: "O gênio bilionário que constrói a primeira armadura numa caverna, com uma caixa de sucata — e decide fechar a fábrica de armas.",
+      meio: "Cria o Ultron por medo, divide os Vingadores na Guerra Civil, perde para Thanos em Titã e passa 5 anos em luto, pai de família no lago.",
+      fim: "\"Eu sou o Homem de Ferro\": rouba as Joias do Infinito e estala os dedos sabendo o preço. Morre salvando tudo — o fim perfeito do egoísta que aprendeu a se sacrificar.",
+    },
+    multiverse: "Variantes: o Stark de What If...? morto em várias linhas, o Homem de Ferro 2099... e Robert Downey Jr. agora vive o oposto absoluto: Victor Von Doom.",
+  },
+  {
+    name: "Steve Rogers", alias: "Capitão América", tag: "Herói",
+    img: YTMAX("dKrVegVI0Us"),
+    arc: {
+      inicio: "O franzino do Brooklyn que 'pode fazer isso o dia inteiro' — escolhido pelo soro não pelo corpo, mas pelo coração.",
+      meio: "Dorme 70 anos no gelo, acorda num mundo sem sentido, derruba a S.H.I.E.L.D. corrompida pela HIDRA e abandona o escudo pela amizade com o Bucky.",
+      fim: "Empunha o Mjolnir (digno!), lidera o 'Vingadores, avante' e, no fim, viaja no tempo para viver a vida que adiou: a dança com a Peggy. Devolve o escudo ao Sam.",
+    },
+    multiverse: "Variantes: a Peggy Carter como Capitã Carter (What If...?), o Hydra Cap das HQs e o Steve velho sábio no banco do lago.",
+  },
+  {
+    name: "Thor", alias: "Deus do Trovão", tag: "Herói",
+    img: YTMAX("ue80QwXMRHg"),
+    arc: {
+      inicio: "O príncipe arrogante de Asgard, banido para a Terra sem poderes até aprender humildade — 'quem quer que segure este martelo, se for digno'.",
+      meio: "Perde a mãe, o pai, o irmão, o martelo, o olho, Asgard inteira e metade do povo — e erra o golpe em Thanos por querer vingança. Afunda na depressão em Novo Asgard.",
+      fim: "Em aberto: redescobre-se em Ragnarok e Amor e Trovão, perde a Jane, e adota Love — o deus do trovão virou pai. A caminho de enfrentar o Hércules.",
+    },
+    multiverse: "Variantes: o Thor sapo das HQs, o Thor do multiverso de Loki (Throg!) e as versões alternativas da festa de What If...?",
+  },
+  {
+    name: "Natasha Romanoff", alias: "Viúva Negra", tag: "Herói",
+    img: YTMAX("ybji16u608U"),
+    arc: {
+      inicio: "A espiã criada na Sala Vermelha desde criança, com 'vermelho na conta' — deserta para a S.H.I.E.L.D. e vinga-se de Dreykov com o Clint.",
+      meio: "A cola dos Vingadores: reúne o time após o Estalo, comanda a base por 5 anos e reencontra sua 'família' russa de fachada.",
+      fim: "Em Vormir, joga-se do penhasco para que o Clint leve a Joia da Alma — a espiã sem poderes que deu a vida pelo universo inteiro.",
+    },
+    multiverse: "Variantes: a Viúva de What If...? (última sobrevivente de um universo) e a Yelena Belova herdando o manto no MCU principal.",
+  },
+  {
+    name: "Wanda Maximoff", alias: "Feiticeira Escarlate", tag: "Herói e vilã",
+    img: YTMAX("sj9J2ecsSpo"),
+    arc: {
+      inicio: "A gêmea de Sokovia que perdeu os pais numa bomba Stark, ganhou poderes da Joia da Mente e viu o irmão morrer em Era de Ultron.",
+      meio: "Perde o Visão duas vezes (uma delas pelas próprias mãos) e desaba: cria Westview, uma sitcom perfeita onde ele continua vivo — o luto como prisão dourada.",
+      fim: "Corrompida pelo Darkhold, massacra a Illuminati atrás dos filhos. No fim, destrói o castelo de Wundagore com ela mesma dentro — redenção pela destruição do livro.",
+    },
+    multiverse: "Variantes: a Wanda de Terra-838 (mãe feliz), a Feiticeira dos zumbis em What If...? e as Wandas de cada sitcom de Westview.",
+  },
+  {
+    name: "Loki", alias: "Deus da Mentira → Deus das Histórias", tag: "Vilão redimido",
+    img: YTMAX("nW948Va-l10"),
+    arc: {
+      inicio: "O filho adotivo de Odin que descobre ser um gigante de gelo e invade Nova York por ciúme do irmão — o vilão mais carismático do MCU.",
+      meio: "Morre pela mão de Thanos tentando esfaqueá-lo ('o sol brilhará sobre nós de novo')... mas uma variante de 2012 escapa com o Tesseract e cai na TVA.",
+      fim: "Na série, aprende a amar (a si mesmo, na Sylvie) e assume o fardo supremo: segura sozinho todas as linhas do tempo, no trono no fim dos tempos. O maior arco de redenção do MCU.",
+    },
+    multiverse: "Variantes em peso: Sylvie, Kid Loki, Loki Jacaré, Loki Presidente — toda uma força-tarefa de Lokis no Vazio.",
+  },
+  {
+    name: "T'Challa", alias: "Pantera Negra", tag: "Herói",
+    img: YTMAX("xjDjIWPwcPU"),
+    arc: {
+      inicio: "O príncipe de Wakanda que estreia na Guerra Civil caçando o Bucky — e aprende que vingança consome: poupa o Zemo, o verdadeiro culpado.",
+      meio: "Assume o trono, perde para o Killmonger, volta e vence — escolhendo quebrar milênios de isolamento: Wakanda se abre ao mundo.",
+      fim: "Chadwick Boseman partiu em 2020, e o filme transformou a dor real em despedida: T'Challa morre no MCU, e o manto passa à Shuri. Wakanda para sempre.",
+    },
+    multiverse: "Variantes: o T'Challa Star-Lord de What If...? (o episódio mais amado) e o legado vivo em Toussaint, seu filho.",
+  },
+  {
+    name: "Stephen Strange", alias: "Doutor Estranho", tag: "Herói",
+    img: YTMAX("HSzx-zryEgM"),
+    arc: {
+      inicio: "O neurocirurgião arrogante que perde as mãos num acidente e busca cura em Kamar-Taj — encontrando a magia e a humildade.",
+      meio: "Prende Dormammu num loop ('vim negociar'), entrega a Joia do Tempo para salvar o Tony e apaga a si mesmo das memórias do mundo pelo Peter.",
+      fim: "Em aberto: desenvolve o terceiro olho pelo Darkhold e parte com a Clea para impedir a incursão que ele causou — direto para a guerra do multiverso.",
+    },
+    multiverse: "Variantes trágicas: o Strange Supremo (que destruiu o próprio universo por amor à Christine), o Strange zumbi e o defensor da Terra-838.",
+  },
+  {
+    name: "Logan", alias: "Wolverine", tag: "Herói",
+    img: YTMAX("Div0iP65aZo"),
+    arc: {
+      inicio: "O mutante centenário com esqueleto de adamantium, memória apagada e feras por dentro — recrutado por Xavier para os X-Men.",
+      meio: "Atravessa décadas de guerras e perdas, salva a linha do tempo em Dias de um Futuro Esquecido e envelhece vendo os mutantes sumirem do mundo.",
+      fim: "Em Logan (2017), o adamantium o envenena e os poderes falham: ele morre protegendo a filha clone, Laura — 'então é isso que se sente'. O fim mais humano de um herói no cinema.",
+    },
+    multiverse: "Variantes: a Laura (X-23) como a nova Wolverine, e o Logan de Deadpool & Wolverine — 'o pior Wolverine do multiverso', que encontra redenção.",
+  },
+  {
+    name: "Wade Wilson", alias: "Deadpool", tag: "Anti-herói",
+    img: YTMAX("73_1biulkYk"),
+    arc: {
+      inicio: "O mercenário tagarela que ganha fator de cura e um rosto 'de abacaxi' num experimento — quebra a quarta parede desde o primeiro filme.",
+      meio: "Perde a Vanessa, forma a X-Force, viaja no tempo consertando a linha temporal (inclusive matando o Deadpool de X-Men Origens).",
+      fim: "Em aberto: salva o próprio universo ao lado do Wolverine, vira 'Marvel Jesus' e finalmente entra para o MCU de vez — com direito a pós-créditos provando que o Johnny Storm falou tudo.",
+    },
+    multiverse: "Variantes: Lady Deadpool, Kidpool, Dogpool e o Deadpool sem máscara bonitão — o multiverso inteiro aguenta ele.",
+  },
+  {
+    name: "Eddie Brock", alias: "Venom", tag: "Anti-herói",
+    img: YTMAX("u9Mv98Gr5pY"),
+    arc: {
+      inicio: "O jornalista fracassado que funde com um simbionte alienígena faminto — 'nós somos o Venom', entre morder cabeças e comer tater tots.",
+      meio: "Enfrenta o Carnificina (o filho do simbionte + um serial killer), é puxado para o MCU num pós-créditos e devolvido bêbado, deixando um pedaço do simbionte para trás.",
+      fim: "Na Última Rodada, sacrifica-se contra Knull, o deus dos simbiontes — mas fragmentos de Venom sobrevivem. O bromance Eddie/simbionte é eterno.",
+    },
+    multiverse: "Variantes: o Venom de 2007 (Topher Grace), o fragmento vivo no MCU e o Knull ameaçando todos os universos de uma vez.",
+  },
+  {
+    name: "Thanos", alias: "O Titã Louco", tag: "Vilão",
+    img: YTMAX("6ZfuNTqbHE8"),
+    arc: {
+      inicio: "O titã que viu seu planeta morrer por superpopulação e jurou 'equilibrar' o universo — caçando as Joias desde o pós-créditos de 2012.",
+      meio: "Vence: reúne as 6 Joias, sacrifica a Gamora e estala os dedos. Aposenta-se no Jardim... até o Thor ir 'para a cabeça'.",
+      fim: "A versão de 2014 volta, quebra o escudo do Capitão e quase vence de novo — até o Tony roubar as Joias: 'Eu sou o Homem de Ferro'. Vira pó com o exército inteiro.",
+    },
+    multiverse: "Variantes: o Thanos zumbi de What If...?, o Thanos 'bonzinho' do episódio do T'Challa Star-Lord e os ecos dele no irmão Eros (Eternos).",
+  },
+  {
+    name: "Victor Von Doom", alias: "Doutor Destino", tag: "Vilão",
+    img: YTMAX("18QQWa5MEcs"),
+    arc: {
+      inicio: "Nas HQs (1962): o gênio cigano da Latvéria, rosto desfigurado num experimento, que jura vingança contra o colega Reed Richards — e forja a máscara de ferro.",
+      meio: "Mestre da ciência e da magia, rei absoluto, rouba o poder dos Beyonders e vira Deus Imperador do Mundo de Batalha em Guerras Secretas.",
+      fim: "No MCU, a história só começou: apareceu de capuz diante do pequeno Franklin Richards no pós-créditos de Primeiros Passos. O rosto? Robert Downey Jr. O fim ainda será escrito em Doomsday e Secret Wars.",
+    },
+    multiverse: "O Doom é o Doom em TODO universo — nem o multiverso produz um Victor Von Doom 'bonzinho'. Essa é a piada e o terror dele.",
+  },
+  {
+    name: "Charles Xavier", alias: "Professor X", tag: "Herói",
+    img: YTMAX("pK2zYHWDZKo"),
+    arc: {
+      inicio: "O mutante telepata mais poderoso do mundo, que transforma a mansão da família numa escola para jovens dotados — o sonho da coexistência.",
+      meio: "Divide-se com o Magneto (amigo e rival de uma vida), perde as pernas, a escola, quase todos os alunos — e nunca perde a esperança.",
+      fim: "Na linha original, morre velhinho em Logan, morto pelo clone que ele mesmo temia. Nas variantes: lidera a Illuminati da Terra-838... e morre nas mãos da Wanda.",
+    },
+    multiverse: "Variantes: o Xavier dos anos 70 (passado), o de Terra-838 (cadeira flutuante clássica dos anos 90) e o sonho que sobrevive em toda linha do tempo.",
+  },
+  {
+    name: "Erik Lehnsherr", alias: "Magneto", tag: "Vilão",
+    img: YTMAX("VNxwlx6etXI"),
+    arc: {
+      inicio: "O garoto judeu nos portões de Auschwitz que dobra metal com a dor — o Holocausto forja o mestre do magnetismo e sua tese: nunca mais ser vítima.",
+      meio: "Amigo e rival de Xavier por décadas: move o Golden Gate, lidera a Irmandade, salva e trai os X-Men na mesma semana — sempre 'pela sobrevivência mutante'.",
+      fim: "Nas HQs e filmes, oscila entre vilão e aliado; em Dias de um Futuro Esquecido, sua guerra vira o apocalipse Sentinel — e a prova de que o medo dele tinha fundamento.",
+    },
+    multiverse: "Variantes: pai da Wanda e do Pietro (em algumas linhas), o Magneto de X-Men '97 (líder dos X-Men após a morte de Xavier!) e o eterno espelho do sonho de Charles.",
+  },
+  {
+    name: "Peter Quill", alias: "Star-Lord", tag: "Herói",
+    img: YTMAX("d96cjJhvlMA"),
+    arc: {
+      inicio: "O garoto abduzido da Terra em 1988 que vira saqueador espacial com um walkman e o Awesome Mix da mãe — e dança no meio de ruínas alienígenas.",
+      meio: "Monta os Guardiões, descobre que o pai (Ego) é um planeta assassino da mãe, perde a Gamora para o Thanos — e soca a cara dele no pior momento possível.",
+      fim: "Em aberto: passa o machado de líder ao Rocket, volta à Terra e reencontra o avô. 'O lendário Star-Lord retornará.'",
+    },
+    multiverse: "Variantes: o T'Challa Star-Lord de What If...? e a Gamora de 2014 que ficou no MCU — de outro tempo, sem lembrar do amor deles.",
   },
 ];
 
@@ -1818,10 +2009,10 @@ const COMMUNITIES = [
    trailers oficiais — mesma fonte dos pôsteres da linha do tempo.
 --------------------------------------------------------- */
 
-/* Aranhas do multiverso: cenas dos dois filmes do Aranhaverso */
+/* Aranhas do multiverso: cenas dos dois filmes do Aranhaverso (alta resolução) */
 const SPIDER_IMGS = {
-  "Peter Parker": YT("tg52up16eq0", "hqdefault"),
-  "Miles Morales": YT("cqGjhVJWtEg", "hqdefault"),
+  "Peter Parker": YT("tg52up16eq0", "maxresdefault"),
+  "Miles Morales": YT("cqGjhVJWtEg", "maxresdefault"),
   "Gwen Stacy": YT("cqGjhVJWtEg", "hq1"),
   "Peter B. Parker": YT("tg52up16eq0", "hq1"),
   "Miguel O'Hara": YT("cqGjhVJWtEg", "hq2"),
@@ -1880,5 +2071,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS };
 })();
