@@ -3,11 +3,16 @@
 # MARVEL HUB — deploy em produção com um comando (Docker)
 # Padrão adaptado de contexto/DEPLOY.md:
 #   - idempotente: rodar de novo = atualização (git pull + rebuild)
+#   - porta livre detectada automaticamente (a partir da pedida)
 #   - .env gerado uma única vez, permissão 600, nunca commitado
 #   - healthcheck no final; falha = saída com erro
 #
 # Uso no servidor:
-#   sudo bash deploy/deploy.sh [porta]
+#   sudo bash deploy/deploy.sh [porta-inicial]
+#
+# Sem argumento, começa em 8080; se estiver ocupada, sobe para
+# a próxima porta livre. Em atualizações, a porta já gravada no
+# .env da instância é preservada.
 #
 # Variáveis opcionais:
 #   REPO_URL   (padrão: https://github.com/hugoDEV-full/marvel-hub.git)
@@ -18,11 +23,35 @@ set -euo pipefail
 
 APP="marvel-hub"
 BASE_DIR="${BASE_DIR:-/opt/$APP}"
-PORT="${1:-8080}"
+REQUESTED_PORT="${1:-8080}"
 REPO_URL="${REPO_URL:-https://github.com/hugoDEV-full/marvel-hub.git}"
 GIT_BRANCH="${GIT_BRANCH:-main}"
 
-echo "==> Deploy do $APP em $BASE_DIR (porta $PORT)"
+# --- Detecção de porta livre (ss → lsof → /dev/tcp) ---
+port_in_use() {
+  local p="$1"
+  if command -v ss >/dev/null 2>&1; then
+    ss -ltn "sport = :$p" 2>/dev/null | grep -q ":$p"
+  elif command -v lsof >/dev/null 2>&1; then
+    lsof -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1
+  else
+    (exec 3<>"/dev/tcp/127.0.0.1/$p") 2>/dev/null && { exec 3>&- 3<&-; return 0; } || return 1
+  fi
+}
+
+find_free_port() {
+  local p="$1" max="$2"
+  while port_in_use "$p"; do
+    p=$((p + 1))
+    if [ "$p" -gt "$max" ]; then
+      echo "ERRO: nenhuma porta livre entre $1 e $max" >&2
+      exit 1
+    fi
+  done
+  echo "$p"
+}
+
+echo "==> Deploy do $APP em $BASE_DIR"
 
 # --- 1. Código: clone na 1ª vez, pull --ff-only nas seguintes ---
 if [ -d "$BASE_DIR/.git" ]; then
@@ -44,6 +73,10 @@ cd "$BASE_DIR"
 
 # --- 2. .env: criar uma vez, preservar nas atualizações ---
 if [ ! -f .env ]; then
+  PORT="$(find_free_port "$REQUESTED_PORT" $((REQUESTED_PORT + 100)))"
+  if [ "$PORT" != "$REQUESTED_PORT" ]; then
+    echo "==> Porta $REQUESTED_PORT ocupada; usando a próxima livre: $PORT"
+  fi
   echo "==> Gerando .env (HOST_PORT=$PORT)"
   cp .env.example .env
   sed -i "s/^HOST_PORT=.*/HOST_PORT=$PORT/" .env
@@ -51,6 +84,9 @@ if [ ! -f .env ]; then
 else
   echo "==> .env existente preservado"
 fi
+
+# A porta real é sempre a do .env (atualizações preservam a escolhida)
+PORT="$(grep '^HOST_PORT=' .env | cut -d= -f2)"
 
 # --- 3. Build + subida (o build executa a suíte de testes) ---
 echo "==> Build e restart dos containers"
