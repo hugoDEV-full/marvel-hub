@@ -28,26 +28,81 @@ function formatNewsDate(pubDate) {
   return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 
+/* Fetch com timeout: proxy pendurado não pode travar a página. */
+async function fetchWithTimeout(url, ms = 7000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    return res.ok ? res : null;
+  } catch (err) {
+    console.warn("fetch falhou/estourou timeout:", err.message);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* Manchetes do Google News terminam com " - Fonte": separamos os dois. */
+function splitSource(rawTitle) {
+  const idx = rawTitle.lastIndexOf(" - ");
+  if (idx > 10) return { title: rawTitle.slice(0, idx), source: rawTitle.slice(idx + 3) };
+  return { title: rawTitle, source: "Google News" };
+}
+
+function normalizeItem(n) {
+  return {
+    tag: "AO VIVO",
+    date: formatNewsDate(n.date),
+    title: n.title,
+    summary: truncate(stripHtml(n.summary), 160),
+    source: n.source,
+    link: safeUrl(n.link),
+  };
+}
+
 async function fetchGoogleNews() {
-  for (const wrap of CORS_PROXIES) {
+  // 1) rss2json — JSON direto, CORS liberado, sem chave
+  const viaJson = await fetchWithTimeout(
+    `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(NEWS_RSS)}`
+  );
+  if (viaJson) {
     try {
-      const res = await fetch(wrap(NEWS_RSS));
-      if (!res.ok) continue;
-      const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
-      const items = [...xml.querySelectorAll("item")]
-        .map((item) => ({
-          tag: "AO VIVO",
-          date: formatNewsDate(item.querySelector("pubDate")?.textContent),
-          title: item.querySelector("title")?.textContent || "",
-          summary: truncate(stripHtml(item.querySelector("description")?.textContent), 160),
-          source: item.querySelector("source")?.textContent || "Google News",
-          link: safeUrl(item.querySelector("link")?.textContent),
-        }))
+      const data = await viaJson.json();
+      const items = (data.items || [])
+        .map((it) => {
+          const { title, source } = splitSource(it.title || "");
+          return normalizeItem({ date: it.pubDate, title, summary: it.description, source, link: it.link });
+        })
         .filter((n) => n.title && n.link)
         .slice(0, 6);
       if (items.length) return { items, source: "Google News" };
     } catch (err) {
-      console.warn("Proxy de notícias falhou:", err.message);
+      console.warn("Resposta rss2json inválida:", err.message);
+    }
+  }
+
+  // 2) Proxies CORS que devolvem o XML bruto
+  for (const wrap of CORS_PROXIES) {
+    const res = await fetchWithTimeout(wrap(NEWS_RSS));
+    if (!res) continue;
+    try {
+      const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
+      const items = [...xml.querySelectorAll("item")]
+        .map((item) =>
+          normalizeItem({
+            date: item.querySelector("pubDate")?.textContent,
+            title: item.querySelector("title")?.textContent || "",
+            summary: item.querySelector("description")?.textContent,
+            source: item.querySelector("source")?.textContent || "Google News",
+            link: item.querySelector("link")?.textContent,
+          })
+        )
+        .filter((n) => n.title && n.link)
+        .slice(0, 6);
+      if (items.length) return { items, source: "Google News" };
+    } catch (err) {
+      console.warn("XML de notícias inválido:", err.message);
     }
   }
   return null;

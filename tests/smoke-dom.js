@@ -87,8 +87,13 @@ async function main() {
   });
 
   test("notícias caem na curadoria local quando offline", () => {
-    assert.equal($$("#news-grid .news-card").length, 6);
+    assert.equal($$("#news-grid .news-card:not(.skeleton)").length, 6);
     assert.ok(!$("#api-badge").classList.contains("live"));
+  });
+
+  test("regressão: selo nunca fica preso em 'Conectando'", () => {
+    assert.ok(!$("#api-badge").textContent.includes("Conectando"), "badge travado em Conectando!");
+    assert.ok($("#api-badge").textContent.length > 0);
   });
 
   test("filtros de universo renderizam 5 opções", () => {
