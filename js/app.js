@@ -159,11 +159,11 @@ function renderTimeline() {
           </div>
           <p class="tagline">${escapeHtml(m.tagline)}</p>
           <div class="movie-actions">
-            <button class="mini-btn" onclick="openModal('${m.id}', 'moments')">⚡ Momentos épicos</button>
+            <button class="mini-btn" data-tip="Cenas épicas com o minuto aproximado de cada uma + trailer oficial" onclick="openModal('${m.id}', 'moments')">⚡ Momentos épicos</button>
             ${
               m.cameo
-                ? `<button class="mini-btn stan" onclick="openModal('${m.id}', 'cameo')">★ Cameo do Stan Lee</button>`
-                : `<button class="mini-btn stan none" onclick="openModal('${m.id}', 'cameo')">★ Sem cameo — ver tributo</button>`
+                ? `<button class="mini-btn stan" data-tip="Em qual cena e minuto o Stan Lee aparece neste filme" onclick="openModal('${m.id}', 'cameo')">★ Cameo do Stan Lee</button>`
+                : `<button class="mini-btn stan none" data-tip="Filme sem cameo — veja a homenagem ou o motivo" onclick="openModal('${m.id}', 'cameo')">★ Sem cameo — ver tributo</button>`
             }
           </div>
         </div>
@@ -179,7 +179,8 @@ function setupUniverseFilters() {
   wrap.innerHTML = keys
     .map(
       (k) =>
-        `<button class="chip ${k === "all" ? "active" : ""}" data-universe="${k}">
+        `<button class="chip ${k === "all" ? "active" : ""}" data-universe="${k}"
+          data-tip="${k === "all" ? "Mostra os 50 filmes de todos os universos" : "Mostra só os filmes do universo " + UNIVERSES[k].label}">
           ${k === "all" ? "Todo o multiverso" : UNIVERSES[k].label}
         </button>`
     )
@@ -479,8 +480,36 @@ function setupUnsubscribe() {
 }
 
 /* ============================================================
-   6. UI GERAL — navbar, reveal, marquee
+   6. UI GERAL — navbar, reveal, marquee, boas-vindas
    ============================================================ */
+const WELCOME_KEY = "marvelhub_welcomed";
+
+function setupWelcome() {
+  const pop = document.getElementById("welcome-pop");
+  if (!pop) return;
+
+  let welcomed = null;
+  try {
+    welcomed = localStorage.getItem(WELCOME_KEY);
+  } catch {
+    // localStorage indisponível (modo privado etc.): não insiste
+    return;
+  }
+  if (welcomed) return;
+
+  const dismiss = () => {
+    pop.classList.remove("show");
+    try {
+      localStorage.setItem(WELCOME_KEY, "1");
+    } catch {
+      // sem persistência: o cartão volta na próxima visita, tudo bem
+    }
+  };
+
+  setTimeout(() => pop.classList.add("show"), 1200);
+  document.getElementById("welcome-ok").addEventListener("click", dismiss);
+  document.getElementById("welcome-close").addEventListener("click", dismiss);
+}
 function setupNav() {
   const nav = document.getElementById("nav");
   const toggle = document.getElementById("menu-toggle");
@@ -535,5 +564,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupUnsubscribe();
   setupNav();
   setupMarquee();
+  setupWelcome();
   observeReveals();
 });

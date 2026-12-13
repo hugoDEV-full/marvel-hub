@@ -61,10 +61,10 @@
       </div>
 
       <div class="hero-stats">
-        <div class="stat"><b id="stat-films">0</b><span>Filmes mapeados</span></div>
-        <div class="stat"><b id="stat-moments">0</b><span>Momentos épicos</span></div>
-        <div class="stat"><b id="stat-cameos">0</b><span>Cameos do Stan</span></div>
-        <div class="stat"><b id="stat-universes">0</b><span>Universos explorados</span></div>
+        <div class="stat" data-tip="Total de filmes no mapa: MCU + Aranhaverso + X-Men + Sony"><b id="stat-films">0</b><span>Filmes mapeados</span></div>
+        <div class="stat" data-tip="Cenas épicas catalogadas com o minuto aproximado em cada filme"><b id="stat-moments">0</b><span>Momentos épicos</span></div>
+        <div class="stat" data-tip="Aparições do Stan Lee confirmadas e descritas cena a cena"><b id="stat-cameos">0</b><span>Cameos do Stan</span></div>
+        <div class="stat" data-tip="MCU, Aranhaverso, X-Men e Universo Sony — todos conectados aqui"><b id="stat-universes">0</b><span>Universos explorados</span></div>
       </div>
     </div>
   </header>
@@ -73,6 +73,44 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee-track"></div>
   </div>
+
+  <!-- ============ O QUE O SITE FAZ ============ -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <span class="section-tag">Primeira vez aqui?</span>
+      <h2 class="section-title">O que este site <span class="accent">faz</span></h2>
+      <p class="section-sub">
+        O Marvel Hub é o seu QG do multiverso: quatro ferramentas em um só portal,
+        feitas para você explorar, maratonar e ficar por dentro de tudo.
+      </p>
+      <div class="features-grid">
+        <a href="#noticias" class="feature-card reveal" style="transition-delay:0ms">
+          <span class="feature-ico">📡</span>
+          <h3>Notícias de verdade</h3>
+          <p>Manchetes reais buscadas ao vivo na internet sobre Marvel, Homem-Aranha e Vingadores — com link direto para a fonte original de cada matéria.</p>
+          <span class="feature-go">Ver notícias ↓</span>
+        </a>
+        <a href="#timeline" class="feature-card reveal" style="transition-delay:80ms">
+          <span class="feature-ico">🗺</span>
+          <h3>Mapa de 50 filmes</h3>
+          <p>MCU, Aranhaverso, X-Men e Universo Sony em ordem cronológica. Cada filme tem os momentos épicos com o minuto da cena e o trailer oficial embutido.</p>
+          <span class="feature-go">Explorar o mapa ↓</span>
+        </a>
+        <a href="#cameos" class="feature-card reveal" style="transition-delay:160ms">
+          <span class="feature-ico">★</span>
+          <h3>Radar Stan Lee</h3>
+          <p>Todos os cameos do Stan Lee catalogados — em qual cena ele aparece, em qual minuto e o que ele faz. Excelsior!</p>
+          <span class="feature-go">Ver os cameos ↓</span>
+        </a>
+        <a href="#cadastro" class="feature-card reveal" style="transition-delay:240ms">
+          <span class="feature-ico">✉</span>
+          <h3>Clube exclusivo</h3>
+          <p>Cadastre-se para montar sua base de recruta: escolha seu herói favorito, seus interesses e entre para o time. Seus dados ficam só no seu navegador.</p>
+          <span class="feature-go">Cadastre-se ↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ NOTÍCIAS ============ -->
   <section class="section" id="noticias">
@@ -86,7 +124,7 @@
             com foco no Homem-Aranha e nos Vingadores.
           </p>
         </div>
-        <span class="api-badge" id="api-badge"><span class="dot"></span> Conectando…</span>
+        <span class="api-badge" id="api-badge" data-tip="Notícias buscadas ao vivo via Google News. Se a API estiver indisponível, exibimos nossa curadoria local."><span class="dot"></span> Conectando…</span>
       </div>
       <div class="news-grid" id="news-grid"></div>
     </div>
@@ -105,7 +143,7 @@
 
       <div class="timeline-tools">
         <div class="phase-filters" id="phase-filters"></div>
-        <input type="search" id="movie-search" class="search-input" placeholder="Buscar filme… ex: Aranha, Logan, Thor" aria-label="Buscar filme" />
+        <input type="search" id="movie-search" class="search-input" placeholder="Buscar filme… ex: Aranha, Logan, Thor" aria-label="Buscar filme" data-tip="Digite qualquer parte do título e o mapa filtra na hora" />
       </div>
       <div class="timeline-track" id="timeline-track"></div>
     </div>
@@ -277,6 +315,19 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ BOAS-VINDAS (primeira visita) ============ -->
+  <div class="welcome-pop" id="welcome-pop" role="dialog" aria-label="Boas-vindas ao Marvel Hub">
+    <button class="welcome-close" id="welcome-close" aria-label="Fechar boas-vindas">✕</button>
+    <h4>Bem-vindo ao Marvel Hub! ⚡</h4>
+    <p>
+      Seu QG do multiverso: <b>notícias ao vivo</b>, um <b>mapa com 50 filmes</b>
+      (momentos épicos + trailers oficiais), as <b>séries do Disney+</b> e o
+      <b>radar de todos os cameos do Stan Lee</b>.
+    </p>
+    <p class="welcome-hint">Passe o mouse sobre os elementos para ver dicas rápidas.</p>
+    <button class="btn btn-primary" id="welcome-ok"><span>Bora explorar</span></button>
+  </div>
 
   <script src="js/lib.js"></script>
   <script src="js/data.js"></script>
