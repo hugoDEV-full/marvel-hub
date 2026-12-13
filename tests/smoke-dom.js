@@ -143,6 +143,11 @@ async function main() {
     assert.ok(!warn.classList.contains("show"), "aviso visível mesmo com conteúdo");
   });
 
+  test("tooltips explicativos cobrem o site (>= 45 elementos)", () => {
+    const tips = $$("[data-tip]");
+    assert.ok(tips.length >= 45, `poucos tooltips: ${tips.length}`);
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {

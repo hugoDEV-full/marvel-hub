@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e62429'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -37,19 +37,19 @@
   </div>
   <nav class="nav" id="nav">
     <div class="container nav-inner">
-      <a class="logo" href="#top">
+      <a class="logo" href="#top" data-tip="MARVEL HUB — seu portal do multiverso" >
         <span class="logo-box">MARVEL</span>
         <span class="sub">HUB</span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" data-tip="Abrir o menu de navegação">☰</button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#noticias">Notícias</a></li>
-        <li><a href="#aranha">Aranhaverso</a></li>
-        <li><a href="#timeline">Mapa de Filmes</a></li>
-        <li><a href="#series">Séries</a></li>
-        <li><a href="#curiosidades">Curiosidades</a></li>
-        <li><a href="#cameos">Stan Lee</a></li>
-        <li><a href="#cadastro" class="nav-cta"><span>Cadastre-se</span></a></li>
+        <li><a href="#noticias" class="tip-bottom" data-tip="Conteúdo nativo sobre filmes, séries, games e HQs — com upgrade ao vivo quando a API responde">Notícias</a></li>
+        <li><a href="#aranha" class="tip-bottom" data-tip="Os Aranhas de cada universo: Peter, Miles, Gwen, Noir e mais">Aranhaverso</a></li>
+        <li><a href="#timeline" class="tip-bottom" data-tip="51 filmes em ordem cronológica, com momentos épicos, localização das cenas e trailers oficiais">Mapa de Filmes</a></li>
+        <li><a href="#series" class="tip-bottom" data-tip="As séries do MCU no Disney+ com trailers oficiais">Séries</a></li>
+        <li><a href="#curiosidades" class="tip-bottom" data-tip="Bastidores e fatos reais da história da Marvel">Curiosidades</a></li>
+        <li><a href="#cameos" class="tip-bottom" data-tip="Todas as aparições do Stan Lee, com cena e minuto">Stan Lee</a></li>
+        <li><a href="#cadastro" class="nav-cta tip-bottom" data-tip="Entre para a base e receba conteúdo exclusivo"><span>Cadastre-se</span></a></li>
       </ul>
     </div>
   </nav>
@@ -73,8 +73,8 @@
             vem um grande portal.
           </p>
           <div class="hero-actions">
-            <a href="#timeline" class="btn btn-primary"><span>⚡ Explorar o mapa</span></a>
-            <a href="#cadastro" class="btn btn-ghost"><span>Receber novidades</span></a>
+            <a href="#timeline" class="btn btn-primary" data-tip="Vai direto para o mapa com os 51 filmes do multiverso"><span>⚡ Explorar o mapa</span></a>
+            <a href="#cadastro" class="btn btn-ghost" data-tip="Cadastro rápido: nome, e-mail e herói favorito — dados ficam no seu navegador"><span>Receber novidades</span></a>
           </div>
         </div>
 
@@ -149,25 +149,25 @@
         feitas para você explorar, maratonar e ficar por dentro de tudo.
       </p>
       <div class="features-grid">
-        <a href="#noticias" class="feature-card reveal" style="transition-delay:0ms">
+        <a href="#noticias" class="feature-card reveal" data-tip="Ir para a seção de notícias do multiverso" style="transition-delay:0ms">
           <span class="feature-ico">📡</span>
           <h3>Notícias de verdade</h3>
           <p>Manchetes reais buscadas ao vivo na internet sobre Marvel, Homem-Aranha e Vingadores — com link direto para a fonte original de cada matéria.</p>
           <span class="feature-go">Ver notícias ↓</span>
         </a>
-        <a href="#timeline" class="feature-card reveal" style="transition-delay:80ms">
+        <a href="#timeline" class="feature-card reveal" data-tip="Ir para o mapa cronológico de filmes" style="transition-delay:80ms">
           <span class="feature-ico">🗺</span>
           <h3>Mapa de 51 filmes</h3>
           <p>MCU, Aranhaverso, X-Men e Universo Sony em ordem cronológica. Cada filme tem os momentos épicos com o minuto da cena e o trailer oficial embutido.</p>
           <span class="feature-go">Explorar o mapa ↓</span>
         </a>
-        <a href="#cameos" class="feature-card reveal" style="transition-delay:160ms">
+        <a href="#cameos" class="feature-card reveal" data-tip="Ir para o radar de cameos do Stan Lee" style="transition-delay:160ms">
           <span class="feature-ico">★</span>
           <h3>Radar Stan Lee</h3>
           <p>Todos os cameos do Stan Lee catalogados — em qual cena ele aparece, em qual minuto e o que ele faz. Excelsior!</p>
           <span class="feature-go">Ver os cameos ↓</span>
         </a>
-        <a href="#cadastro" class="feature-card reveal" style="transition-delay:240ms">
+        <a href="#cadastro" class="feature-card reveal" data-tip="Ir para o formulário de cadastro" style="transition-delay:240ms">
           <span class="feature-ico">✉</span>
           <h3>Clube exclusivo</h3>
           <p>Cadastre-se para montar sua base de recruta: escolha seu herói favorito, seus interesses e entre para o time. Seus dados ficam só no seu navegador.</p>
@@ -274,10 +274,10 @@
   <section class="section" id="cameos">
     <div class="container">
       <div class="cameo-hero">
-        <div class="cameo-counter reveal">
+        <div class="cameo-counter reveal" data-tip="Total de aparições do Stan Lee catalogadas neste site — cada card abaixo tem cena e minuto">
           <div class="big" id="cameo-count">0</div>
           <p>Cameos catalogados no MCU</p>
-          <div class="stan-motto">"Excelsior!"</div>
+          <div class="stan-motto" data-tip="O lema do Stan Lee: 'Excelsior!' — 'sempre para cima', em latim">"Excelsior!"</div>
         </div>
         <div class="cameo-bio reveal">
           <span class="section-tag">A lenda</span>
@@ -328,17 +328,17 @@
           <h3 class="form-title">CADASTRO DE RECRUTA</h3>
           <p class="form-sub">Preencha seus dados e escolha seu herói. Sem spam — prometido pelo Capitão.</p>
 
-          <div class="field">
+          <div class="field" data-tip="Como você quer ser chamado na base de recrutas">
             <span class="msg"></span>
             <input type="text" id="f-name" maxlength="80" placeholder="Seu nome ou codinome de herói" autocomplete="name" />
           </div>
 
-          <div class="field">
+          <div class="field" data-tip="Só identifica seu cadastro — fica salvo apenas no seu navegador, nada sai do dispositivo">
             <span class="msg"></span>
             <input type="email" id="f-email" maxlength="254" placeholder="Seu melhor e-mail" autocomplete="email" />
           </div>
 
-          <div class="field">
+          <div class="field" data-tip="Do Aranha aos Guardiões: escolha seu lado no multiverso">
             <span class="msg"></span>
             <select id="f-hero">
               <option value="">Herói favorito…</option>
@@ -355,14 +355,14 @@
             </select>
           </div>
 
-          <div class="checks">
-            <label><input type="checkbox" name="interests" value="noticias" checked /> Notícias</label>
-            <label><input type="checkbox" name="interests" value="lancamentos" checked /> Lançamentos</label>
-            <label><input type="checkbox" name="interests" value="easter-eggs" /> Easter eggs</label>
-            <label><input type="checkbox" name="interests" value="quadrinhos" /> Quadrinhos</label>
+          <div class="checks" data-tip="Marque os assuntos que você quer receber na sua base">
+            <label data-tip="Filmes, séries e anúncios do multiverso"><input type="checkbox" name="interests" value="noticias" checked /> Notícias</label>
+            <label data-tip="Estreias de cinema e Disney+ no radar"><input type="checkbox" name="interests" value="lancamentos" checked /> Lançamentos</label>
+            <label data-tip="Segredos escondidos nos filmes — cameos, referências e pós-créditos"><input type="checkbox" name="interests" value="easter-eggs" /> Easter eggs</label>
+            <label data-tip="HQs essenciais e guias de leitura"><input type="checkbox" name="interests" value="quadrinhos" /> Quadrinhos</label>
           </div>
 
-          <div class="field consent">
+          <div class="field consent" data-tip="Consentimento exigido pela LGPD: sem marcar aqui, o cadastro não é concluído">
             <span class="msg"></span>
             <label>
               <input type="checkbox" id="f-consent" />
@@ -374,7 +374,7 @@
             </label>
           </div>
 
-          <button type="submit" class="btn btn-primary"><span>Quero entrar para o time ⚡</span></button>
+          <button type="submit" class="btn btn-primary" data-tip="Concluir o cadastro e entrar para a base do Marvel Hub"><span>Quero entrar para o time ⚡</span></button>
           <p class="subscribers-count" id="subscribers-count"></p>
         </form>
 
@@ -390,10 +390,10 @@
 
     <!-- Descadastro (direito de exclusão — art. 18 da LGPD) -->
     <div class="container">
-      <form class="unsubscribe reveal" id="unsubscribe-form" novalidate onsubmit="return false">
+      <form class="unsubscribe reveal" id="unsubscribe-form" novalidate onsubmit="return false" data-tip="Direito garantido pela LGPD: remove seus dados deste navegador na hora">
         <span>Quer sair da base?</span>
         <input type="email" id="u-email" maxlength="254" placeholder="Seu e-mail cadastrado" aria-label="E-mail para descadastro" />
-        <button type="submit" class="mini-btn">Remover meus dados</button>
+        <button type="submit" class="mini-btn" data-tip="Apaga nome, e-mail e preferências salvos neste navegador">Remover meus dados</button>
       </form>
     </div>
   </section>
@@ -437,9 +437,9 @@
     <button class="btn btn-primary" id="welcome-ok"><span>Bora explorar</span></button>
   </div>
 
-  <script src="js/lib.js?v=7"></script>
-  <script src="js/data.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/lib.js?v=8"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 
   <!-- Vigia de carregamento: se em 4s o mapa de filmes estiver vazio,
        algo bloqueou o JS — mostra instruções em vez de site vazio. -->

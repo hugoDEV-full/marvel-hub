@@ -184,9 +184,16 @@ function renderNews(items) {
 let activeUniverse = "all";
 let searchTerm = "";
 
+const UNIVERSE_TIPS = {
+  MCU: "MCU = Universo Cinematográfico Marvel: a linha principal dos filmes da Marvel Studios/Disney, dividida em fases",
+  ARANHAVERSO: "Filmes do Homem-Aranha produzidos pela Sony — trilogias do Tobey e do Andrew + as animações com Miles Morales",
+  XMEN: "Os mutantes da era Fox (X-Men, Wolverine, Deadpool) — hoje parte do multiverso Marvel",
+  SONY: "Vilões e anti-heróis do universo do Aranha produzidos pela Sony (Venom e cia.)",
+};
+
 function universeChip(universe) {
   const u = UNIVERSES[universe];
-  return u ? `<span class="universe-tag" style="border-color:${u.color}66;color:${u.color}">${u.label}</span>` : "";
+  return u ? `<span class="universe-tag" data-tip="${UNIVERSE_TIPS[universe] || u.label}" style="border-color:${u.color}66;color:${u.color}">${u.label}</span>` : "";
 }
 
 function renderTimeline() {
@@ -205,7 +212,7 @@ function renderTimeline() {
     .map(
       (m, i) => `
       <article class="movie-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
-        <div class="poster" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
+        <div class="poster" data-tip="Cena real do trailer oficial do filme — clique em 'Momentos épicos' para ver tudo" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
           ${m.trailer ? `<img class="poster-img" src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(m.title)}" loading="lazy" />` : ""}
           <div class="symbol">${escapeHtml(m.symbol)}</div>
           <div class="p-title">${escapeHtml(m.title)}</div>
@@ -215,9 +222,9 @@ function renderTimeline() {
           <h3>${escapeHtml(m.title)}</h3>
           <div class="movie-meta">
             ${universeChip(m.universe)}
-            ${m.phase ? `<span class="phase-tag">Fase ${m.phase}</span>` : ""}
-            <span>${m.year}</span>
-            <span>${escapeHtml(m.runtime)}</span>
+            ${m.phase ? `<span class="phase-tag" data-tip="A Marvel organiza os filmes do MCU em 'fases' — cada fase fecha um arco da saga">Fase ${m.phase}</span>` : ""}
+            <span data-tip="Ano de lançamento nos cinemas">${m.year}</span>
+            <span data-tip="Duração do filme">${escapeHtml(m.runtime)}</span>
           </div>
           <p class="tagline">${escapeHtml(m.tagline)}</p>
           <div class="movie-actions">
@@ -271,20 +278,20 @@ function renderSeries() {
   const strip = document.getElementById("series-strip");
   strip.innerHTML = SERIES.map(
     (s, i) => `
-    <article class="series-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
-      <div class="series-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+    <article class="series-card reveal" data-tip="Série do MCU no Disney+ — conecta direto com os filmes" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="series-banner" data-tip="Cena real do trailer oficial da série" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
         <img class="series-img" src="https://i.ytimg.com/vi/${escapeHtml(s.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(s.title)}" loading="lazy" />
         <span class="series-symbol">${escapeHtml(s.symbol)}</span>
       </div>
       <div class="series-body">
         <h3>${escapeHtml(s.title)}</h3>
         <div class="movie-meta">
-          <span>${escapeHtml(s.years)}</span>
-          <span>${escapeHtml(s.seasons)}</span>
-          <span>Disney+</span>
+          <span data-tip="Ano(s) de exibição">${escapeHtml(s.years)}</span>
+          <span data-tip="Quantidade de temporadas">${escapeHtml(s.seasons)}</span>
+          <span data-tip="Disponível no streaming da Disney">Disney+</span>
         </div>
         <p class="tagline">${escapeHtml(s.tagline)}</p>
-        <a class="mini-btn stan" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer oficial</a>
+        <a class="mini-btn stan" data-tip="Abre o trailer oficial no YouTube (nova aba)" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer oficial</a>
       </div>
     </article>`
   ).join("");
@@ -298,7 +305,7 @@ function renderCuriosities() {
   if (!grid) return;
   grid.innerHTML = CURIOSITIES.map(
     (c, i) => `
-    <article class="curiosity-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <article class="curiosity-card reveal" data-tip="Fato verídico da história da Marvel" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <span class="curiosity-ico">${escapeHtml(c.icon)}</span>
       <h3>${escapeHtml(c.title)}</h3>
       <p>${escapeHtml(c.text)}</p>
@@ -311,7 +318,7 @@ function renderComics() {
   if (!strip) return;
   strip.innerHTML = COMICS.map(
     (c, i) => `
-    <article class="series-card comic-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <article class="series-card comic-card reveal" data-tip="HQ essencial da Marvel — por onde começar a ler" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="series-banner comic-banner" style="background: linear-gradient(150deg, ${c.gradient[0]}, ${c.gradient[1]})">
         <span class="comic-year">${c.year}</span>
         <span class="comic-title">${escapeHtml(c.title)}</span>
@@ -332,7 +339,7 @@ function renderSpiderVerse() {
   if (!grid) return;
   grid.innerHTML = SPIDER_PEOPLE.map(
     (s, i) => `
-    <article class="spider-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <article class="spider-card reveal" data-tip="Um dos Aranhas do multiverso — cada universo tem o seu" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="spider-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
         <span class="spider-symbol">${escapeHtml(s.symbol)}</span>
       </div>
@@ -370,10 +377,10 @@ function openModal(id, tab) {
     .map(
       (mo) => `
       <div class="moment">
-        <div class="t">~${escapeHtml(mo.time)}</div>
+        <div class="t" data-tip="Minutagem aproximada da cena no filme (varia alguns minutos entre edições)">~${escapeHtml(mo.time)}</div>
         <div>
           <h5>${escapeHtml(mo.title)}</h5>
-          <span class="where">📍 ${escapeHtml(mo.where)}${mo.inTrailer ? ' &nbsp;·&nbsp; <span class="in-trailer">🎬 aparece no trailer acima</span>' : ""}</span>
+          <span class="where" data-tip="Onde a cena acontece dentro do filme">📍 ${escapeHtml(mo.where)}</span>${mo.inTrailer ? ' &nbsp;·&nbsp; <span class="in-trailer" data-tip="Essa cena aparece no trailer oficial embutido acima — confira!">🎬 aparece no trailer acima</span>' : ""}
           <p>${escapeHtml(mo.desc)}</p>
         </div>
       </div>`
@@ -382,8 +389,8 @@ function openModal(id, tab) {
 
   const stanHtml = m.cameo
     ? `<div class="stan-box">
-         <h5>★ CAMEO DO STAN LEE — <span class="time">~${escapeHtml(m.cameo.time)}</span></h5>
-         <span class="where">📍 ${escapeHtml(m.cameo.where)}</span>
+         <h5>★ CAMEO DO STAN LEE — <span class="time" data-tip="Minutagem aproximada da aparição do Stan">~${escapeHtml(m.cameo.time)}</span></h5>
+         <span class="where" data-tip="Em qual cena o Stan Lee aparece">📍 ${escapeHtml(m.cameo.where)}</span>
          <p>${escapeHtml(m.cameo.desc)}</p>
        </div>`
     : `<div class="stan-box">
@@ -392,15 +399,15 @@ function openModal(id, tab) {
        </div>`;
 
   overlay.querySelector(".modal").innerHTML = `
-    <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+    <button class="modal-close tip-bottom" data-tip="Fechar (ou aperte Esc)" onclick="closeModal()" aria-label="Fechar">✕</button>
     <div class="modal-banner" style="background: linear-gradient(150deg, ${m.gradient[0]}, ${m.gradient[1]})">
       <h3>${escapeHtml(m.title)}</h3>
-      <div class="meta">${universeChip(m.universe)}${m.phase ? `<span>Fase ${m.phase}</span>` : ""}<span>${m.year}</span><span>${escapeHtml(m.runtime)}</span></div>
+      <div class="meta">${universeChip(m.universe)}${m.phase ? `<span data-tip="A Marvel organiza os filmes do MCU em 'fases'">Fase ${m.phase}</span>` : ""}<span data-tip="Ano de lançamento">${m.year}</span><span data-tip="Duração do filme">${escapeHtml(m.runtime)}</span></div>
     </div>
     <div class="modal-body">
       ${
         m.trailer
-          ? `<div class="trailer-box">
+          ? `<div class="trailer-box" data-tip="Trailer oficial — os momentos marcados com 🎬 aparecem aqui">
                <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(m.trailer)}" title="Trailer oficial de ${escapeHtml(m.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
              </div>`
           : ""
@@ -441,13 +448,13 @@ function renderCameos() {
   grid.innerHTML = MOVIES.map((m) => {
     if (m.cameo) {
       return `
-        <div class="cameo-card reveal">
-          <header><h4>${escapeHtml(m.title)}</h4><span class="time">${escapeHtml(m.cameo.time)}</span></header>
+        <div class="cameo-card reveal" data-tip="Aparição confirmada do Stan Lee — minuto aproximado ao lado do título">
+          <header><h4>${escapeHtml(m.title)}</h4><span class="time">~${escapeHtml(m.cameo.time)}</span></header>
           <p>${escapeHtml(m.cameo.desc)}</p>
         </div>`;
     }
     return `
-      <div class="cameo-card tribute reveal">
+      <div class="cameo-card tribute reveal" data-tip="Filme sem cameo — leia a homenagem ou o motivo">
         <header><h4>${escapeHtml(m.title)}</h4><span class="time">${m.year}</span></header>
         <p>${escapeHtml(m.cameoNote)}</p>
       </div>`;
@@ -714,7 +721,7 @@ function renderMediaStrip() {
     .filter((m) => m && m.trailer)
     .map(
       (m) =>
-        `<img src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="${escapeHtml(m.title)}" title="${escapeHtml(m.title)}" loading="lazy" />`
+        `<img src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="${escapeHtml(m.title)}" title="${escapeHtml(m.title)}" data-tip="Cena real do trailer de ${escapeHtml(m.title)} — passe o mouse para pausar a vitrine" loading="lazy" />`
     )
     .join("");
   track.innerHTML = imgs + imgs; // duplicado para loop infinito
