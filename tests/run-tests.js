@@ -16,7 +16,7 @@ global.window = {};
 const lib = require("../js/lib.js");
 require("../js/data.js");
 
-const { MOVIES, SERIES, UNIVERSES } = global.window.MARVEL_DATA;
+const { MOVIES, SERIES, UNIVERSES, POST_CREDITS } = global.window.MARVEL_DATA;
 let passed = 0;
 
 function test(name, fn) {
@@ -178,6 +178,26 @@ test("todo filme tem cameo ou nota de tributo", () => {
   for (const m of MOVIES) {
     assert.ok(m.cameo || m.cameoNote, `sem cameo/tributo: ${m.id}`);
   }
+});
+
+test("todo filme tem registro de pós-créditos (mesmo que vazio)", () => {
+  for (const m of MOVIES) {
+    assert.ok(Object.prototype.hasOwnProperty.call(POST_CREDITS, m.id), `sem registro de pós-créditos: ${m.id}`);
+  }
+});
+
+test("cenas pós-créditos têm posição, minutagem h:mm:ss, local e descrição", () => {
+  let total = 0;
+  for (const [id, scenes] of Object.entries(POST_CREDITS)) {
+    for (const pc of scenes) {
+      total++;
+      assert.ok(pc.slot && pc.slot.length > 3, `pós-créditos sem posição: ${id}`);
+      assert.ok(/^\d+:\d{2}:\d{2}$/.test(pc.time), `pós-créditos sem tempo h:mm:ss em ${id}: ${pc.time}`);
+      assert.ok(pc.where && pc.where.length > 3, `pós-créditos sem local em ${id}`);
+      assert.ok(pc.desc && pc.desc.length > 10, `pós-créditos sem descrição em ${id}`);
+    }
+  }
+  assert.ok(total >= 40, `poucas cenas pós-créditos catalogadas: ${total}`);
 });
 
 test("trailers são IDs válidos do YouTube (11 caracteres)", () => {

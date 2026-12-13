@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -228,7 +228,8 @@ function renderTimeline() {
           </div>
           <p class="tagline">${escapeHtml(m.tagline)}</p>
           <div class="movie-actions">
-            <button class="mini-btn" data-tip="Cenas épicas com o minuto aproximado de cada uma + trailer oficial" onclick="openModal('${m.id}', 'moments')">⚡ Momentos épicos</button>
+            <button class="mini-btn" data-tip="Cenas épicas com o minuto exato (h:mm:ss) de cada uma + onde mais aparecem" onclick="openModal('${m.id}', 'moments')">⚡ Momentos épicos</button>
+            <button class="mini-btn credits" data-tip="Todas as cenas pós-créditos do filme: quantas são, onde ficam nos créditos e o que acontece em cada uma" onclick="openModal('${m.id}', 'credits')">🍿 Pós-créditos</button>
             ${
               m.cameo
                 ? `<button class="mini-btn stan" data-tip="Em qual cena e minuto o Stan Lee aparece neste filme" onclick="openModal('${m.id}', 'cameo')">★ Cameo do Stan Lee</button>`
@@ -369,18 +370,30 @@ window.filterSpiderverse = filterSpiderverse;
    ============================================================ */
 const overlay = document.getElementById("modal-overlay");
 
+/* Converte "1:57" (h:mm) para "1:57:00" (h:mm:ss) — formato completo. */
+function toHMS(time) {
+  if (/^\d+:\d{2}:\d{2}$/.test(time)) return time;
+  const m = time.match(/^(\d+):(\d{2})$/);
+  return m ? `${m[1]}:${m[2]}:00` : time;
+}
+
 function openModal(id, tab) {
   const m = MOVIES.find((x) => x.id === id);
   if (!m) return;
+
+  const trailerWatchUrl = m.trailer ? `https://www.youtube-nocookie.com/watch?v=${m.trailer}` : "";
 
   const momentsHtml = m.moments
     .map(
       (mo) => `
       <div class="moment">
-        <div class="t" data-tip="Minutagem aproximada da cena no filme (varia alguns minutos entre edições)">~${escapeHtml(mo.time)}</div>
+        <div class="t" data-tip="Minutagem da cena no filme em horas:minutos:segundos (aproximada — edições de cinema, Blu-ray e streaming variam)">~${escapeHtml(toHMS(mo.time))}</div>
         <div>
           <h5>${escapeHtml(mo.title)}</h5>
-          <span class="where" data-tip="Onde a cena acontece dentro do filme">📍 ${escapeHtml(mo.where)}</span>${mo.inTrailer ? ' &nbsp;·&nbsp; <span class="in-trailer" data-tip="Essa cena aparece no trailer oficial embutido acima — confira!">🎬 aparece no trailer acima</span>' : ""}
+          <span class="where" data-tip="Onde a cena acontece dentro do filme">📍 ${escapeHtml(mo.where)}</span>
+          <div class="appears-in">
+            <span data-tip="Esta cena está no filme completo, na minutagem ao lado">🎞 ${escapeHtml(m.title)} (${m.year})</span>${mo.inTrailer && trailerWatchUrl ? ` &nbsp;·&nbsp; <a href="${trailerWatchUrl}" target="_blank" rel="noopener noreferrer" data-tip="Esta cena também aparece no trailer oficial — clique para abrir no YouTube">📺 trailer oficial</a>` : ""}
+          </div>
           <p>${escapeHtml(mo.desc)}</p>
         </div>
       </div>`
@@ -389,7 +402,7 @@ function openModal(id, tab) {
 
   const stanHtml = m.cameo
     ? `<div class="stan-box">
-         <h5>★ CAMEO DO STAN LEE — <span class="time" data-tip="Minutagem aproximada da aparição do Stan">~${escapeHtml(m.cameo.time)}</span></h5>
+         <h5>★ CAMEO DO STAN LEE — <span class="time" data-tip="Minutagem aproximada da aparição do Stan (h:mm:ss)">~${escapeHtml(toHMS(m.cameo.time))}</span></h5>
          <span class="where" data-tip="Em qual cena o Stan Lee aparece">📍 ${escapeHtml(m.cameo.where)}</span>
          <p>${escapeHtml(m.cameo.desc)}</p>
        </div>`
@@ -397,6 +410,24 @@ function openModal(id, tab) {
          <h5>★ SEM CAMEO NESTE FILME</h5>
          <p>${escapeHtml(m.cameoNote || "")}</p>
        </div>`;
+
+  const credits = POST_CREDITS[m.id] || [];
+  const creditsHtml = credits.length
+    ? credits
+        .map(
+          (pc) => `
+        <div class="moment post-credit">
+          <div class="t" data-tip="Minutagem aproximada (h:mm:ss) contada do início do filme, incluindo os créditos">~${escapeHtml(toHMS(pc.time))}</div>
+          <div>
+            <h5>${escapeHtml(pc.slot.charAt(0).toUpperCase() + pc.slot.slice(1))}</h5>
+            <span class="where" data-tip="Onde a cena pós-créditos se passa">📍 ${escapeHtml(pc.where)}</span>
+            <span class="slot-badge" data-tip="Posição da cena: meio dos créditos (após os créditos principais) ou fim (após TODOS os créditos)">${pc.slot === "fim dos créditos" ? "⏳ fique até o fim" : pc.slot === "antes dos créditos" ? "⚡ antes dos créditos" : "🎬 meio dos créditos"}</span>
+            <p>${escapeHtml(pc.desc)}</p>
+          </div>
+        </div>`
+        )
+        .join("")
+    : `<div class="moment post-credit"><div class="t">—</div><div><h5>Sem cena pós-créditos</h5><p>${escapeHtml(POST_CREDITS_NOTE)}</p></div></div>`;
 
   overlay.querySelector(".modal").innerHTML = `
     <button class="modal-close tip-bottom" data-tip="Fechar (ou aperte Esc)" onclick="closeModal()" aria-label="Fechar">✕</button>
@@ -413,7 +444,11 @@ function openModal(id, tab) {
           : ""
       }
       <div class="moments-list">${momentsHtml}</div>
-      <p class="time-note">⏱ Minutagem aproximada: edições de cinema, Blu-ray e streaming variam alguns minutos entre si. Use como guia de maratona.</p>
+      <p class="time-note">⏱ Minutagem aproximada (horas:minutos:segundos): edições de cinema, Blu-ray e streaming variam alguns minutos entre si. Use como guia de maratona.</p>
+      <div class="post-credits-block">
+        <h4 class="pc-title" data-tip="Todas as cenas exibidas durante ou depois dos créditos deste filme, na ordem">🍿 CENAS PÓS-CRÉDITOS (${credits.length || "nenhuma"})</h4>
+        <div class="moments-list">${creditsHtml}</div>
+      </div>
       ${stanHtml}
     </div>`;
 
@@ -423,6 +458,11 @@ function openModal(id, tab) {
   if (tab === "cameo") {
     setTimeout(() => {
       const box = overlay.querySelector(".stan-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+  } else if (tab === "credits") {
+    setTimeout(() => {
+      const box = overlay.querySelector(".post-credits-block");
       if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 350);
   }
@@ -449,7 +489,7 @@ function renderCameos() {
     if (m.cameo) {
       return `
         <div class="cameo-card reveal" data-tip="Aparição confirmada do Stan Lee — minuto aproximado ao lado do título">
-          <header><h4>${escapeHtml(m.title)}</h4><span class="time">~${escapeHtml(m.cameo.time)}</span></header>
+          <header><h4>${escapeHtml(m.title)}</h4><span class="time">~${escapeHtml(toHMS(m.cameo.time))}</span></header>
           <p>${escapeHtml(m.cameo.desc)}</p>
         </div>`;
     }

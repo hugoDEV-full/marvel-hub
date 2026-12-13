@@ -61,8 +61,9 @@ async function main() {
     assert.equal($$("#timeline-track .movie-card").length, 51);
   });
 
-  test("cada filme tem botões de momentos e cameo", () => {
-    assert.equal($$("#timeline-track .mini-btn").length, 102);
+  test("cada filme tem botões de momentos, pós-créditos e cameo", () => {
+    assert.equal($$("#timeline-track .mini-btn").length, 153);
+    assert.equal($$("#timeline-track .mini-btn.credits").length, 51);
   });
 
   test("todos os pôsteres exibem imagem real (thumbnail do trailer)", () => {
@@ -131,9 +132,26 @@ async function main() {
     window.eval("closeModal()");
   });
 
-  test("cenas marcadas como 'no trailer' aparecem com o selo", () => {
+  test("cenas marcadas como 'no trailer' listam o trailer oficial como fonte", () => {
     window.eval("openModal('avengers', 'moments')");
-    assert.ok($$("#modal-overlay .in-trailer").length >= 1, "selo in-trailer ausente");
+    const links = [...$$("#modal-overlay .appears-in a")];
+    assert.ok(links.length >= 1, "link do trailer ausente nas fontes do momento");
+    assert.ok(links.every((a) => a.href.includes("youtube-nocookie.com/watch")), "fonte não aponta para o trailer oficial");
+    window.eval("closeModal()");
+  });
+
+  test("modal lista as cenas pós-créditos com minutagem h:mm:ss e posição", () => {
+    window.eval("openModal('gotg2', 'credits')");
+    const pcs = $$("#modal-overlay .post-credit");
+    assert.equal(pcs.length, 5, "Guardiões Vol. 2 deveria ter 5 cenas pós-créditos");
+    assert.ok(/~\d+:\d{2}:\d{2}/.test($("#modal-overlay .post-credit .t").textContent), "tempo fora do formato h:mm:ss");
+    assert.ok($$("#modal-overlay .slot-badge").length >= 5, "selo de posição ausente");
+    window.eval("closeModal()");
+  });
+
+  test("filme sem pós-créditos exibe explicação", () => {
+    window.eval("openModal('logan', 'credits')");
+    assert.ok($("#modal-overlay .post-credits-block").textContent.includes("nenhuma"));
     window.eval("closeModal()");
   });
 

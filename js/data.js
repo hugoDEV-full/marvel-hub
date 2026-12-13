@@ -1372,6 +1372,187 @@ const SPIDER_PEOPLE = [
   },
 ];
 
+/* ---------- CENAS PÓS-CRÉDITOS (todas catalogadas) ----------
+   Para cada filme: todas as cenas extras, na ordem em que
+   aparecem. slot: onde a cena está ("meio dos créditos",
+   "fim dos créditos" ou "antes dos créditos"); time: minutagem
+   aproximada (h:mm:ss) contando do início do filme; where: onde
+   a cena se passa; desc: o que acontece e por que importa.
+   Filmes sem cena extra usam [] + note explicando.
+--------------------------------------------------------- */
+const POST_CREDITS = {
+  "iron-man": [
+    { slot: "fim dos créditos", time: "2:05:10", where: "Mansão do Tony, Malibu", desc: "Nick Fury surge da sombra na sala do Tony: \"Você acha que é o único super-herói do mundo? Vim falar sobre a Iniciativa Vingadores.\" A cena que fundou o MCU." },
+  ],
+  "hulk": [
+    { slot: "antes dos créditos", time: "1:47:30", where: "Bar no interior da Colúmbia Britânica", desc: "Tony Stark encontra o General Ross afogando as mágoas: \"E se eu te disser que estamos montando uma equipe?\" — é a última cena do filme, exibida ANTES dos créditos." },
+  ],
+  "iron-man-2": [
+    { slot: "fim dos créditos", time: "2:02:40", where: "Cratera no deserto do Novo México", desc: "O agente Coulson liga para Fury diante de uma cratera: \"Senhor... encontramos.\" A câmera revela o Mjolnir — a ponte direta para Thor." },
+  ],
+  "thor": [
+    { slot: "fim dos créditos", time: "1:53:20", where: "Instalação subterrânea da S.H.I.E.L.D.", desc: "Fury mostra o Tesseract ao Dr. Selvig — que está sendo controlado por Loki, refletido no espelho. \"Vale uma olhada\", diz o falso Selvig." },
+  ],
+  "cap1": [
+    { slot: "fim dos créditos", time: "2:01:50", where: "Academia da S.H.I.E.L.D., Nova York", desc: "Steve desconta a frustração num saco de pancada até Fury chegar com uma missão. Emendar segue o primeiro teaser de Os Vingadores — o primeiro anúncio do crossover na história do cinema." },
+  ],
+  "avengers": [
+    { slot: "meio dos créditos", time: "2:14:40", where: "Santuário de Thanos, espaço profundo", desc: "O Outro avisa que desafiar os humanos é \"cortejar a morte\" — e Thanos vira para a câmera e sorri. A primeira aparição do Titã Louco." },
+    { slot: "fim dos créditos", time: "2:22:10", where: "Restaurante de shawarma, Manhattan", desc: "Os seis Vingadores comem shawarma em silêncio absoluto, ainda cobertos de fuligem — a piada que Tony plantou no meio da batalha final." },
+  ],
+  "iron-man-3": [
+    { slot: "fim dos créditos", time: "2:08:30", where: "Consultório improvisado do Bruce Banner", desc: "Revela-se que Tony passou o filme inteiro desabafando com Bruce — que dormiu no meio da história: \"Você dormiu de novo?!\" Bruce: \"Eu não sou esse tipo de médico.\"" },
+  ],
+  "thor2": [
+    { slot: "meio dos créditos", time: "1:43:40", where: "Knowhere, museu do Colecionador", desc: "Sif e Volstagg entregam a Joia da Realidade (Éter) ao Colecionador. Quando saem, ele sussurra: \"Uma encontrada. Faltam cinco.\" Primeira menção explícita às Joias do Infinito." },
+    { slot: "fim dos créditos", time: "1:51:10", where: "Apartamento da Jane, Londres", desc: "Thor retorna pela Bifrost e beija Jane. Ao fundo, o monstro de gelo de Jotunheim ainda corre atrás de pombos num estacionamento de Londres." },
+  ],
+  "cap2": [
+    { slot: "meio dos créditos", time: "2:07:50", where: "Base secreta da HIDRA, Sokovia", desc: "O Barão Strucker examina o cetro de Loki e apresenta \"os milagres\": os gêmeos Wanda e Pietro Maximoff em celas de contenção — a entrada dos dois no MCU." },
+    { slot: "fim dos créditos", time: "2:15:20", where: "Museu do Capitão América, Washington D.C.", desc: "Bucky Barnes, vivo e confuso, visita o museu e encara o próprio memorial — o primeiro passo para recuperar quem ele foi." },
+  ],
+  "gotg": [
+    { slot: "fim dos créditos", time: "1:59:40", where: "Ruínas do museu do Colecionador, Knowhere", desc: "O Colecionador ferido é lambido por Cosmo, o cão cósmico, e Howard, o Pato (dublado por Seth Green) reclama: \"Por que você deixa ele te lamber assim? Que nojo.\"" },
+  ],
+  "ultron": [
+    { slot: "meio dos créditos", time: "2:13:50", where: "Câmara do Santuário", desc: "Thanos abre um cofre, calça a Manopla do Infinito vazia e decide: \"Muito bem... eu mesmo farei isso.\" O aviso direto para Guerra Infinita." },
+  ],
+  "ant-man": [
+    { slot: "meio dos créditos", time: "1:49:20", where: "Laboratório do Hank Pym", desc: "Hank mostra a Hope um protótipo guardado: o traje da Vespa. \"Já era hora\", ela responde — a promessa que se cumpre em Homem-Formiga e a Vespa." },
+    { slot: "fim dos créditos", time: "1:55:50", where: "Armazém abandonado, Berlim", desc: "Capitão América e Falcão encontram Bucky preso pelo braço metálico e discutem chamar o Tony: \"Talvez eu conheça alguém\", diz Wilson. É literalmente uma cena de Guerra Civil." },
+  ],
+  "civil-war": [
+    { slot: "meio dos créditos", time: "2:17:40", where: "Laboratório médico de Wakanda", desc: "Bucky escolhe ser congelado até removerem a programação da HIDRA, sob a proteção de T'Challa — a primeira vez que vemos Wakanda por dentro." },
+    { slot: "fim dos créditos", time: "2:26:10", where: "Quarto do Peter Parker, Queens", desc: "Peter testa o emissor de teia da Stark e projeta o Spider-Signal no teto, escondendo tudo da Tia May: \"Quem te fez esse curativo?\" \"Um cara... Steve.\"" },
+  ],
+  "doctor-strange": [
+    { slot: "meio dos créditos", time: "1:46:30", where: "Sanctum Sanctorum, Nova York", desc: "Strange recebe Thor, que pede ajuda para encontrar Odin. A cerveja do deus se refill sozinha — cena que continua diretamente em Thor: Ragnarok." },
+    { slot: "fim dos créditos", time: "1:53:50", where: "Estúdio de artes de Pangborn", desc: "Mordo drena a magia de Jonathan Pangborn e declara: \"O problema deste mundo é que há feiticeiros demais.\" A origem do vilão para a sequência." },
+  ],
+  "gotg2": [
+    { slot: "meio dos créditos (1/5)", time: "2:04:10", where: "Nave Eclector", desc: "Kraglin treina com a flecha do Yondu e acerta acidentalmente o Drax, que grita de dor." },
+    { slot: "meio dos créditos (2/5)", time: "2:05:30", where: "Estação espacial dos Saqueadores", desc: "Stakar Ogord (Sylvester Stallone) reúne a antiga equipe dos Ravagers originais — referência aos Guardiões da Galáxia de 1969 nos quadrinhos." },
+    { slot: "meio dos créditos (3/5)", time: "2:06:50", where: "Palácio dos Sovereign", desc: "Ayesha revela um casulo dourado: a arma perfeita para destruir os Guardiões. \"Acho que vou chamá-lo de... Adam.\" O nascimento de Adam Warlock." },
+    { slot: "meio dos créditos (4/5)", time: "2:08:20", where: "Quarto do Groot, nave dos Guardiões", desc: "Groot agora é um adolescente de fone e videogame que ignora o Quill e revira os olhos — \"Eu sei\" é o novo \"Eu sou Groot\"." },
+    { slot: "fim dos créditos (5/5)", time: "2:14:40", where: "Planeta rochoso, espaço", desc: "Stan Lee termina de contar histórias aos Vigias, que o abandonam entediados: \"Ei, vocês não podem me deixar aqui!\" A piada da teoria de que ele sempre foi o mesmo personagem." },
+  ],
+  "spiderman-homecoming": [
+    { slot: "meio dos créditos", time: "2:04:50", where: "Prisão federal", desc: "Adrian Toomes (Abutre) encontra um criminoso que quer saber a identidade do Aranha — e mente para proteger o Peter: \"Se eu soubesse, ele já estaria morto.\"" },
+    { slot: "fim dos créditos", time: "2:12:10", where: "Estúdio de TV", desc: "O Capitão América grava mais um vídeo educativo, desta vez sobre... paciência. \"Às vezes a recompensa não vale a espera.\" A zoeira final com quem esperou até o fim." },
+  ],
+  "thor3": [
+    { slot: "meio dos créditos", time: "2:01:30", where: "Nave dos refugiados de Asgard", desc: "Thor e Loki discutem se é seguro levar Loki à Terra quando uma sombra gigantesca surge no espaço: a Sanctuary II, nave de Thanos. Gancho direto para Guerra Infinita." },
+    { slot: "fim dos créditos", time: "2:08:50", where: "Ruínas do palácio, Sakaar", desc: "O Grão-Mestre sai dos escombros e tenta declarar a revolução \"um empate — uma revolução de sucesso precisa de alguém contra quem se revoltar\"." },
+  ],
+  "black-panther": [
+    { slot: "meio dos créditos", time: "2:05:40", where: "Sede da ONU, Viena", desc: "T'Challa anuncia ao mundo que Wakanda sairá do isolamento e compartilhará seu conhecimento. \"Tolos constroem barreiras; sábios constroem pontes.\"" },
+    { slot: "fim dos créditos", time: "2:12:50", where: "Vila na beira do lago, Wakanda", desc: "Crianças wakandianas apelidam um estranho de \"Lobo Branco\": é Bucky Barnes, curado da lavagem mental da HIDRA, agradecendo à Shuri." },
+  ],
+  "infinity-war": [
+    { slot: "fim dos créditos", time: "2:27:50", where: "Rua destruída, Atlanta", desc: "Nick Fury e Maria Hill veem o caos do Estalo. Antes de virar poeira, Fury ativa um pager modificado que exibe o símbolo da Capitã Marvel — a esperança para Ultimato." },
+  ],
+  "ant-man-wasp": [
+    { slot: "meio dos créditos", time: "1:49:40", where: "Telhado em São Francisco / Reino Quântico", desc: "Scott entra no Reino Quântico para colher partículas — e Hank, Janet e Hope viram poeira no exato momento do Estalo. Scott fica preso lá dentro, sem ninguém para tirá-lo." },
+    { slot: "fim dos créditos", time: "1:56:50", where: "Casa vazia do Hank Pym", desc: "Numa San Francisco deserta pós-Estalato, a formiga gigante de estimação toca a bateria do Scott, sem saber de nada." },
+  ],
+  "captain-marvel": [
+    { slot: "meio dos créditos", time: "1:54:30", where: "Complexo dos Vingadores", desc: "Semanas após o Estalo, os Vingadores analisam o pager de Fury — e Carol Danvers aparece atrás deles: \"Onde está o Fury?\" A chegada dela, direto para Ultimato." },
+    { slot: "fim dos créditos", time: "2:01:40", where: "Mesa do Nick Fury", desc: "Goose, a gata-flerken, vomita o Tesseract engolido na mesa de Fury. O mistério de como a S.H.I.E.L.D. recuperou o cubo, resolvido." },
+  ],
+  "endgame": [
+    { slot: "fim dos créditos", time: "2:59:20", where: "(tela preta, apenas som)", desc: "Sem cena: só o som de um martelo forjando metal — o mesmo do Mark I em 2008. A homenagem silenciosa de despedida do Homem de Ferro e de uma era." },
+  ],
+  "spiderman-far-from-home": [
+    { slot: "meio dos créditos", time: "1:59:40", where: "Telão no centro de Nova York", desc: "J. Jonah Jameson (J.K. Simmons, o mesmo dos filmes do Raimi!) divulga o vídeo editado do Mysterio incriminando o Aranha e revela ao mundo: Peter Parker é o Homem-Aranha. O maior cliffhanger do MCU." },
+    { slot: "fim dos créditos", time: "2:07:50", where: "Estrada / estação espacial Skrull", desc: "Nick Fury e Maria Hill se revelam os skrulls Talos e Soren disfarçados o filme inteiro — enquanto o Fury verdadeiro comanda uma estação espacial skrull de chinelo." },
+  ],
+  "black-widow": [
+    { slot: "fim dos créditos", time: "2:11:40", where: "Túmulo da Natasha, Ohio", desc: "Yelena visita o túmulo da irmã quando Valentina Allegra de Fontaine aparece assobiando a música das Viúvas e entrega a próxima missão: o alvo é \"o responsável pela morte da sua irmã\" — Clint Barton." },
+  ],
+  "shang-chi": [
+    { slot: "meio dos créditos", time: "2:03:30", where: "Sanctum Sanctorum, Nova York", desc: "Wong, Bruce Banner (humano de novo) e Carol Danvers analisam os Dez Anéis em holograma e descobrem que eles enviam um sinal para algum lugar — mas para onde?" },
+    { slot: "fim dos créditos", time: "2:10:50", where: "Fortaleza dos Dez Anéis", desc: "Xialing assume o comando da organização do pai, agora com grafite, rapazes e garotas treinando juntos. \"Temos trabalho a fazer.\"" },
+  ],
+  "eternals": [
+    { slot: "meio dos créditos", time: "2:25:40", where: "Nave Domo, espaço", desc: "Eros — irmão de Thanos, interpretado por Harry Styles — e o troll Pip teleportam para dentro da nave e se oferecem para ajudar a resgatar os Eternos capturados." },
+    { slot: "fim dos créditos", time: "2:34:30", where: "Casa do Dane Whitman, Londres", desc: "Dane abre a caixa com a Espada de Ébano, amaldiçoada. Quando hesita, uma voz fora de campo pergunta: \"Tem certeza de que está pronto para isso, Sr. Whitman?\" É a voz de Blade (Mahershala Ali)." },
+  ],
+  "spiderman-no-way-home": [
+    { slot: "meio dos créditos", time: "2:17:50", where: "Bar no México", desc: "Eddie Brock e Venom, transportados para o MCU, aprendem sobre Vingadores e Thanos bêbados num bar — e são devolvidos ao próprio universo, deixando para trás um fragmento vivo do simbionte." },
+    { slot: "fim dos créditos", time: "2:26:30", where: "(trailer projetado)", desc: "Em vez de cena, o lugar do pós-créditos é ocupado pelo primeiro teaser de Doutor Estranho no Multiverso da Loucura — a continuação direta da história." },
+  ],
+  "doctor-strange-2": [
+    { slot: "meio dos créditos", time: "1:57:20", where: "Rua de Nova York", desc: "Uma feiticeira abre um portal para a Dimensão Negra: é Clea (Charlize Theron), que cobra Strange pela incursão que ele causou. \"Vem comigo.\" Nos quadrinhos, ela é o grande amor do Strange." },
+    { slot: "fim dos créditos", time: "2:04:50", where: "Barraca de bolas de pizza, Nova York", desc: "O vendedor (Bruce Campbell), preso num loop socando o próprio rosto por semanas, finalmente se liberta: \"ACABOU!\" — a piada recorrente do Sam Raimi." },
+  ],
+  "thor4": [
+    { slot: "meio dos créditos", time: "1:50:30", where: "Omnipotence City (ruínas)", desc: "Zeus, ferido mas vivo, jura vingança contra os deuses esquecidos e convoca o próprio filho: Hércules (Brett Goldstein). Gancho para o futuro do Thor." },
+    { slot: "fim dos créditos", time: "1:57:40", where: "Valhalla", desc: "Jane Foster desperta num pós-vida dourado e é recebida por Heimdall: \"Você é bem-vinda à terra dos deuses. Valhalla.\" O destino da Poderosa Thor, confirmado." },
+  ],
+  "black-panther-2": [
+    { slot: "fim dos créditos", time: "2:38:30", where: "Praia no Haiti", desc: "Shuri conhece Nakia de novo — e o filho dela com T'Challa, Toussaint, que revela seu nome wakandiano: \"Meu nome é T'Challa, filho do Rei T'Challa.\" O legado do Pantera continua." },
+  ],
+  "ant-man-3": [
+    { slot: "meio dos créditos", time: "1:55:40", where: "Arena no Vazio (fora do tempo)", desc: "O Conselho dos Kangs — centenas de variantes, incluindo Immortus, Rama-Tut e o Centurião Escarlate — se reúne alarmado: os heróis da Terra-616 começaram a tocar no multiverso." },
+    { slot: "fim dos créditos", time: "2:02:50", where: "Chicago, século XIX", desc: "Loki e Mobius assistem à apresentação de Victor Timely, uma variante do Kang, no palco. Loki, pálido: \"É ele.\" A cena continua diretamente na 2ª temporada de Loki." },
+  ],
+  "gotg3": [
+    { slot: "meio dos créditos", time: "2:20:10", where: "Planeta deserto", desc: "A nova formação dos Guardiões — Rocket (líder), Groot gigante, Kraglin, Cosmo, Adam Warlock e Phyla — espera um monstro ouvindo \"Come and Get Your Love\". Rocket: \"Então... nomes.\" \"Rocket Raccoon.\"" },
+    { slot: "fim dos créditos", time: "2:28:40", where: "Casa do avô do Quill, Missouri", desc: "Peter e o avô comentam o jornal, cuja manchete diz que Kevin Bacon foi abduzido por alienígenas. \"O lendário Guardião Peter Quill retornará.\"" },
+  ],
+  "the-marvels": [
+    { slot: "fim dos créditos", time: "1:42:50", where: "Laboratório do X-Mansion (outro universo)", desc: "Monica Rambeau acorda presa em outro universo, diante do Fera (Kelsey Grammer, o mesmo da Fox!) e de Binary — uma variante da mãe dela. A ponte oficial entre MCU e X-Men." },
+  ],
+  "deadpool-wolverine": [
+    { slot: "fim dos créditos", time: "2:05:40", where: "Sala de monitores da TVA", desc: "Deadpool volta aos monitores da TVA e exibe a gravação de segurança provando que sim: Johnny Storm (Chris Evans) disse TUDO aquilo sobre a Cassandra Nova. \"Eu avisei!\"" },
+  ],
+  "cap4": [
+    { slot: "fim dos créditos", time: "1:55:50", where: "Prisão da Balsa", desc: "Sam visita Samuel Sterns (o Líder) na cela, e ele deixa um aviso sinistro: o mundo de Sam não é o único — \"outros mundos\" estão chegando. A semente das guerras do multiverso." },
+  ],
+  "thunderbolts": [
+    { slot: "fim dos créditos", time: "2:04:30", where: "Nova Torre dos Vingadores, Nova York", desc: "Meses depois, a equipe — agora \"Novos Vingadores\" — discute a crise de imagem e o processo do Sam pelo nome... quando um alerta mostra uma nave espacial entrando na atmosfera: a nave do Quarteto Fantástico." },
+  ],
+  "fantastic-four": [
+    { slot: "meio dos créditos", time: "1:46:20", where: "Sala do Baxter Building, 4 anos depois", desc: "Sue encontra o pequeno Franklin no colo de uma figura encapuzada de máscara metálica e capa verde: o Doutor Destino. O maior vilão da Marvel finalmente chega ao MCU." },
+    { slot: "fim dos créditos", time: "1:53:40", where: "(tela de TV retrô)", desc: "Um trecho do desenho animado retrô do Quarteto Fantástico do universo do filme encerra a sessão — referência às HQs clássicas dos anos 60." },
+  ],
+  "spiderman-2002": [],
+  "spiderman-2": [],
+  "spiderman-3": [],
+  "amazing-spiderman": [
+    { slot: "meio dos créditos", time: "2:07:40", where: "Cela do Dr. Connors, asilo Ravencroft", desc: "Um homem misterioso nas sombras (Gustav Fiers) visita Connors e pergunta se ele contou a verdade sobre o pai do Peter. Connors: \"Deixe o Peter em paz.\"" },
+  ],
+  "amazing-spiderman-2": [
+    { slot: "meio dos créditos", time: "2:11:30", where: "Saigon, Guerra do Vietnã (universo X-Men)", desc: "Por acordo comercial Sony/Fox, o lugar da cena extra exibe um clipe de X-Men: Dias de um Futuro Esquecido — Mística resgata mutantes num acampamento militar." },
+  ],
+  "spider-verse": [
+    { slot: "fim dos créditos", time: "1:55:20", where: "Laboratório da Alchemax 2099 / desenho de 1967", desc: "Miguel O'Hara, o Homem-Aranha 2099 (Oscar Isaac), ganha um relógio dimensional e viaja para o desenho animado de 1967 — recriando ao vivo o meme dos dois Aranhas apontando um para o outro." },
+  ],
+  "across-spider-verse": [],
+  "xmen-2000": [],
+  "days-of-future-past": [
+    { slot: "fim dos créditos", time: "2:09:50", where: "Egito Antigo", desc: "Multidões adoram um jovem mutante que ergue pirâmides com a mente enquanto os Quatro Cavaleiros observam ao fundo: En Sabah Nur — o anúncio de X-Men: Apocalipse." },
+  ],
+  "deadpool": [
+    { slot: "fim dos créditos", time: "1:45:50", where: "Corredor do apartamento, roupão e óculos", desc: "Deadpool recria a cena pós-créditos de Curtindo a Vida Adoidado: \"Vocês ainda estão aqui? Acabou. Vão para casa.\" E confirma: Cable vai estar no segundo filme." },
+  ],
+  "deadpool-2": [
+    { slot: "meio dos créditos", time: "1:49:30", where: "Viagens no tempo (várias épocas)", desc: "Com o relógio do Cable consertado, Deadpool \"conserta a linha do tempo\": salva Vanessa e Peter, assassina o Deadpool de X-Men Origens: Wolverine e mata o Ryan Reynolds de 2010 lendo o roteiro de Lanterna Verde." },
+  ],
+  "logan": [],
+  "venom": [
+    { slot: "meio dos créditos", time: "1:43:20", where: "Prisão de San Quentin", desc: "Eddie entrevista o serial killer Cletus Kasady (Woody Harrelson), que promete: \"Quando eu sair daqui, vai ter... carnificina.\" O anúncio do vilão da sequência." },
+    { slot: "fim dos créditos", time: "1:50:40", where: "Cinema (clipe de animação)", desc: "Nas sessões de cinema, a segunda cena extra era um clipe de Homem-Aranha no Aranhaverso — a versão em streaming mantém apenas a cena do Kasady." },
+  ],
+  "venom-2": [
+    { slot: "fim dos créditos", time: "1:34:50", where: "Quarto de hotel à beira-mar", desc: "Venom oferece mostrar \"80 anos de conhecimento do multiverso\" — a luz pisca, o quarto muda e o J. Jonah Jameson do MCU anuncia na TV que Peter Parker é o Homem-Aranha. O simbionte lambe a tela: é a conexão com Sem Volta para Casa." },
+  ],
+};
+
+/* Filmes sem cena pós-créditos: o modal explica o motivo. */
+const POST_CREDITS_NOTE =
+  "Este filme não tem cena pós-créditos — a tradição só virou padrão depois. Em vez disso, fique para a trilha sonora e os créditos do elenco.";
+
 /* ---------- ESTATÍSTICAS ---------- */
 const STAN_LEE = {
   name: "Stan Lee",
@@ -1380,5 +1561,5 @@ const STAN_LEE = {
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE };
 })();

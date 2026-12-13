@@ -1231,7 +1231,7 @@ body {
 
 .moment {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 18px;
   padding: 16px 0;
   border-bottom: 1px dashed var(--glass-border);
@@ -1239,7 +1239,7 @@ body {
 .moment:last-child { border-bottom: none; }
 .moment .t {
   font-family: var(--font-comic);
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   color: var(--red);
   letter-spacing: 1px;
   text-align: center;
@@ -1259,6 +1259,42 @@ body {
   color: var(--gold);
 }
 .in-trailer { color: #2ecc71; }
+.moment .appears-in {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #2ecc71;
+  margin-top: 3px;
+}
+.moment .appears-in a { color: #2ecc71; text-decoration: underline; text-underline-offset: 2px; }
+.moment .appears-in a:hover { color: #7dffb0; }
+
+/* Cenas pós-créditos no modal */
+.post-credits-block {
+  margin-top: 22px;
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 16px;
+}
+.pc-title {
+  font-family: var(--font-comic);
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+  color: var(--red, #e62429);
+  margin-bottom: 6px;
+}
+.moment.post-credit .t { background: rgba(230, 36, 41, 0.12); border-color: rgba(230, 36, 41, 0.4); }
+.slot-badge {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  border: 1px dashed rgba(241, 196, 15, 0.45);
+  border-radius: 999px;
+  padding: 1px 8px;
+  vertical-align: middle;
+}
 .time-note {
   margin-top: 18px;
   font-size: 0.8rem;
