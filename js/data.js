@@ -1153,7 +1153,7 @@ const NEWS_CURATED = [
   {
     tag: "HOMEM-ARANHA",
     date: "Nova era",
-    title: "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Teioso",
+    title: "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Miranha",
     summary: "Depois do sacrifício de Sem Volta para Casa, Peter Parker volta ao básico: sem Stark, sem MJ, sem Ned — só o herói do bairro, como nas HQs clássicas.",
     source: "Curadoria Marvel Hub",
   },
@@ -1592,7 +1592,7 @@ const COMMUNITIES = [
     scope: "MUNDO",
     members: "1 milhão+ de membros",
     url: "https://www.reddit.com/r/Spiderman/",
-    desc: "O maior ponto de encontro dos fãs do Teioso: memes do desenho de 1967, debates Tobey vs. Andrew vs. Tom e muita arte do Aranhaverso.",
+    desc: "O maior ponto de encontro dos fãs do Miranha: memes do desenho de 1967, debates Tobey vs. Andrew vs. Tom e muita arte do Aranhaverso.",
     img: YT("cqGjhVJWtEg", "hq2"),
   },
   {
@@ -1704,7 +1704,7 @@ CURIOSITIES.forEach((c) => {
 const NEWS_IMGS = {
   "Avengers: Doomsday reunirá os Irmãos Russo e Robert Downey Jr.": YT("18QQWa5MEcs", "hq2"),
   "Avengers: Secret Wars encerrará a Saga do Multiverso": YT("TcMBFSGVi1c", "hq2"),
-  "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Teioso": YT("JfVOs4VSpmA", "hq1"),
+  "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Miranha": YT("JfVOs4VSpmA", "hq1"),
   "Deadpool & Wolverine virou o filme para maiores mais lucrativo da história": YT("73_1biulkYk", "hq1"),
   "O reboot dos X-Men no MCU está a caminho": YT("pK2zYHWDZKo", "hq1"),
   "Quarteto Fantástico: Primeiros Passos trouxe a Primeira Família para o MCU": YT("18QQWa5MEcs", "hq1"),
