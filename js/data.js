@@ -1100,49 +1100,185 @@ MOVIES.forEach((m) => {
   if (TRAILERS[m.id]) m.trailer = TRAILERS[m.id];
 });
 
-/* ---------- NOTÍCIAS (fallback local / curadoria) ---------- */
-const NEWS_FALLBACK = [
+/* ---------- NOTÍCIAS / CONTEÚDO NATIVO ----------
+   Base local sempre disponível: renderiza na hora, sem depender
+   de API. Se a busca ao vivo (Google News) responder, a seção
+   é atualizada com as manchetes do momento.
+--------------------------------------------------------- */
+const NEWS_CURATED = [
   {
     tag: "CINEMA",
-    date: "Em produção",
+    date: "Saga do Multiverso",
     title: "Avengers: Doomsday reunirá os Irmãos Russo e Robert Downey Jr.",
-    summary: "O retorno dos diretores de Guerra Infinita e Ultimato vem acompanhado da maior surpresa da história do MCU: Robert Downey Jr. como Victor Von Doom, o Doutor Destino.",
+    summary: "Os diretores de Guerra Infinita e Ultimato voltam — e a maior surpresa é Robert Downey Jr. trocando a armadura pelo trono de Victor Von Doom, o Doutor Destino.",
+    source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "CINEMA",
+    date: "Saga do Multiverso",
+    title: "Avengers: Secret Wars encerrará a Saga do Multiverso",
+    summary: "O evento que nos quadrinhos fundiu universos inteiros promete ser o maior crossover já filmado — o ponto de chegada de tudo que começou com Loki e Sem Volta para Casa.",
     source: "Curadoria Marvel Hub",
   },
   {
     tag: "HOMEM-ARANHA",
-    date: "Lançamento",
-    title: "Homem-Aranha: Um Novo Dia (Brand New Day) marca a nova era do Teioso",
-    summary: "Após o final devastador de Sem Volta para Casa, Peter Parker recomeça do zero: sem Stark, sem MJ, sem Ned — apenas o herói de bairro que os quadrinhos sempre mostraram.",
+    date: "Nova era",
+    title: "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Teioso",
+    summary: "Depois do sacrifício de Sem Volta para Casa, Peter Parker volta ao básico: sem Stark, sem MJ, sem Ned — só o herói do bairro, como nas HQs clássicas.",
+    source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "RECORDE",
+    date: "Bilheteria",
+    title: "Deadpool & Wolverine virou o filme para maiores mais lucrativo da história",
+    summary: "A dupla ultrapassou US$ 1,3 bilhão mundiais e provou que o multiverso da era Fox tinha muito a dizer — com direito a Blade, Elektra e Gambit de volta.",
     source: "Curadoria Marvel Hub",
   },
   {
     tag: "MUTANTES",
-    date: "Saga do Multiverso",
-    title: "X-Men se preparam para entrar oficialmente no MCU",
-    summary: "Com os mutantes já citados em Ms. Marvel e Wakanda Para Sempre, a chegada dos X-Men é a peça mais aguardada da próxima saga do universo cinematográfico.",
+    date: "Em desenvolvimento",
+    title: "O reboot dos X-Men no MCU está a caminho",
+    summary: "Com mutantes já citados em Ms. Marvel e Wakanda Para Sempre, e a cena pós-créditos de As Marvels abrindo a porta, a chegada oficial dos X-Men é questão de tempo.",
     source: "Curadoria Marvel Hub",
   },
   {
-    tag: "STREAMING",
-    date: "Séries",
-    title: "Séries da Marvel seguem expandindo o multiverso no Disney+",
-    summary: "De WandaVision a Loki e Demolidor: Renascido, as séries conectam os filmes e aprofundam personagens que nunca tiveram espaço nas telonas.",
+    tag: "CINEMA",
+    date: "2025",
+    title: "Quarteto Fantástico: Primeiros Passos trouxe a Primeira Família para o MCU",
+    summary: "Na Terra-828 retrô-futurista, Reed, Sue, Johnny e Ben enfrentam Galactus — a primeira equipe criada por Stan Lee e Jack Kirby, em 1961, finalmente em casa.",
     source: "Curadoria Marvel Hub",
   },
   {
-    tag: "QUADRINHOS",
-    date: "Nas bancas",
-    title: "O legado de Stan Lee e Steve Ditko completa mais uma década de influência",
-    summary: "As histórias clássicas do Homem-Aranha dos anos 60 continuam inspirando filmes, jogos e séries — prova de que 'grandes poderes' nunca saem de moda.",
+    tag: "SONY",
+    date: "2024",
+    title: "Venom: A Última Rodada encerrou a trilogia do simbionte",
+    summary: "Eddie e Venom se despediram enfrentando Knull, o deus dos simbiontes — vilão cósmico que os fãs esperam rever no futuro do multiverso.",
+    source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "SÉRIES",
+    date: "Disney+",
+    title: "Demolidor: Renascido devolveu Hell's Kitchen às raízes sombrias",
+    summary: "Charlie Cox e Vincent D'Onofrio retomam Matt Murdock e Wilson Fisk na continuação oficial da série da Netflix, agora dentro do MCU.",
+    source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "ANIMAÇÃO",
+    date: "Disney+",
+    title: "Seu Amigão da Vizinhança Homem-Aranha reinventa a origem do herói",
+    summary: "A série animada aposta em estética de quadrinho clássico e numa realidade alternativa onde o mentor de Peter é Norman Osborn.",
     source: "Curadoria Marvel Hub",
   },
   {
     tag: "GAMES",
-    date: "Games",
-    title: "Marvel domina os games com Spider-Man 2 e Marvel Rivals",
-    summary: "O balanço teia a teia de Nova York no PS5 e os confrontos 6v6 de Rivals mantêm a Marvel no topo dos jogos de super-heróis.",
+    date: "Fenômeno",
+    title: "Marvel Rivals colocou heróis e vilões num arena 6v6 viciante",
+    summary: "O hero shooter gratuito reúne de Homem de Ferro a Groot em batalhas com cenários destrutíveis — e virou presença constante entre os jogos mais jogados do mundo.",
     source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "GAMES",
+    date: "Insomniac",
+    title: "Marvel's Spider-Man 2 elevou o balanço de teias a outro nível",
+    summary: "Peter e Miles dividem o protagonismo contra Kraven e o simbionte Venom, numa Nova York gigante — o game que inspirou uma geração de fãs do Aranha.",
+    source: "Curadoria Marvel Hub",
+  },
+  {
+    tag: "QUADRINHOS",
+    date: "Guia",
+    title: "Quer começar a ler as HQs? Temos um guia",
+    summary: "Da origem do Aranha em 1962 às sagas que inspiraram Guerra Infinita e Secret Wars — role até a seção HQs Essenciais aqui do site e monte sua lista de leitura.",
+    source: "Curadoria Marvel Hub",
+  },
+];
+
+/* ---------- CURIOSIDADES DO MULTIVERSO ---------- */
+const CURIOSITIES = [
+  {
+    icon: "🕷",
+    title: "O Aranha quase não existiu",
+    text: "Em 1962, o editor da Marvel achou absurdo um herói adolescente com problemas de gente comum. Stan Lee publicou mesmo assim na última edição de Amazing Fantasy (#15) — e foi o maior sucesso da editora.",
+  },
+  {
+    icon: "✊",
+    title: "Capitão América socou Hitler antes da guerra",
+    text: "A capa de Captain America Comics #1 (março de 1941) mostrava o herói acertando Hitler — nove meses antes dos EUA entrarem na Segunda Guerra. Joe Simon e Jack Kirby receberam ameaças por causa disso.",
+  },
+  {
+    icon: "💰",
+    title: "O MCU nasceu de uma aposta de US$ 525 milhões",
+    text: "Para financiar Homem de Ferro (2008), a Marvel hipotecou os direitos cinematográficos de seus próprios personagens. Se o filme fracassasse, perderia tudo. O resto é história.",
+  },
+  {
+    icon: "😎",
+    title: "\"Eu sou o Homem de Ferro\" foi improviso",
+    text: "A frase que encerra o primeiro filme do MCU não estava no roteiro: Robert Downey Jr. improvisou na hora, e Kevin Feige decidiu naquele instante que o MCU não teria identidades secretas.",
+  },
+  {
+    icon: "🖼",
+    title: "Nick Fury foi desenhado com a cara de Samuel L. Jackson",
+    text: "Nos quadrinhos Ultimate (2002), o desenhista Bryan Hitch usou o rosto de Jackson sem perguntar. O ator descobriu, ligou para a Marvel... e negociou o papel nos filmes.",
+  },
+  {
+    icon: "🌳",
+    title: "\"Eu sou Groot\" em 15+ idiomas",
+    text: "Vin Diesel gravou a única fala do personagem em dezenas de línguas, com uma planilha de James Gunn explicando a intenção de cada \"Eu sou Groot\" da trilha.",
+  },
+  {
+    icon: "🍖",
+    title: "A cena do shawarma foi filmada depois da estreia",
+    text: "A famosa cena pós-créditos de Os Vingadores foi gravada após a première do filme — por isso Chris Evans segura o queixo o tempo todo: ele escondia a barba que havia crescido para outro papel.",
+  },
+  {
+    icon: "🐺",
+    title: "Wolverine quase se chamou Texugo",
+    text: "Ao criar o personagem em 1974, Len Wein e Roy Thomas escolheram um animal canadense feroz. \"Wolverine\" (carcaju) venceu por pouco — a outra opção era \"Badger\" (texugo).",
+  },
+];
+
+/* ---------- HQs ESSENCIAIS (guia de leitura) ---------- */
+const COMICS = [
+  {
+    title: "Amazing Fantasy #15",
+    year: 1962,
+    creators: "Stan Lee · Steve Ditko",
+    gradient: ["#8e1616", "#1a1a2e"],
+    why: "A origem do Homem-Aranha em 11 páginas: a picada, o Tio Ben e a lição que define o herói — grandes poderes, grandes responsabilidades.",
+  },
+  {
+    title: "A Noite em que Gwen Stacy Morreu",
+    year: 1973,
+    creators: "Gerry Conway · Gil Kane",
+    gradient: ["#1f4e9c", "#0d0d0d"],
+    why: "A virada mais sombria dos quadrinhos de herói, eternizada no cinema em O Espetacular Homem-Aranha 2 e redimida em Sem Volta para Casa.",
+  },
+  {
+    title: "Demolidor: A Queda de Murdock",
+    year: 1986,
+    creators: "Frank Miller · David Mazzucchelli",
+    gradient: ["#0d0d0d", "#8e1616"],
+    why: "Kingpin descobre a identidade de Matt Murdock e destrói sua vida peça por peça. É a base da série Demolidor: Renascido.",
+  },
+  {
+    title: "O Desafio Infinito",
+    year: 1991,
+    creators: "Jim Starlin · George Pérez",
+    gradient: ["#1a1a3d", "#f1c40f"],
+    why: "Thanos estala os dedos pela primeira vez. A saga que inspirou Guerra Infinita e Ultimato, com o Manopla reunida e metade do universo apagada.",
+  },
+  {
+    title: "Guerras Secretas",
+    year: 2015,
+    creators: "Jonathan Hickman · Esad Ribić",
+    gradient: ["#3d1a4d", "#e62429"],
+    why: "Os universos colidem e o Doutor Destino vira Deus Imperador do Mundo de Batalha. É o roteiro-berço dos próximos filmes dos Vingadores.",
+  },
+  {
+    title: "Ultimate Homem-Aranha",
+    year: 2000,
+    creators: "Brian M. Bendis · Mark Bagley",
+    gradient: ["#e62429", "#6c2bd9"],
+    why: "A releitura moderna do Aranha que inspirou o MCU inteiro — e que mais tarde apresentou Miles Morales ao mundo.",
   },
 ];
 
@@ -1172,4 +1308,4 @@ const FEATURED = [
   "amazing-spiderman",
 ];
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_FALLBACK, STAN_LEE };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE };

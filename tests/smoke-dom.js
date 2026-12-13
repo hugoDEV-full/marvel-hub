@@ -86,14 +86,23 @@ async function main() {
     assert.equal($$("#cameo-grid .cameo-card").length, 51);
   });
 
-  test("notícias caem na curadoria local quando offline", () => {
-    assert.equal($$("#news-grid .news-card:not(.skeleton)").length, 6);
+  test("notícias nativas renderizam imediatamente (12 itens)", () => {
+    assert.equal($$("#news-grid .news-card:not(.skeleton)").length, 12);
     assert.ok(!$("#api-badge").classList.contains("live"));
   });
 
-  test("regressão: selo nunca fica preso em 'Conectando'", () => {
-    assert.ok(!$("#api-badge").textContent.includes("Conectando"), "badge travado em Conectando!");
-    assert.ok($("#api-badge").textContent.length > 0);
+  test("regressão: selo nunca fica preso em estado de carregamento", () => {
+    const text = $("#api-badge").textContent;
+    assert.ok(!text.includes("Conectando") && !text.includes("Carregando"), `badge travado: "${text}"`);
+    assert.ok(text.length > 0);
+  });
+
+  test("curiosidades nativas renderizam (8 cards)", () => {
+    assert.equal($$("#curiosity-grid .curiosity-card").length, 8);
+  });
+
+  test("guia de HQs essenciais renderiza (6 quadrinhos)", () => {
+    assert.equal($$("#comics-strip .comic-card").length, 6);
   });
 
   test("filtros de universo renderizam 5 opções", () => {

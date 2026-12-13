@@ -191,6 +191,18 @@ test("séries têm título, tagline e trailer válido", () => {
   }
 });
 
+test("conteúdo nativo: notícias, curiosidades e HQs completos", () => {
+  assert.ok(global.window.MARVEL_DATA.NEWS_CURATED.length >= 12, "notícias nativas insuficientes");
+  assert.ok(global.window.MARVEL_DATA.CURIOSITIES.length >= 8, "curiosidades insuficientes");
+  assert.ok(global.window.MARVEL_DATA.COMICS.length >= 6, "HQs insuficientes");
+  for (const n of global.window.MARVEL_DATA.NEWS_CURATED) {
+    assert.ok(n.title && n.summary && n.tag, "notícia incompleta");
+  }
+  for (const c of global.window.MARVEL_DATA.COMICS) {
+    assert.ok(c.title && c.year && c.creators && c.why, `HQ incompleta: ${c.title}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

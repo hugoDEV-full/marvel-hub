@@ -4,7 +4,7 @@
    modal, cadastro e animações.
    ============================================================ */
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -110,12 +110,16 @@ async function fetchGoogleNews() {
 async function loadNews() {
   const badge = document.getElementById("api-badge");
 
-  // 1) TMDB, se o usuário configurou uma chave
+  // 1) Conteúdo nativo SEMPRE primeiro: renderiza na hora, sem depender de API
+  setBadge(badge, "Curadoria Marvel Hub", false);
+  renderNews(NEWS_CURATED);
+
+  // 2) Upgrade em segundo plano: se a busca ao vivo responder, troca o conteúdo
   if (API_CONFIG.tmdbApiKey) {
     try {
       const url = `https://api.themoviedb.org/3/search/movie?api_key=${API_CONFIG.tmdbApiKey}&query=marvel&language=pt-BR&sort_by=popularity.desc`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("TMDB " + res.status);
+      const res = await fetchWithTimeout(url);
+      if (!res) throw new Error("TMDB indisponível");
       const data = await res.json();
       const items = data.results.slice(0, 6).map((m) => ({
         tag: "TMDB AO VIVO",
@@ -133,17 +137,12 @@ async function loadNews() {
     }
   }
 
-  // 2) Google News RSS — notícias reais, sem chave
   const live = await fetchGoogleNews();
   if (live) {
-    setBadge(badge, "API ao vivo · Google News");
+    setBadge(badge, `API ao vivo · ${live.source}`);
     renderNews(live.items);
-    return;
   }
-
-  // 3) Curadoria local
-  setBadge(badge, "Curadoria local · API indisponível no momento", false);
-  renderNews(NEWS_FALLBACK);
+  // sem resposta ao vivo? a curadoria nativa já está na tela — nada muda
 }
 
 function setBadge(badge, text, live = true) {
@@ -279,6 +278,40 @@ function renderSeries() {
         </div>
         <p class="tagline">${escapeHtml(s.tagline)}</p>
         <a class="mini-btn stan" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer oficial</a>
+      </div>
+    </article>`
+  ).join("");
+}
+
+/* ============================================================
+   2c. CURIOSIDADES + HQs ESSENCIAIS (100% nativas)
+   ============================================================ */
+function renderCuriosities() {
+  const grid = document.getElementById("curiosity-grid");
+  if (!grid) return;
+  grid.innerHTML = CURIOSITIES.map(
+    (c, i) => `
+    <article class="curiosity-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <span class="curiosity-ico">${escapeHtml(c.icon)}</span>
+      <h3>${escapeHtml(c.title)}</h3>
+      <p>${escapeHtml(c.text)}</p>
+    </article>`
+  ).join("");
+}
+
+function renderComics() {
+  const strip = document.getElementById("comics-strip");
+  if (!strip) return;
+  strip.innerHTML = COMICS.map(
+    (c, i) => `
+    <article class="series-card comic-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <div class="series-banner comic-banner" style="background: linear-gradient(150deg, ${c.gradient[0]}, ${c.gradient[1]})">
+        <span class="comic-year">${c.year}</span>
+        <span class="comic-title">${escapeHtml(c.title)}</span>
+      </div>
+      <div class="series-body">
+        <div class="movie-meta"><span>${escapeHtml(c.creators)}</span></div>
+        <p class="tagline">${escapeHtml(c.why)}</p>
       </div>
     </article>`
   ).join("");
@@ -630,6 +663,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupUniverseFilters();
   renderTimeline();
   renderSeries();
+  renderCuriosities();
+  renderComics();
   renderCameos();
   animateCounters();
   setupForm();

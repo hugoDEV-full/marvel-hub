@@ -25,6 +25,7 @@
         <li><a href="#noticias">Notícias</a></li>
         <li><a href="#timeline">Mapa de Filmes</a></li>
         <li><a href="#series">Séries</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
         <li><a href="#cameos">Stan Lee</a></li>
         <li><a href="#cadastro" class="nav-cta"><span>Cadastre-se</span></a></li>
       </ul>
@@ -125,11 +126,12 @@
           <span class="section-tag">Direto do multiverso</span>
           <h2 class="section-title">Últimas <span class="accent">notícias</span></h2>
           <p class="section-sub">
-            Filmes, séries, quadrinhos e games — o que está rolando no universo Marvel,
-            com foco no Homem-Aranha e nos Vingadores.
+            Filmes, séries, quadrinhos e games — o essencial do universo Marvel sempre disponível
+            aqui, sem depender de API. Quando a busca ao vivo responde, as manchetes do momento
+            assumem automaticamente.
           </p>
         </div>
-        <span class="api-badge" id="api-badge" data-tip="Notícias buscadas ao vivo via Google News. Se a API estiver indisponível, exibimos nossa curadoria local."><span class="dot"></span> Conectando…</span>
+        <span class="api-badge" id="api-badge" data-tip="Conteúdo nativo sempre disponível. Se a busca ao vivo (Google News) responder, as manchetes do momento substituem a curadoria."><span class="dot"></span> Carregando…</span>
       </div>
       <div class="news-grid" id="news-grid">
         <article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
@@ -167,6 +169,31 @@
         As séries que conectam os filmes e expandem o MCU — de WandaVision ao retorno do Demolidor.
       </p>
       <div class="series-strip" id="series-strip"></div>
+    </div>
+  </section>
+
+  <!-- ============ CURIOSIDADES ============ -->
+  <section class="section" id="curiosidades">
+    <div class="container">
+      <span class="section-tag">Você sabia?</span>
+      <h2 class="section-title">Curiosidades do <span class="accent">multiverso</span></h2>
+      <p class="section-sub">
+        Bastidores, origens e histórias reais por trás dos heróis — conteúdo nativo,
+        direto da nossa curadoria.
+      </p>
+      <div class="curiosity-grid" id="curiosity-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ HQs ESSENCIAIS ============ -->
+  <section class="section" id="hqs" style="background: var(--bg-2);">
+    <div class="container">
+      <span class="section-tag">Guia de leitura</span>
+      <h2 class="section-title">HQs <span class="accent">essenciais</span></h2>
+      <p class="section-sub">
+        As histórias em quadrinhos que inspiraram os maiores momentos do cinema — por onde começar a ler.
+      </p>
+      <div class="series-strip" id="comics-strip"></div>
     </div>
   </section>
 

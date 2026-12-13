@@ -730,6 +730,70 @@ body {
 }
 .series-symbol { position: relative; z-index: 1; font-size: 3rem; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8)); }
 
+/* ---------- CURIOSIDADES ---------- */
+.curiosity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.curiosity-card {
+  background: var(--bg-3);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 26px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+}
+.curiosity-card:hover {
+  transform: translateY(-6px) rotate(0.4deg);
+  border-color: rgba(241, 196, 15, 0.5);
+}
+.curiosity-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+  background: rgba(241, 196, 15, 0.08);
+  border: 1px dashed rgba(241, 196, 15, 0.4);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.curiosity-card h3 { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.5px; margin-bottom: 10px; }
+.curiosity-card p { color: var(--text-dim); font-size: 0.95rem; }
+
+/* ---------- HQs ESSENCIAIS ---------- */
+.comic-banner {
+  height: 170px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.comic-year {
+  font-family: var(--font-comic);
+  letter-spacing: 3px;
+  font-size: 0.9rem;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 3px 12px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
+}
+.comic-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.05;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- VITRINE DE MÍDIA ---------- */
 .media-strip {
   overflow: hidden;
