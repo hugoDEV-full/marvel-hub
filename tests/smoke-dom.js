@@ -33,10 +33,13 @@ async function main() {
     disconnect() {}
   };
 
-  // Executa os scripts na mesma ordem do index.html
-  for (const f of ["js/lib.js", "js/data.js", "js/app.js"]) {
-    window.eval(read(f));
-  }
+  // Executa os scripts CONCATENADOS em um único eval: reproduz o
+  // comportamento do navegador, onde scripts clássicos compartilham
+  // o escopo global léxico. É o que detecta colisões de const entre
+  // arquivos (bug real que esvaziava o site: "Identifier already
+  // declared"). Um eval por arquivo mascara esse erro.
+  const bundle = ["js/lib.js", "js/data.js", "js/app.js"].map(read).join("\n;\n");
+  window.eval(bundle);
 
   // O boot roda no DOMContentLoaded natural do jsdom;
   // "load" garante que ele já aconteceu.

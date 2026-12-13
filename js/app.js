@@ -1,8 +1,15 @@
 /* ============================================================
    MARVEL HUB — Lógica da aplicação
-   Notícias via API (com fallback), linha do tempo, cameos,
-   modal, cadastro e animações.
+   Notícias nativas (+ upgrade ao vivo), linha do tempo, séries,
+   curiosidades, HQs, cameos, modal, cadastro e animações.
+
+   Escopo isolado em IIFE: scripts clássicos compartilham o
+   escopo global no navegador — a IIFE evita colisão de nomes
+   com js/data.js (bug real: "Identifier already declared").
+   Apenas openModal/closeModal são expostos (onclick inline).
    ============================================================ */
+(function () {
+"use strict";
 
 const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
@@ -487,6 +494,14 @@ function setupForm() {
   const form = document.getElementById("signup-form");
   const card = document.getElementById("form-card");
 
+  // Fallback para navegadores sem :has() (Opera antigo etc.):
+  // a classe .checked replica o destaque visual do chip.
+  form.querySelectorAll(".checks input").forEach((input) => {
+    const sync = () => input.closest("label").classList.toggle("checked", input.checked);
+    input.addEventListener("change", sync);
+    sync();
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     let valid = true;
@@ -658,6 +673,10 @@ function renderMediaStrip() {
 /* ============================================================
    BOOT
    ============================================================ */
+// Inline onclick="openModal(...)" precisa de funções globais
+window.openModal = openModal;
+window.closeModal = closeModal;
+
 document.addEventListener("DOMContentLoaded", () => {
   loadNews();
   setupUniverseFilters();
@@ -675,3 +694,4 @@ document.addEventListener("DOMContentLoaded", () => {
   setupWelcome();
   observeReveals();
 });
+})();

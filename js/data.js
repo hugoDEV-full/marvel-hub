@@ -2,7 +2,13 @@
    MARVEL HUB — Banco de dados local + configuração de APIs
    Cobertura: MCU (Fases 1–6), Aranhaverso (Sony/animado),
    X-Men/Deadpool (Fox) e Universo Sony.
+
+   Escopo isolado em IIFE: scripts clássicos compartilham o
+   escopo global no navegador, então cada arquivo protege suas
+   próprias declarações e expõe apenas window.MARVEL_DATA.
    ============================================================ */
+(function () {
+"use strict";
 
 /* ---------- CONFIGURAÇÃO DE APIs (opcional) ----------
    O site tenta buscar notícias reais via API. Se nenhuma chave
@@ -1309,3 +1315,4 @@ const FEATURED = [
 ];
 
 window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, STAN_LEE };
+})();
