@@ -77,13 +77,14 @@ body {
 
 .section-sub { color: var(--text-dim); max-width: 640px; font-size: 1.1rem; }
 
-/* Reveal on scroll */
-.reveal {
+/* Reveal on scroll — o estado oculto só existe com JS ativo
+   (classe .js no <html>); sem JS, o conteúdo estático aparece normal. */
+.js .reveal {
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+.js .reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ---------- NAVBAR ---------- */
 .nav {
