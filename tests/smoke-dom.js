@@ -1,0 +1,171 @@
+/* ============================================================
+   MARVEL HUB — Teste de fumaça com DOM real (jsdom)
+   Reproduz o que o navegador executa e garante que todas as
+   seções dinâmicas renderizam. É o teste de regressão para
+   "o site abre sem conteúdo".
+
+   Execução: node tests/smoke-dom.js   (requer `npm install`)
+   ============================================================ */
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { JSDOM } = require("jsdom");
+
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+
+async function main() {
+  const dom = new JSDOM(html, {
+    url: "https://localhost/",
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+  });
+  const { window } = dom;
+
+  // Stubs de APIs que o jsdom não implementa
+  window.fetch = () => Promise.reject(new Error("offline no teste"));
+  window.IntersectionObserver = class {
+    constructor(cb) { this.cb = cb; }
+    observe(el) { el.classList.add("visible"); } // revela imediatamente
+    unobserve() {}
+    disconnect() {}
+  };
+
+  // Executa os scripts na mesma ordem do index.html
+  for (const f of ["js/lib.js", "js/data.js", "js/app.js"]) {
+    window.eval(read(f));
+  }
+
+  // O boot roda no DOMContentLoaded natural do jsdom;
+  // "load" garante que ele já aconteceu.
+  await new Promise((r) => window.addEventListener("load", r));
+
+  // loadNews é assíncrono: espera a cascata de fallback terminar
+  await new Promise((r) => setTimeout(r, 200));
+
+  const $ = (sel) => window.document.querySelector(sel);
+  const $$ = (sel) => window.document.querySelectorAll(sel);
+
+  let passed = 0;
+  const test = (name, fn) => { fn(); passed++; console.log(`  ok - ${name}`); };
+
+  console.log("\n== Renderização das seções dinâmicas ==");
+
+  test("mapa de filmes renderiza todos os filmes", () => {
+    assert.equal($$("#timeline-track .movie-card").length, 51);
+  });
+
+  test("cada filme tem botões de momentos e cameo", () => {
+    assert.equal($$("#timeline-track .mini-btn").length, 102);
+  });
+
+  test("todos os pôsteres exibem imagem real (thumbnail do trailer)", () => {
+    const imgs = $$("#timeline-track .poster-img");
+    assert.equal(imgs.length, 51);
+    for (const img of imgs) {
+      assert.ok(img.src.startsWith("https://i.ytimg.com/vi/"), `src inválido: ${img.src}`);
+      assert.equal(img.getAttribute("loading"), "lazy");
+    }
+  });
+
+  test("vitrine de mídia rola os destaques (duplicada para loop)", () => {
+    assert.equal($$("#media-track img").length, 28);
+  });
+
+  test("banners das séries exibem imagem real", () => {
+    assert.equal($$("#series-strip .series-img").length, 10);
+  });
+
+  test("séries renderizam", () => {
+    assert.equal($$("#series-strip .series-card").length, 10);
+  });
+
+  test("radar de cameos renderiza um card por filme", () => {
+    assert.equal($$("#cameo-grid .cameo-card").length, 51);
+  });
+
+  test("notícias caem na curadoria local quando offline", () => {
+    assert.equal($$("#news-grid .news-card").length, 6);
+    assert.ok(!$("#api-badge").classList.contains("live"));
+  });
+
+  test("filtros de universo renderizam 5 opções", () => {
+    assert.equal($$("#phase-filters .chip").length, 5);
+  });
+
+  console.log("\n== Interações ==");
+
+  test("modal abre com momentos, cameo e trailer embutido", () => {
+    window.eval("openModal('endgame', 'moments')");
+    assert.ok($("#modal-overlay").classList.contains("open"));
+    assert.ok($$("#modal-overlay .moment").length >= 4);
+    assert.ok($("#modal-overlay .stan-box"));
+    const iframe = $("#modal-overlay .trailer-box iframe");
+    assert.ok(iframe.src.includes("youtube-nocookie.com/embed/"));
+    window.eval("closeModal()");
+    assert.ok(!$("#modal-overlay").classList.contains("open"));
+  });
+
+  test("filtro por universo reduz a lista", () => {
+    const chip = [...$$("#phase-filters .chip")].find((c) => c.dataset.universe === "XMEN");
+    chip.click();
+    assert.equal($$("#timeline-track .movie-card").length, 5);
+    // volta ao estado inicial
+    [...$$("#phase-filters .chip")].find((c) => c.dataset.universe === "all").click();
+    assert.equal($$("#timeline-track .movie-card").length, 51);
+  });
+
+  test("busca por título filtra na hora", () => {
+    const search = $("#movie-search");
+    search.value = "logan";
+    search.dispatchEvent(new window.Event("input", { bubbles: true }));
+    assert.equal($$("#timeline-track .movie-card").length, 1);
+    search.value = "";
+    search.dispatchEvent(new window.Event("input", { bubbles: true }));
+  });
+
+  test("busca sem resultado mostra estado vazio", () => {
+    const search = $("#movie-search");
+    search.value = "xyz-inexistente";
+    search.dispatchEvent(new window.Event("input", { bubbles: true }));
+    assert.ok($("#timeline-track .empty-state"));
+    search.value = "";
+    search.dispatchEvent(new window.Event("input", { bubbles: true }));
+  });
+
+  console.log("\n== Cadastro (LGPD) ==");
+
+  test("formulário rejeita sem consentimento", () => {
+    $("#f-name").value = "Peter Parker";
+    $("#f-email").value = "peter@dailybugle.com";
+    $("#f-hero").value = "homem-aranha";
+    $("#f-consent").checked = false;
+    $("#signup-form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+    assert.ok(!$("#form-card").classList.contains("done"));
+  });
+
+  test("formulário aceita com consentimento e persiste", () => {
+    $("#f-consent").checked = true;
+    $("#signup-form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+    assert.ok($("#form-card").classList.contains("done"));
+    const saved = JSON.parse(window.localStorage.getItem("marvelhub_subscribers"));
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].consent, true);
+  });
+
+  test("descadastro remove os dados", () => {
+    $("#u-email").value = "peter@dailybugle.com";
+    $("#unsubscribe-form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+    assert.equal(JSON.parse(window.localStorage.getItem("marvelhub_subscribers")).length, 0);
+  });
+
+  console.log(`\n${passed} testes de fumaça passaram.\n`);
+  window.close();
+}
+
+main().catch((err) => {
+  console.error("FALHA no teste de fumaça:", err);
+  process.exit(1);
+});

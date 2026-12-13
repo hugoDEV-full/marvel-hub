@@ -136,7 +136,7 @@ test("bloqueia protocolos perigosos", () => {
 
 console.log("\n== Integridade do catálogo (regressão) ==");
 
-test("catálogo cobre o multiverso (50 filmes)", () => {
+test("catálogo cobre o multiverso (51 filmes)", () => {
   assert.ok(MOVIES.length >= 50, `esperava >= 50, veio ${MOVIES.length}`);
 });
 

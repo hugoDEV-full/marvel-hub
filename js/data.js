@@ -1154,4 +1154,22 @@ const STAN_LEE = {
   bio: "Co-criador do Homem-Aranha, Quarteto Fantástico, X-Men, Hulk, Thor, Homem de Ferro e tantos outros, Stan Lee transformou seus cameos no cinema numa caça ao tesouro para os fãs. Este mapa cataloga cada aparição.",
 };
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, NEWS_FALLBACK, STAN_LEE };
+/* ---------- VITRINE DE MÍDIA (stills em destaque) ---------- */
+const FEATURED = [
+  "endgame",
+  "infinity-war",
+  "spiderman-no-way-home",
+  "spider-verse",
+  "across-spider-verse",
+  "deadpool-wolverine",
+  "civil-war",
+  "avengers",
+  "black-panther",
+  "gotg3",
+  "thor3",
+  "logan",
+  "fantastic-four",
+  "amazing-spiderman",
+];
+
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_FALLBACK, STAN_LEE };

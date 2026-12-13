@@ -4,7 +4,7 @@
    modal, cadastro e animações.
    ============================================================ */
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_FALLBACK, STAN_LEE } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -145,6 +145,7 @@ function renderTimeline() {
       (m, i) => `
       <article class="movie-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
         <div class="poster" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
+          ${m.trailer ? `<img class="poster-img" src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(m.title)}" loading="lazy" />` : ""}
           <div class="symbol">${escapeHtml(m.symbol)}</div>
           <div class="p-title">${escapeHtml(m.title)}</div>
           <div class="p-year">${m.year}</div>
@@ -180,7 +181,7 @@ function setupUniverseFilters() {
     .map(
       (k) =>
         `<button class="chip ${k === "all" ? "active" : ""}" data-universe="${k}"
-          data-tip="${k === "all" ? "Mostra os 50 filmes de todos os universos" : "Mostra só os filmes do universo " + UNIVERSES[k].label}">
+          data-tip="${k === "all" ? "Mostra os 51 filmes de todos os universos" : "Mostra só os filmes do universo " + UNIVERSES[k].label}">
           ${k === "all" ? "Todo o multiverso" : UNIVERSES[k].label}
         </button>`
     )
@@ -211,6 +212,7 @@ function renderSeries() {
     (s, i) => `
     <article class="series-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="series-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+        <img class="series-img" src="https://i.ytimg.com/vi/${escapeHtml(s.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(s.title)}" loading="lazy" />
         <span class="series-symbol">${escapeHtml(s.symbol)}</span>
       </div>
       <div class="series-body">
@@ -550,6 +552,21 @@ function setupMarquee() {
   track.innerHTML = html + html; // duplicado para loop infinito
 }
 
+/* Vitrine de mídia: stills oficiais (thumbnails dos trailers do
+   YouTube) rolando logo abaixo do hero. */
+function renderMediaStrip() {
+  const track = document.getElementById("media-track");
+  if (!track) return;
+  const imgs = FEATURED.map((id) => MOVIES.find((m) => m.id === id))
+    .filter((m) => m && m.trailer)
+    .map(
+      (m) =>
+        `<img src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="${escapeHtml(m.title)}" title="${escapeHtml(m.title)}" loading="lazy" />`
+    )
+    .join("");
+  track.innerHTML = imgs + imgs; // duplicado para loop infinito
+}
+
 /* ============================================================
    BOOT
    ============================================================ */
@@ -564,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupUnsubscribe();
   setupNav();
   setupMarquee();
+  renderMediaStrip();
   setupWelcome();
   observeReveals();
 });
