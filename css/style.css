@@ -1046,7 +1046,7 @@ body {
 .form-sub { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 30px; }
 
 .field { position: relative; margin-bottom: 24px; }
-.field input,
+.field input:not([type="checkbox"]),
 .field select {
   width: 100%;
   background: var(--bg-2);
@@ -1063,12 +1063,12 @@ body {
 }
 .field select { cursor: pointer; }
 .field select option { background: var(--bg-2); }
-.field input:focus,
+.field input:not([type="checkbox"]):focus,
 .field select:focus {
   border-color: var(--red);
   box-shadow: 0 0 0 4px rgba(230, 36, 41, 0.15);
 }
-.field.error input,
+.field.error input:not([type="checkbox"]),
 .field.error select { border-color: var(--red); box-shadow: 0 0 0 4px rgba(230, 36, 41, 0.2); }
 .field.shake { animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 @keyframes shake {
@@ -1161,7 +1161,7 @@ body {
   cursor: pointer;
   line-height: 1.5;
 }
-.field.consent input { accent-color: var(--red); margin-top: 4px; flex: none; }
+.field.consent input { accent-color: var(--red); margin-top: 4px; flex: none; width: 18px; height: 18px; }
 .field.consent a { color: var(--red); }
 .field.consent.error label { color: var(--red); }
 
