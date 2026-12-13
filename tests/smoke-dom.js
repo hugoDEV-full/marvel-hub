@@ -220,6 +220,14 @@ async function main() {
     assert.ok(doom.textContent.includes("Doomsday"), "filmes do Doom ausentes");
   });
 
+  test("contraditório renderiza defesa e acusação de cada vilão", () => {
+    const cards = $$("#villain-cases .case-card");
+    assert.ok(cards.length >= 6, `poucos cards: ${cards.length}`);
+    assert.equal($$("#villain-cases .case-label.defense").length, cards.length, "defesa ausente");
+    assert.equal($$("#villain-cases .case-label.prosecution").length, cards.length, "acusação ausente");
+    assert.equal($$("#villain-cases .case-verdict").length, cards.length, "veredito ausente");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");

@@ -1882,3 +1882,46 @@ footer.site {
 .meta-stream a:hover { color: #8fe8b6; }
 .series-body .movie-meta a { color: #5fc98e; text-decoration: none; }
 .series-body .movie-meta a:hover { text-decoration: underline; }
+
+/* ---------- O contraditório (lado dos vilões) ---------- */
+.cases-title { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 1px; }
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.case-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.case-card:hover { transform: translateY(-5px); border-color: rgba(156, 89, 209, 0.55); }
+.case-card h3 { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 1px; }
+.case-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.case-label.defense { color: #5fc98e; border: 1px solid rgba(95, 201, 142, 0.5); }
+.case-label.prosecution { color: var(--red, #e62429); border: 1px solid rgba(230, 36, 41, 0.5); }
+.case-side p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.55; }
+.case-verdict {
+  margin-top: auto;
+  font-family: var(--font-comic);
+  letter-spacing: 1px;
+  color: var(--gold);
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 12px;
+  font-size: 1rem;
+}

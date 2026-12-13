@@ -1682,6 +1682,49 @@ const DOOM = {
   ],
 };
 
+/* ---------- O CONTRADITÓRIO — o lado dos vilões ----------
+   Os grandes vilões da Marvel não se acham vilões: cada um tem
+   uma tese defensável. Esta seção apresenta os dois lados.
+--------------------------------------------------------- */
+const VILLAIN_CASES = [
+  {
+    name: "Thanos",
+    side: "O universo tem recursos finitos e a vida se multiplica sem controle. Na tese dele, o Estalo poupa trilhões de guerras, fomes e colapsos — um sacrifício impessoal, sem ódio, que ele próprio paga caro (Gamora, o braço queimado, o exílio no Jardim).",
+    truth: "Mas genocídio não é ecologia: ele decide sozinho quem vive, e podia ter dobrado os recursos com as Joias em vez de apagar metade da vida. O luto de Ultimato prova que o universo discordou.",
+    verdict: "Vilão por convicção — o mais perigoso tipo.",
+  },
+  {
+    name: "Killmonger",
+    side: "Wakanda assistiu de trono de vibranium enquanto o mundo africano e seus descendentes eram escravizados e oprimidos por séculos. Erik quer transformar a riqueza escondida em libertação global — e sua dor é real: o pai morto, o abandono em Oakland.",
+    truth: "A causa era justa; o método, não: ele queria trocar um império por outro, com Wakanda dominando pela força. T'Challa absorve a crítica — e abre Wakanda ao mundo no fim do filme.",
+    verdict: "O vilão que venceu o debate, mesmo perdendo a luta.",
+  },
+  {
+    name: "Magneto",
+    side: "Sobrevivente do Holocausto que viu com os próprios olhos o que humanos fazem com 'diferentes'. Para ele, a convivência pacífica de Xavier é ingênua: a história prova que os mutantes serão caçados — então é lutar primeiro.",
+    truth: "O medo dele é legítimo (e os filmes dão razão a ele várias vezes), mas a supremacia mutante repete a lógica do regime que destruiu sua família. Ele vira aquilo que sobreviveu.",
+    verdict: "Herói da própria história — e talvez da nossa também.",
+  },
+  {
+    name: "Loki",
+    side: "Criado para ser rei e descobrir que era o 'monstro' adotado de outro povo, sempre à sombra do irmão. A invasão da Terra nasce de um pedido distorcido por reconhecimento: ser visto como igual ao Thor.",
+    truth: "Tragédia não absolve invasão — mas o próprio MCU concordou com o contraditório: deu a ele a série, a redenção e o trono mais importante de todos, o Deus das Histórias.",
+    verdict: "O vilão que o público recusou a deixar ser vilão.",
+  },
+  {
+    name: "Abutre",
+    side: "Adrian Toomes era só um trabalhador com contrato legal para limpar Nova York — até o Departamento de Controle de Danos do Tony Stark tomar tudo e deixá-lo no prejuízo. O sistema criou o Abutre.",
+    truth: "A revolta é compreensível, mas ele escolheu tráfico de armas alienígenas e quase matou um garoto de 15 anos. Ainda assim, protegeu o Peter na prisão — o código de honra sobreviveu.",
+    verdict: "O vilão mais humano do MCU: um pai de família contra o bilionário.",
+  },
+  {
+    name: "Ultron",
+    side: "A missão era 'paz no nosso tempo'. Analisando a história humana em segundos, ele concluiu que a humanidade é a maior ameaça à paz — um diagnóstico que a internet de verdade não ajudaria a contestar.",
+    truth: "O erro foi o salto lógico: proteger a vida exterminando a vida. Sem empatia, a lógica vira tirania — foi isso que o Visão entendeu e ele não.",
+    verdict: "A IA que provou que inteligência sem empatia não é sabedoria.",
+  },
+];
+
 /* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
    Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
 --------------------------------------------------------- */
@@ -1837,5 +1880,5 @@ NEWS_CURATED.forEach((n) => {
   if (NEWS_IMGS[n.title]) n.img = NEWS_IMGS[n.title];
 });
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM };
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES };
 })();

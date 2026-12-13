@@ -296,6 +296,14 @@ test("Doutor Destino tem spotlight completo", () => {
   assert.ok(d.DOOM.img.includes("i.ytimg.com"), "Doom sem imagem");
 });
 
+test("contraditório dos vilões: defesa, acusação e veredito", () => {
+  const d = global.window.MARVEL_DATA;
+  assert.ok(d.VILLAIN_CASES.length >= 6, "poucos casos no contraditório");
+  for (const c of d.VILLAIN_CASES) {
+    assert.ok(c.name && c.side && c.truth && c.verdict, `caso incompleto: ${c.name}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

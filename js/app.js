@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -432,6 +432,29 @@ function renderVillains() {
         <span class="villain-film" data-tip="Filme(s) onde o vilão aparece">🎬 ${escapeHtml(v.film)}</span>
         <p>${escapeHtml(v.desc)}</p>
       </div>
+    </article>`
+  ).join("");
+}
+
+/* ============================================================
+   2h. O CONTRADITÓRIO — o lado dos vilões
+   ============================================================ */
+function renderVillainCases() {
+  const grid = document.getElementById("villain-cases");
+  if (!grid) return;
+  grid.innerHTML = VILLAIN_CASES.map(
+    (c, i) => `
+    <article class="case-card reveal" data-tip="Os dois lados da história de ${escapeHtml(c.name)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <h3>${escapeHtml(c.name)}</h3>
+      <div class="case-side" data-tip="A tese do vilão — por que ele acredita estar certo">
+        <span class="case-label defense">⚖ A defesa</span>
+        <p>${escapeHtml(c.side)}</p>
+      </div>
+      <div class="case-side" data-tip="O outro lado — onde a tese dele quebra">
+        <span class="case-label prosecution">⚔ A acusação</span>
+        <p>${escapeHtml(c.truth)}</p>
+      </div>
+      <p class="case-verdict" data-tip="O veredito do Marvel Hub">${escapeHtml(c.verdict)}</p>
     </article>`
   ).join("");
 }
@@ -915,6 +938,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderComics();
   renderSpiderVerse();
   renderVillains();
+  renderVillainCases();
   renderCommunities();
   renderCameos();
   animateCounters();
