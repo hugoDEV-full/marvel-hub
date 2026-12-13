@@ -1439,6 +1439,26 @@ footer.site {
 }
 .welcome-close:hover { background: var(--red); color: #fff; }
 
+/* ---------- AVISO DE JS BLOQUEADO ---------- */
+.js-warning {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  width: min(680px, 92vw);
+  background: #2b0d0d;
+  border: 1px solid var(--red);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+.js-warning.show { display: block; }
+.js-warning b { color: var(--gold); }
+
 /* ---------- TOAST ---------- */
 .toast {
   position: fixed;

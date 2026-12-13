@@ -112,6 +112,12 @@ async function main() {
     assert.equal($$("#phase-filters .chip").length, 5);
   });
 
+  test("vigia de JS existe mas fica oculto quando o conteúdo carrega", () => {
+    const warn = $("#js-warning");
+    assert.ok(warn, "aviso #js-warning ausente do HTML");
+    assert.ok(!warn.classList.contains("show"), "aviso visível mesmo com conteúdo");
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {

@@ -14,6 +14,17 @@
 <body>
 
   <!-- ============ NAVBAR ============ -->
+  <noscript>
+    <div class="js-warning" style="display:block">
+      ⚠ Este site precisa de JavaScript para mostrar o conteúdo. Ative o JavaScript nas configurações do navegador e recarregue a página.
+    </div>
+  </noscript>
+  <div class="js-warning" id="js-warning">
+    ⚠ <b>O conteúdo não carregou.</b> Algo no navegador bloqueou os scripts do site. Tente nesta ordem:
+    1) aperte <b>Ctrl+F5</b> (recarrega limpando o cache);
+    2) clique no ícone de escudo do Opera e <b>desative o bloqueador de anúncios para este site</b>;
+    3) se a <b>VPN do Opera</b> estiver ligada, desligue-a e recarregue.
+  </div>
   <nav class="nav" id="nav">
     <div class="container nav-inner">
       <a class="logo" href="#top">
@@ -366,6 +377,16 @@
   <script src="js/lib.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Vigia de carregamento: se em 4s o mapa de filmes estiver vazio,
+       algo bloqueou o JS — mostra instruções em vez de site vazio. -->
+  <script>
+    setTimeout(function () {
+      var track = document.getElementById("timeline-track");
+      var warn = document.getElementById("js-warning");
+      if (track && warn && !track.children.length) warn.classList.add("show");
+    }, 4000);
+  </script>
 
   <!-- Teia de aranha decorativa do hero (gerada via script inline) -->
   <script>
