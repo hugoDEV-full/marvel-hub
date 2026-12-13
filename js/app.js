@@ -538,7 +538,18 @@ function setupForm() {
       valid = false;
     }
 
-    if (!valid) return;
+    if (!valid) {
+      const firstError = form.querySelector(".field.error");
+      if (firstError) {
+        firstError.classList.add("shake");
+        setTimeout(() => firstError.classList.remove("shake"), 500);
+        firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        const input = firstError.querySelector("input, select");
+        if (input) input.focus({ preventScroll: true });
+      }
+      showToast("Verifique os campos destacados em vermelho ⚠");
+      return;
+    }
 
     const interests = [...form.querySelectorAll('input[name="interests"]:checked')].map((c) => c.value);
 

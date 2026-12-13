@@ -26,6 +26,7 @@ async function main() {
 
   // Stubs de APIs que o jsdom não implementa
   window.fetch = () => Promise.reject(new Error("offline no teste"));
+  window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrollIntoView || function () {};
   window.IntersectionObserver = class {
     constructor(cb) { this.cb = cb; }
     observe(el) { el.classList.add("visible"); } // revela imediatamente
