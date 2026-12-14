@@ -2070,7 +2070,7 @@ const COMMUNITIES = [
     platform: "Portal + redes",
     scope: "BR",
     members: "maior portal de cultura pop do Brasil",
-    url: "https://www.omelete.com.br/marvel",
+    url: "https://www.omelete.com.br/marvel-comics",
     desc: "O gigante brasileiro da cultura pop: cobertura completa da Marvel com entrevistas exclusivas, críticas na estreia e presença garantida na CCXP.",
     img: YT("dW1BIid8Osg", "hq1"),
   },
