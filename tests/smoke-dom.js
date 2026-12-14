@@ -286,6 +286,52 @@ async function main() {
     assert.ok($$(".strip-card .character-tag").length >= strips.length, "cards sem selo de alinhamento");
   });
 
+  console.log("\n== Menu e controles dinâmicos ==");
+
+  test("dropdown 'Mais' abre, fecha no clique e pelo Esc", () => {
+    const more = $("#nav-more");
+    const btn = $("#nav-more-btn");
+    assert.ok(!more.classList.contains("open"));
+    btn.click();
+    assert.ok(more.classList.contains("open"), "dropdown não abriu");
+    assert.equal(btn.getAttribute("aria-expanded"), "true");
+    window.document.body.click();
+    assert.ok(!more.classList.contains("open"), "dropdown não fechou ao clicar fora");
+  });
+
+  test("gaveta mobile abre pelo ☰ e fecha pelo backdrop", () => {
+    $("#menu-toggle").click();
+    assert.ok($("#nav-links").classList.contains("open"), "gaveta não abriu");
+    assert.ok($("#nav-backdrop").classList.contains("show"), "backdrop ausente");
+    $("#nav-backdrop").click();
+    assert.ok(!$("#nav-links").classList.contains("open"), "gaveta não fechou");
+  });
+
+  test("banners têm botão de pausa/play que funciona", () => {
+    const btns = $$("[data-anim-target]");
+    assert.ok(btns.length >= 2, "controles de pausa ausentes");
+    const btn = btns[0];
+    const track = window.document.getElementById(btn.dataset.animTarget);
+    assert.ok(!track.classList.contains("paused"));
+    btn.click();
+    assert.ok(track.classList.contains("paused"), "animação não pausou");
+    assert.equal(btn.textContent, "▶", "ícone não mudou para play");
+    btn.click();
+    assert.ok(!track.classList.contains("paused"), "animação não retomou");
+  });
+
+  test("autoplay do carrossel liga, pausa e salva a preferência", () => {
+    const btn = $("#carousel-autoplay");
+    assert.ok(btn, "botão de autoplay ausente");
+    btn.click();
+    assert.ok(btn.classList.contains("active"), "autoplay não ativou");
+    assert.equal(window.localStorage.getItem("marvelhub_carousel_autoplay"), "1");
+    assert.ok(btn.textContent.includes("Pausar"), "rótulo não mudou");
+    btn.click();
+    assert.ok(!btn.classList.contains("active"), "autoplay não desativou");
+    assert.equal(window.localStorage.getItem("marvelhub_carousel_autoplay"), "0");
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {

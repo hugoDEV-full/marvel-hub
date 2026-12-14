@@ -1132,15 +1132,126 @@ function setupNav() {
   const nav = document.getElementById("nav");
   const toggle = document.getElementById("menu-toggle");
   const links = document.getElementById("nav-links");
+  const backdrop = document.getElementById("nav-backdrop");
+  const more = document.getElementById("nav-more");
+  const moreBtn = document.getElementById("nav-more-btn");
 
   window.addEventListener("scroll", () => {
     nav.classList.toggle("scrolled", window.scrollY > 40);
   }, { passive: true });
 
-  toggle.addEventListener("click", () => links.classList.toggle("open"));
+  const closeDrawer = () => {
+    links.classList.remove("open");
+    backdrop.classList.remove("show");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  };
+  const openDrawer = () => {
+    links.classList.add("open");
+    backdrop.classList.add("show");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  };
+
+  toggle.addEventListener("click", () =>
+    links.classList.contains("open") ? closeDrawer() : openDrawer()
+  );
+  backdrop.addEventListener("click", closeDrawer);
   links.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") links.classList.remove("open");
+    if (e.target.tagName === "A") { closeDrawer(); more.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false"); }
   });
+
+  /* Dropdown "Mais": clique abre/fecha; fora ou Esc fecha */
+  moreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = more.classList.toggle("open");
+    moreBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => {
+    if (!more.contains(e.target)) {
+      more.classList.remove("open");
+      moreBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeDrawer(); more.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false"); }
+  });
+}
+
+/* ============================================================
+   6b. CONTROLES DAS PARTES DINÂMICAS
+   - Pausa/play nos banners (vitrine de cenas + faixa de nomes)
+   - Autoplay dos carrosséis de personagens (avança a cada 4,5s;
+     suspensa com o mouse em cima; preferência salva no navegador)
+   ============================================================ */
+function setupAnimControls() {
+  document.querySelectorAll("[data-anim-target]").forEach((btn) => {
+    const target = document.getElementById(btn.dataset.animTarget);
+    if (!target) return;
+    const sync = () => {
+      const paused = target.classList.contains("paused");
+      btn.textContent = paused ? "▶" : "⏸";
+      btn.setAttribute("aria-label", paused ? "Retomar animação" : "Pausar animação");
+    };
+    btn.addEventListener("click", () => {
+      target.classList.toggle("paused");
+      sync();
+    });
+    sync();
+  });
+}
+
+const AUTOPLAY_KEY = "marvelhub_carousel_autoplay";
+
+function setupCarouselAutoplay() {
+  const btn = document.getElementById("carousel-autoplay");
+  const grid = document.getElementById("character-grid");
+  if (!btn || !grid) return;
+
+  let timer = null;
+  let hovering = false;
+  const label = btn.querySelector("span");
+
+  const advance = () => {
+    if (document.hidden || hovering) return;
+    grid.querySelectorAll(".carousel .carousel-btn.next").forEach((b) => b.click());
+  };
+  const syncBtn = () => {
+    btn.classList.toggle("active", !!timer);
+    label.textContent = timer ? "⏸ Pausar carrossel" : "▶ Rodar sozinho";
+  };
+  const start = () => {
+    if (timer) return;
+    timer = setInterval(advance, 4500);
+    syncBtn();
+    try { localStorage.setItem(AUTOPLAY_KEY, "1"); } catch {}
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+    syncBtn();
+    try { localStorage.setItem(AUTOPLAY_KEY, "0"); } catch {}
+  };
+
+  btn.addEventListener("click", () => (timer ? stop() : start()));
+
+  // Mouse em cima de um card segura a cena atual
+  grid.addEventListener("mouseenter", () => { hovering = true; });
+  grid.addEventListener("mouseleave", () => { hovering = false; });
+
+  // Navegação manual reinicia o relógio (sem brigar com o clique)
+  grid.addEventListener("click", (e) => {
+    if (timer && e.target.closest(".carousel-btn")) {
+      clearInterval(timer);
+      timer = setInterval(advance, 4500);
+    }
+  });
+
+  // Preferência salva da última visita
+  let saved = null;
+  try { saved = localStorage.getItem(AUTOPLAY_KEY); } catch {}
+  if (saved === "1") start();
+  syncBtn();
 }
 
 let revealObserver;
@@ -1213,6 +1324,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNav();
   setupMarquee();
   renderMediaStrip();
+  setupAnimControls();
+  setupCarouselAutoplay();
   setupWelcome();
   observeReveals();
 });

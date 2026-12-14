@@ -127,19 +127,72 @@ body {
   color: var(--text-dim);
 }
 
-.nav-links { display: flex; gap: 6px; list-style: none; }
-.nav-links a {
+.nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+.nav-links a,
+.nav-more-btn {
   color: var(--text-dim);
   text-decoration: none;
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  padding: 8px 14px;
+  font-size: 0.8rem;
+  padding: 8px 10px;
   border-radius: 6px;
   transition: color 0.25s, background 0.25s, transform 0.2s;
+  white-space: nowrap;
 }
-.nav-links a:hover { color: #fff; background: var(--glass); }
+.nav-links a:hover,
+.nav-more-btn:hover,
+.nav-more.open .nav-more-btn { color: #fff; background: var(--glass); }
+
+/* Dropdown "Mais" (desktop) */
+.nav-more { position: relative; }
+.nav-more-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-more-btn .caret { font-size: 0.7rem; transition: transform 0.2s; }
+.nav-more.open .caret { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  list-style: none;
+  background: rgba(20, 20, 40, 0.98);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 130;
+}
+.nav-more.open .nav-dropdown { opacity: 1; visibility: visible; transform: none; }
+.nav-dropdown a { display: block; font-size: 0.85rem; padding: 10px 14px; }
+
+/* Fundo escuro atrás da gaveta (mobile) */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 10, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  z-index: 105;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.nav-backdrop.show { opacity: 1; pointer-events: auto; }
 .nav-cta {
   background: var(--red) !important;
   color: #fff !important;
@@ -1662,22 +1715,47 @@ footer.site {
   .cameo-hero, .signup-wrap { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 760px) {
+/* ---------- GAVETA MOBILE (menu até 1080px) ---------- */
+@media (max-width: 1080px) {
+  .menu-toggle { display: block; position: relative; z-index: 120; }
   .nav-links {
     position: fixed;
-    top: 68px;
-    right: 12px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
     flex-direction: column;
-    background: var(--bg-3);
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 14px;
-    min-width: 210px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    display: none;
+    align-items: stretch;
+    gap: 4px;
+    background: rgba(13, 13, 26, 0.98);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-left: 1px solid var(--glass-border);
+    padding: 84px 20px 30px;
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+    z-index: 110;
   }
-  .nav-links.open { display: flex; }
-  .menu-toggle { display: block; }
+  .nav-links.open { transform: none; }
+  .nav-links a { font-size: 1rem; padding: 13px 16px; }
+  .nav-links .nav-cta { text-align: center; margin-top: 14px; }
+  /* Na gaveta o grupo "Mais" aparece expandido, sem botão */
+  .nav-more-btn { display: none; }
+  .nav-dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 0 0 0 16px;
+  }
+}
+
+@media (max-width: 760px) {
   .movie-card { grid-template-columns: 1fr; }
   .poster { max-width: 190px; }
   .movie-card:hover { transform: none; }
@@ -2304,3 +2382,35 @@ footer.site {
 }
 /* a prévia é visual: cliques dentro dela não navegam */
 .email-body-preview > div { pointer-events: none; }
+
+/* ---------- Controles das partes dinâmicas ---------- */
+/* Pausa/play dos banners (vitrine de cenas + faixa de nomes) */
+.media-strip, .marquee { position: relative; }
+.media-track.paused, .marquee-track.paused { animation-play-state: paused; }
+.anim-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(7, 7, 15, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+}
+.anim-toggle:hover { border-color: var(--red); background: rgba(230, 36, 41, 0.3); transform: scale(1.08); }
+/* a faixa é rotacionada; o botão contrapõe para ficar reto */
+.marquee .anim-toggle { transform: rotate(1.2deg); }
+.marquee .anim-toggle:hover { transform: rotate(1.2deg) scale(1.08); }
+
+/* Linha de controles no topo de uma seção (ex.: autoplay do carrossel) */
+.section-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.section-controls .chip { display: inline-flex; align-items: center; gap: 8px; }
