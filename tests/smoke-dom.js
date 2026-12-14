@@ -236,12 +236,12 @@ async function main() {
     assert.ok($$("#character-grid .character-tag.villain").length >= 3, "vilões ausentes na seção");
   });
 
-  test("carrossel de personagens: 3+ cenas por card e navegação funciona", () => {
+  test("carrossel de personagens: 2+ cenas por card e navegação funciona", () => {
     const carousels = $$("#character-grid .carousel");
     assert.ok(carousels.length >= 15, `poucos carrosséis: ${carousels.length}`);
     for (const box of carousels) {
       const slides = box.querySelectorAll(".carousel-track img").length;
-      assert.ok(slides >= 3, `carrossel com poucas cenas: ${slides}`);
+      assert.ok(slides >= 2, `carrossel com poucas cenas: ${slides}`);
       assert.equal(slides, box.querySelectorAll(".carousel-dots .dot").length, "pontinhos != cenas");
     }
     const first = carousels[0];

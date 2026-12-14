@@ -1917,38 +1917,68 @@ const CHARACTERS = [
 ];
 
 /* ---------- GALERIAS DOS PERSONAGENS (carrossel) ----------
-   Frames reais dos trailers oficiais de cada filme em que o
-   personagem aparece. maxresdefault (1280x720) verificado um a um;
-   onde o YouTube não gera o frame HD (trailers antigos), usa-se
-   hqdefault (480x360), que existe para todo vídeo. hq1/hq2/hq3 são
-   frames automáticos do próprio vídeo e sempre existem. */
+   Cada frame foi VERIFICADO VISUALMENTE, um a um: a imagem mostra
+   o próprio personagem (não colegas de elenco nem cenários).
+   Fontes oficiais: Marvel Entertainment, Marvel Brasil, IndiaMarvel,
+   Marvel Studios Canada, 20th Century Studios, Sony Pictures,
+   Disney+ e Movieclips (clips licenciados).
+   GMAX = thumbnail 1280x720 · GHQ/GF1/GF2/GF3 = frames 480x360 do
+   vídeo (existem para todo vídeo do YouTube). */
 const GMAX = YTMAX;
 const GHQ = (id) => YT(id, "hqdefault");
 const GF1 = (id) => YT(id, "hq1");
 const GF2 = (id) => YT(id, "hq2");
+const GF3 = (id) => YT(id, "hq3");
 const CHARACTER_GALLERIES = {
-  "Peter Parker": [GMAX("dKrVegVI0Us"), GMAX("rk-dF1lIbIg"), GMAX("Nt9L1jCKGnE"), GMAX("JfVOs4VSpmA"), GMAX("6ZfuNTqbHE8")],
-  "Miles Morales": [GMAX("tg52up16eq0"), GMAX("cqGjhVJWtEg"), GF1("tg52up16eq0"), GF2("cqGjhVJWtEg")],
-  "Tony Stark": [GMAX("8ugaeA-nMTc"), GHQ("YLorLVa95Xo"), GMAX("dKrVegVI0Us"), GMAX("TcMBFSGVi1c")],
-  "Steve Rogers": [GHQ("JerVrbLldXw"), GMAX("7SlILk2WMTI"), GMAX("dKrVegVI0Us"), GMAX("TcMBFSGVi1c")],
-  "Thor": [GHQ("JOddp-nlNvQ"), GMAX("ue80QwXMRHg"), GMAX("Go8nTmfrQd8"), GMAX("6ZfuNTqbHE8")],
-  "Natasha Romanoff": [GMAX("eOrNdBpGMv8"), GMAX("tmeOjFno6Do"), GMAX("dKrVegVI0Us"), GMAX("ybji16u608U")],
-  "Wanda Maximoff": [GMAX("tmeOjFno6Do"), GMAX("dKrVegVI0Us"), GMAX("sj9J2ecsSpo"), GMAX("aWzlQ2N6qqg")],
-  "Loki": [GHQ("JOddp-nlNvQ"), GMAX("eOrNdBpGMv8"), GMAX("ue80QwXMRHg"), GMAX("nW948Va-l10")],
-  "T'Challa": [GMAX("dKrVegVI0Us"), GMAX("xjDjIWPwcPU"), GMAX("6ZfuNTqbHE8"), GMAX("_Z3QKkl1WyM")],
-  "Stephen Strange": [GMAX("HSzx-zryEgM"), GMAX("6ZfuNTqbHE8"), GMAX("JfVOs4VSpmA"), GMAX("aWzlQ2N6qqg")],
-  "Logan": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GMAX("Div0iP65aZo"), GMAX("73_1biulkYk")],
-  "Wade Wilson": [GMAX("ONHBaC-pfsk"), GMAX("D86RtevtfrA"), GMAX("73_1biulkYk")],
-  "Eddie Brock": [GMAX("u9Mv98Gr5pY"), GMAX("-FmWuCgJmxo"), GF1("u9Mv98Gr5pY")],
-  "Thanos": [GMAX("d96cjJhvlMA"), GMAX("6ZfuNTqbHE8"), GMAX("TcMBFSGVi1c")],
-  "Victor Von Doom": [GMAX("18QQWa5MEcs"), GF1("18QQWa5MEcs"), GF2("18QQWa5MEcs")],
-  "Charles Xavier": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GMAX("aWzlQ2N6qqg")],
-  "Erik Lehnsherr": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GF1("pK2zYHWDZKo")],
-  "Peter Quill": [GMAX("d96cjJhvlMA"), GMAX("dW1BIid8Osg"), GMAX("u3V5KDHRQvk"), GMAX("6ZfuNTqbHE8")],
+  // Aranha nos três filmes solo do MCU
+  "Peter Parker": [GMAX("rk-dF1lIbIg"), GF1("rk-dF1lIbIg"), GMAX("Nt9L1jCKGnE"), GF3("Nt9L1jCKGnE"), GMAX("JfVOs4VSpmA")],
+  // Miles nos dois filmes do Aranhaverso
+  "Miles Morales": [GMAX("tg52up16eq0"), GF1("tg52up16eq0"), GF2("tg52up16eq0"), GMAX("cqGjhVJWtEg")],
+  // Tony nos filmes solo do Homem de Ferro
+  "Tony Stark": [GMAX("8ugaeA-nMTc"), GF3("8ugaeA-nMTc"), GHQ("YLorLVa95Xo"), GF2("YLorLVa95Xo"), GF3("YLorLVa95Xo")],
+  // Steve do Primeiro Vingador ao retorno em Doomsday
+  "Steve Rogers": [GMAX("7SlILk2WMTI"), GF2("7SlILk2WMTI"), GF1("JerVrbLldXw"), GMAX("dKrVegVI0Us"), GF1("Grd_L0JjeOk")],
+  // Thor de 2011 a Doomsday
+  "Thor": [GF1("JOddp-nlNvQ"), GHQ("JOddp-nlNvQ"), GF1("Go8nTmfrQd8"), GF2("Go8nTmfrQd8"), GF2("Grd_L0JjeOk")],
+  // Natasha no filme solo, em Guerra Infinita e em Ultimato
+  "Natasha Romanoff": [GMAX("ybji16u608U"), GF1("ybji16u608U"), GF2("ybji16u608U"), GF1("6ZfuNTqbHE8"), GF3("TcMBFSGVi1c")],
+  // Wanda em WandaVision, Era de Ultron e Ultimato
+  "Wanda Maximoff": [GMAX("sj9J2ecsSpo"), GF1("sj9J2ecsSpo"), GF2("sj9J2ecsSpo"), GF2("tmeOjFno6Do"), GF3("-iFq6IcAxBc")],
+  // Loki nas duas temporadas da série
+  "Loki": [GMAX("nW948Va-l10"), GF2("nW948Va-l10"), GF3("nW948Va-l10"), GF3("dug56u8NN7g")],
+  // T'Challa em Pantera Negra, Guerra Infinita e What If...?
+  "T'Challa": [GMAX("xjDjIWPwcPU"), GF1("xjDjIWPwcPU"), GF2("xjDjIWPwcPU"), GMAX("5iOhzJdDawE"), GF3("x9D0uUKJ5KI")],
+  // Strange nos dois filmes solo
+  "Stephen Strange": [GMAX("HSzx-zryEgM"), GF1("HSzx-zryEgM"), GF3("HSzx-zryEgM"), GMAX("aWzlQ2N6qqg"), GF1("aWzlQ2N6qqg")],
+  // Logan no filme solo e em Deadpool & Wolverine
+  "Logan": [GMAX("Div0iP65aZo"), GF1("Div0iP65aZo"), GF2("Div0iP65aZo"), GF2("73_1biulkYk"), GF3("73_1biulkYk")],
+  // Deadpool nos três filmes
+  "Wade Wilson": [GMAX("ONHBaC-pfsk"), GF3("ONHBaC-pfsk"), GMAX("D86RtevtfrA"), GMAX("73_1biulkYk")],
+  // Eddie/Venom nos dois primeiros filmes
+  "Eddie Brock": [GMAX("u9Mv98Gr5pY"), GF3("u9Mv98Gr5pY"), GMAX("-FmWuCgJmxo"), GF3("-FmWuCgJmxo")],
+  // Thanos: os únicos frames verificados do Titã nos trailers
+  // oficiais (os trailers de Guerra Infinita/Ultimato quase não
+  // o mostram nos frames automáticos — preferimos 2 certos a 4 errados)
+  "Thanos": [GF2("6ZfuNTqbHE8"), GF3("QwievZ1Tx-8")],
+  // Doom nos materiais oficiais de Vingadores: Doomsday
+  "Victor Von Doom": [GMAX("-JrbS8ZpTFQ"), GMAX("7SlptRQ_kPU"), GF3("-JrbS8ZpTFQ"), GF2("5lOOxk1pmJc")],
+  // Xavier de 2000 ao retorno em Doomsday (Stewart e McAvoy)
+  "Charles Xavier": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GF1("pK2zYHWDZKo"), GMAX("3k9vXZ1A2O0")],
+  // Magneto em X-Men: O Confronto Final (clip) e em Doomsday
+  "Erik Lehnsherr": [GMAX("ITMren3I3WM"), GF2("ITMren3I3WM"), GF3("3k9vXZ1A2O0")],
+  // Quill nos três Guardiões da Galáxia
+  "Peter Quill": [GF1("d96cjJhvlMA"), GF2("dW1BIid8Osg"), GF3("dW1BIid8Osg"), GMAX("u3V5KDHRQvk")],
 };
 CHARACTERS.forEach((c) => {
   const g = CHARACTER_GALLERIES[c.name];
-  c.gallery = g && g.length ? g : [c.img];
+  if (g && g.length) {
+    c.gallery = g;
+    // A imagem principal passa a ser um frame verificado do personagem
+    // (antes: thumbnail do trailer, que podia mostrar outro herói).
+    c.img = g[0];
+  } else {
+    c.gallery = [c.img];
+  }
 });
 
 /* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
