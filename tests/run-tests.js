@@ -383,4 +383,41 @@ test("nenhuma chave privada é exposta no frontend", () => {
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");
 });
 
+console.log("\n== E-mail de boas-vindas ==");
+
+const email = require("../js/email.js");
+
+test("configuração de envio existe e começa desativada (nada sai do navegador)", () => {
+  const cfg = global.window.MARVEL_DATA.EMAIL_CONFIG;
+  assert.equal(typeof cfg.enabled, "boolean");
+  assert.equal(cfg.enabled, false);
+  for (const key of ["publicKey", "serviceId", "templateId"]) {
+    assert.ok(Object.prototype.hasOwnProperty.call(cfg, key), `chave ausente: ${key}`);
+  }
+  assert.ok(!Object.keys(cfg).some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");
+});
+
+test("agenda de envios tem 4 comunicações com quando e por quê", () => {
+  assert.equal(email.SCHEDULE.length, 4);
+  for (const s of email.SCHEDULE) {
+    assert.ok(s.icon && s.when && s.title && s.why, `item incompleto: ${s.title}`);
+  }
+  assert.ok(email.SCHEDULE.some((s) => s.when.includes("domingo")), "resumo semanal ausente");
+});
+
+test("template do e-mail personaliza nome e herói, com agenda e CTA", () => {
+  const html = email.buildWelcomeEmailHtml({ name: "Peter Parker", email: "peter@dailybugle.com", hero: "homem-aranha" });
+  assert.ok(html.includes("Peter"), "nome ausente");
+  assert.ok(html.includes("Homem-Aranha"), "herói ausente");
+  assert.ok(html.includes("Todo domingo"), "agenda ausente");
+  assert.ok(html.includes(email.SITE_URL), "CTA para o site ausente");
+  assert.ok(html.includes("LGPD"), "nota de consentimento ausente");
+  assert.ok(html.includes("Hugo Leonardo"), "crédito do criador ausente");
+});
+
+test("template escapa entradas do usuário (XSS)", () => {
+  const html = email.buildWelcomeEmailHtml({ name: '<script>alert("x")</script>', email: "a@b.com", hero: "thor" });
+  assert.ok(!html.includes("<script>alert"), "nome não escapado no e-mail");
+});
+
 console.log(`\n${passed} testes passaram.\n`);

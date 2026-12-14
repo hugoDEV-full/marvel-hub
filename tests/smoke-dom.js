@@ -39,7 +39,7 @@ async function main() {
   // o escopo global léxico. É o que detecta colisões de const entre
   // arquivos (bug real que esvaziava o site: "Identifier already
   // declared"). Um eval por arquivo mascara esse erro.
-  const bundle = ["js/lib.js", "js/data.js", "js/app.js"].map(read).join("\n;\n");
+  const bundle = ["js/lib.js", "js/data.js", "js/email.js", "js/app.js"].map(read).join("\n;\n");
   window.eval(bundle);
 
   // O boot roda no DOMContentLoaded natural do jsdom;
@@ -344,6 +344,27 @@ async function main() {
     const saved = JSON.parse(window.localStorage.getItem("marvelhub_subscribers"));
     assert.equal(saved.length, 1);
     assert.equal(saved[0].consent, true);
+  });
+
+  // deliverWelcomeEmail abre a prévia 1,2s após o sucesso —
+  // espera no fluxo principal (o harness de teste é síncrono).
+  await new Promise((r) => setTimeout(r, 1800));
+
+  test("cadastro abre a prévia do e-mail de boas-vindas (modo demo)", () => {
+    assert.ok($("#email-overlay").classList.contains("open"), "prévia do e-mail não abriu");
+    const body = $("#email-overlay .email-body-preview").textContent;
+    assert.ok(body.includes("Bem-vindo(a) ao time"), "saudação ausente na prévia");
+    assert.ok(body.includes("Todo domingo"), "agenda de envios ausente na prévia");
+    assert.ok($("#email-overlay .email-status.demo"), "selo de modo demo ausente");
+    window.eval("closeEmailPreview()");
+    assert.ok(!$("#email-overlay").classList.contains("open"), "prévia não fechou");
+  });
+
+  test("bloco 'quando você recebe e-mail' renderiza as 4 comunicações", () => {
+    const rows = [...$$("#mail-schedule .mail-row")];
+    assert.equal(rows.length, 4);
+    assert.ok($("#mail-schedule").textContent.includes("Todo domingo"), "resumo semanal ausente");
+    assert.ok(rows.every((r) => r.getAttribute("data-tip")), "tooltip ausente na agenda");
   });
 
   test("descadastro remove os dados", () => {

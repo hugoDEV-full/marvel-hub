@@ -33,6 +33,31 @@ const API_CONFIG = {
   marvelPublicKey: "",   // cole sua chave pública da Marvel aqui
 };
 
+/* ---------- ENVIO DO E-MAIL DE BOAS-VINDAS (opcional) ----------
+   O e-mail é montado em js/email.js e enviado via EmailJS
+   (https://www.emailjs.com — plano gratuito, 200 e-mails/mês,
+   feito para frontend: a chave pública PODE ficar aqui).
+
+   Para ativar (5 minutos):
+   1) Crie a conta gratuita no EmailJS e um "Email Service"
+      (Gmail, Outlook etc.) — anote o Service ID;
+   2) Crie um "Email Template" com:
+        To Email : {{to_email}}
+        Subject  : {{subject}}
+        Content  : {{{email_html}}}   (3 chaves = HTML)
+      — anote o Template ID;
+   3) Copie sua Public Key (Account > API Keys) e ligue `enabled`.
+
+   Desativado (padrão): o cadastro mostra a prévia do e-mail no
+   site e NENHUM dado sai do navegador.
+--------------------------------------------------------- */
+const EMAIL_CONFIG = {
+  enabled: false,
+  publicKey: "",   // EmailJS: Account > API Keys > Public Key
+  serviceId: "",   // EmailJS: Email Services > Service ID
+  templateId: "",  // EmailJS: Email Templates > Template ID
+};
+
 /* ---------- UNIVERSOS DO MULTIVERSO ---------- */
 const UNIVERSES = {
   MCU: { label: "MCU", color: "#e62429" },
@@ -2200,5 +2225,5 @@ const LEGENDARY_GALLERY = [
   { img: GMAX("4WKHNNtVbUM"), title: "Miles em queda livre", sub: "Através do Aranhaverso (2023)", tag: "Aranha" },
 ];
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY };
+window.MARVEL_DATA = { API_CONFIG, EMAIL_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY };
 })();

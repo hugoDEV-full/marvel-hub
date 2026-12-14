@@ -11,8 +11,9 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY } = window.MARVEL_DATA;
+const { API_CONFIG, EMAIL_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
+const MARVEL_EMAIL = window.MARVEL_EMAIL;
 
 /* ============================================================
    1. NOTÍCIAS REAIS — Google News RSS (sem chave de API),
@@ -36,11 +37,11 @@ function formatNewsDate(pubDate) {
 }
 
 /* Fetch com timeout: proxy pendurado não pode travar a página. */
-async function fetchWithTimeout(url, ms = 7000) {
+async function fetchWithTimeout(url, ms = 7000, options = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
+    const res = await fetch(url, { ...options, signal: ctrl.signal });
     return res.ok ? res : null;
   } catch (err) {
     console.warn("fetch falhou/estourou timeout:", err.message);
@@ -769,7 +770,7 @@ overlay.addEventListener("click", (e) => {
   if (e.target === overlay) closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") { closeModal(); closeEmailPreview(); }
 });
 
 /* ============================================================
@@ -873,6 +874,114 @@ function showToast(message) {
   showToast._timer = setTimeout(() => toast.classList.remove("show"), 4000);
 }
 
+/* ============================================================
+   5b. E-MAIL DE BOAS-VINDAS — prévia no site + envio opcional
+   O HTML do e-mail vem de js/email.js. Com EMAIL_CONFIG ativo,
+   o envio real acontece via REST do EmailJS (sem SDK, sem backend).
+   Desativado: mostramos a prévia e nada sai do navegador.
+   ============================================================ */
+const emailOverlay = document.getElementById("email-overlay");
+
+const EMAIL_STATUS = {
+  sending: { cls: "sending", text: "📡 Enviando seu e-mail de boas-vindas…" },
+  sent: { cls: "sent", text: "✅ E-mail de boas-vindas enviado! Confira sua caixa de entrada (e a de spam, vai que o Duende Verde apronta)." },
+  demo: { cls: "demo", text: "👀 Prévia do e-mail de boas-vindas que a base preparou para você. O envio real é ativado quando o dono do site configura o serviço de e-mail (EmailJS) — até lá, nada sai do seu navegador." },
+  error: { cls: "error", text: "⚠ O envio falhou agora, mas seu cadastro está salvo. Esta é a prévia do e-mail que você receberia." },
+};
+
+function setEmailStatus(state) {
+  const box = emailOverlay.querySelector(".email-status");
+  if (!box) return;
+  const s = EMAIL_STATUS[state];
+  box.className = `email-status ${s.cls}`;
+  box.textContent = s.text;
+}
+
+function openEmailPreview(sub, html, state) {
+  const heroLabel = MARVEL_EMAIL.HERO_LABELS[sub.hero] || "Multiverso";
+  emailOverlay.querySelector(".modal").innerHTML = `
+    <button class="modal-close tip-bottom" data-tip="Fechar a prévia (ou aperte Esc)" onclick="closeEmailPreview()" aria-label="Fechar">✕</button>
+    <div class="modal-banner" style="background: linear-gradient(150deg, #7a1f1f, #1f4e9c)">
+      <h3>Seu e-mail de boas-vindas ✉</h3>
+      <div class="meta"><span data-tip="Seu herói escolhido no cadastro">🦸 ${escapeHtml(heroLabel)}</span><span data-tip="A agenda completa de envios está no e-mail e na seção de cadastro">📬 Frequência: boas-vindas na hora + resumo aos domingos</span></div>
+    </div>
+    <div class="email-status"></div>
+    <div class="email-client" data-tip="Assim o e-mail chega na sua caixa de entrada — com sua agenda de envios e tudo">
+      <div class="email-client-head">
+        <span><b>De:</b> Marvel Hub &lt;base@marvelhub&gt;</span>
+        <span><b>Para:</b> ${escapeHtml(sub.name)} &lt;${escapeHtml(sub.email)}&gt;</span>
+        <span><b>Assunto:</b> ⚡ Bem-vindo(a) à base, ${escapeHtml(sub.name.split(" ")[0])}! — MARVEL HUB</span>
+      </div>
+      <div class="email-body-preview"><div>${html}</div></div>
+    </div>`;
+  setEmailStatus(state);
+  emailOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeEmailPreview() {
+  emailOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+window.closeEmailPreview = closeEmailPreview;
+
+emailOverlay.addEventListener("click", (e) => {
+  if (e.target === emailOverlay) closeEmailPreview();
+});
+
+async function deliverWelcomeEmail(sub) {
+  const html = MARVEL_EMAIL.buildWelcomeEmailHtml(sub);
+  const cfg = EMAIL_CONFIG;
+  const enabled = cfg && cfg.enabled && cfg.publicKey && cfg.serviceId && cfg.templateId;
+
+  if (!enabled) {
+    openEmailPreview(sub, html, "demo");
+    return;
+  }
+
+  openEmailPreview(sub, html, "sending");
+  try {
+    const res = await fetchWithTimeout("https://api.emailjs.com/api/v1.0/email/send", 9000, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: cfg.serviceId,
+        template_id: cfg.templateId,
+        user_id: cfg.publicKey,
+        template_params: {
+          to_email: sub.email,
+          to_name: sub.name,
+          subject: `⚡ Bem-vindo(a) à base, ${sub.name.split(" ")[0]}! — MARVEL HUB`,
+          email_html: html,
+        },
+      }),
+    });
+    if (!res) throw new Error("sem resposta do EmailJS");
+    setEmailStatus("sent");
+    showToast("📧 E-mail de boas-vindas enviado para " + sub.email);
+  } catch (err) {
+    console.warn("Envio de e-mail falhou:", err.message);
+    setEmailStatus("error");
+  }
+}
+
+/* Bloco "quando você recebe e-mail — e por quê", ao lado do
+   formulário: a mesma agenda (SCHEDULE) que vai dentro do e-mail. */
+function renderMailSchedule() {
+  const box = document.getElementById("mail-schedule");
+  if (!box || !MARVEL_EMAIL || !Array.isArray(MARVEL_EMAIL.SCHEDULE)) return;
+  box.innerHTML = `
+    <h3 data-tip="Transparência total: exatamente quando e por que cada e-mail chega">📬 Quando você recebe e-mail — e por quê</h3>
+    <p class="mail-sub">Sem caixa cheia: só o essencial, no dia certo.</p>
+    ${MARVEL_EMAIL.SCHEDULE.map(
+      (s) => `
+      <div class="mail-row" data-tip="${escapeHtml(s.why)}">
+        <span class="mail-ico">${s.icon}</span>
+        <div><b>${escapeHtml(s.title)}</b><span class="mail-when">${escapeHtml(s.when)}</span><p>${escapeHtml(s.why)}</p></div>
+      </div>`
+    ).join("")}`;
+}
+
 function markError(field, message) {
   field.classList.add("error");
   field.querySelector(".msg").textContent = message;
@@ -941,8 +1050,9 @@ function setupForm() {
 
     const interests = [...form.querySelectorAll('input[name="interests"]:checked')].map((c) => c.value);
 
+    const subscriber = { name, email, hero, interests, consent: true, consentAt: new Date().toISOString() };
     const subscribers = getSubscribers();
-    subscribers.push({ name, email, hero, interests, consent: true, consentAt: new Date().toISOString() });
+    subscribers.push(subscriber);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(subscribers));
 
     // textContent: entrada do usuário nunca vira HTML (XSS — SECURITY.md §9)
@@ -950,6 +1060,10 @@ function setupForm() {
     card.classList.add("done");
     updateSubscribersCount();
     form.reset();
+
+    // E-mail de boas-vindas: abre a prévia (e envia de verdade
+    // quando o EmailJS está configurado em js/data.js).
+    setTimeout(() => deliverWelcomeEmail(subscriber), 1200);
 
     setTimeout(() => card.classList.remove("done"), 6000);
   });
@@ -1095,6 +1209,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupEpicQuote();
   setupForm();
   setupUnsubscribe();
+  renderMailSchedule();
   setupNav();
   setupMarquee();
   renderMediaStrip();
