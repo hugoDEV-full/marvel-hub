@@ -239,7 +239,11 @@ test("conteúdo nativo: notícias, curiosidades e HQs completos", () => {
 
 test("aranhas, HQs, curiosidades e notícias têm imagem real (frame de trailer)", () => {
   const d = global.window.MARVEL_DATA;
-  for (const s of d.SPIDER_PEOPLE) assert.ok(s.img && s.img.includes("i.ytimg.com"), `aranha sem imagem: ${s.name}`);
+  // Só Aranhas com frame verificado visualmente têm imagem — os demais
+  // usam o card em gradiente (imagem errada é pior que nenhuma).
+  const aranhasComImg = d.SPIDER_PEOPLE.filter((s) => s.img);
+  assert.ok(aranhasComImg.length >= 3, `poucas aranhas com imagem: ${aranhasComImg.length}`);
+  for (const s of aranhasComImg) assert.ok(s.img.includes("i.ytimg.com"), `imagem de aranha inválida: ${s.name}`);
   for (const c of d.COMICS) assert.ok(c.img && c.img.includes("i.ytimg.com"), `HQ sem imagem: ${c.title}`);
   for (const c of d.CURIOSITIES) assert.ok(c.img && c.img.includes("i.ytimg.com"), `curiosidade sem imagem: ${c.title}`);
   for (const n of d.NEWS_CURATED) assert.ok(n.img && n.img.includes("i.ytimg.com"), `notícia sem imagem: ${n.title}`);
@@ -260,11 +264,11 @@ test("comunidades de fãs têm nome, plataforma, escopo, link e descrição", ()
 test("Thanos em destaque e vilões completos com imagem", () => {
   const d = global.window.MARVEL_DATA;
   assert.ok(d.THANOS.name === "Thanos" && d.THANOS.facts.length >= 5, "Thanos incompleto");
-  assert.ok(d.THANOS.img.includes("i.ytimg.com"), "Thanos sem imagem");
+  assert.ok(/i\.ytimg\.com|cdn\.marvel\.com/.test(d.THANOS.img), "Thanos sem imagem");
   assert.ok(d.VILLAINS.length >= 10, "poucos vilões catalogados");
   for (const v of d.VILLAINS) {
     assert.ok(v.name && v.alias && v.film && v.desc, `vilão incompleto: ${v.name}`);
-    assert.ok(v.img && v.img.includes("i.ytimg.com"), `vilão sem imagem: ${v.name}`);
+    assert.ok(v.img && /i\.ytimg\.com|cdn\.marvel\.com/.test(v.img), `vilão sem imagem: ${v.name}`);
   }
 });
 
@@ -293,7 +297,7 @@ test("Doutor Destino tem spotlight completo", () => {
   assert.ok(d.DOOM.name && d.DOOM.alias && d.DOOM.quote, "Doom incompleto");
   assert.ok(d.DOOM.facts.length >= 5, "poucos fatos do Doom");
   assert.ok(d.DOOM.movies.length >= 3, "filmes do Doom ausentes");
-  assert.ok(d.DOOM.img.includes("i.ytimg.com"), "Doom sem imagem");
+  assert.ok(/i.ytimg.com|cdn.marvel.com/.test(d.DOOM.img), "Doom sem imagem");
 });
 
 test("contraditório dos vilões: defesa, acusação e veredito", () => {
@@ -314,11 +318,11 @@ test("personagens têm arco completo (começo/meio/fim), multiverso e imagem HD"
   for (const c of d.CHARACTERS) {
     assert.ok(c.arc.inicio && c.arc.meio && c.arc.fim, `arco incompleto: ${c.name}`);
     assert.ok(c.multiverse, `sem multiverso: ${c.name}`);
-    assert.ok(/i\.ytimg\.com\/vi\/.+\/(maxresdefault|hqdefault|hq1|hq2|hq3)\.jpg$/.test(c.img), `imagem principal inválida: ${c.name}`);
+    assert.ok(/i\.ytimg\.com\/vi\/.+\/(maxresdefault|hqdefault|hq1|hq2|hq3)\.jpg$/.test(c.img) || c.img.startsWith("https://cdn.marvel.com/content/"), `imagem principal inválida: ${c.name}`);
   }
   // Quase todas as imagens principais são 1280x720; exceções pontuais
-  // usam frame 480x360 quando é o único que mostra o personagem.
-  const emHD = d.CHARACTERS.filter((c) => c.img.includes("maxresdefault")).length;
+  // usam frame 480x360 ou arte oficial quando é o que mostra o personagem.
+  const emHD = d.CHARACTERS.filter((c) => c.img.includes("maxresdefault") || c.img.includes("cdn.marvel.com")).length;
   assert.ok(emHD >= 15, `poucas imagens principais em HD: ${emHD}`);
 });
 
@@ -349,14 +353,29 @@ test("todo personagem tem galeria de carrossel com cenas reais verificadas", () 
     assert.ok(c.gallery.length >= 2, `galeria pequena demais (${c.gallery.length}): ${c.name}`);
     if (c.gallery.length >= 3) com3ouMais++;
     for (const g of c.gallery) {
-      assert.ok(g.startsWith("https://i.ytimg.com/vi/"), `imagem fora do padrão ytimg: ${c.name}`);
-      assert.ok(/\/(maxresdefault|hqdefault|hq1|hq2|hq3)\.jpg$/.test(g), `frame inválido: ${g}`);
+      const deTrailer = g.startsWith("https://i.ytimg.com/vi/") && /\/(maxresdefault|hqdefault|hq1|hq2|hq3)\.jpg$/.test(g);
+      const deArteMarvel = g.startsWith("https://cdn.marvel.com/content/");
+      assert.ok(deTrailer || deArteMarvel, `imagem fora das fontes oficiais: ${c.name}`);
     }
     assert.ok(new Set(c.gallery).size === c.gallery.length, `galeria com imagem duplicada: ${c.name}`);
   }
   // Thanos é a única exceção com 2 (trailers mal o mostram nos frames
   // automáticos) — todos os outros têm 3 ou mais frames verificados.
   assert.ok(com3ouMais >= 17, `poucos personagens com 3+ frames: ${com3ouMais}`);
+});
+
+test("galeria lendária: Doom, Thanos e Aranha preto com imagens oficiais", () => {
+  const g = global.window.MARVEL_DATA.LEGENDARY_GALLERY;
+  assert.ok(Array.isArray(g) && g.length >= 9, "galeria lendária pequena");
+  const tags = g.reduce((acc, x) => ({ ...acc, [x.tag]: (acc[x.tag] || 0) + 1 }), {});
+  for (const t of ["Doom", "Thanos", "Aranha"]) {
+    assert.ok(tags[t] >= 3, `núcleo ${t} com poucas imagens: ${tags[t] || 0}`);
+  }
+  for (const x of g) {
+    assert.ok(x.title && x.sub, `item sem título/fonte: ${x.title}`);
+    const valida = x.img.startsWith("https://i.ytimg.com/vi/") || x.img.startsWith("https://cdn.marvel.com/content/");
+    assert.ok(valida, `imagem fora das fontes oficiais: ${x.title}`);
+  }
 });
 
 test("nenhuma chave privada é exposta no frontend", () => {

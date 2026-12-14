@@ -170,7 +170,7 @@ async function main() {
     assert.ok($$("#news-grid .news-img img").length >= 10, "notícias sem imagem");
     assert.equal($$("#curiosity-grid .curiosity-img img").length, 8, "curiosidades sem imagem");
     assert.equal($$("#comics-strip .comic-img").length, 6, "HQs sem imagem");
-    assert.equal($$("#spider-grid .spider-img").length, 8, "aranhas sem imagem");
+    assert.ok($$("#spider-grid .spider-img").length >= 3, "aranhas sem imagem verificada");
     assert.ok($(".stan-photo"), "foto do Stan Lee ausente");
   });
 
@@ -236,6 +236,16 @@ async function main() {
     assert.ok($$("#character-grid .character-tag.villain").length >= 3, "vilões ausentes na seção");
   });
 
+  test("galeria lendária renderiza Doom, Thanos e Aranha preto", () => {
+    const cards = $$("#legendary-grid .legendary-card");
+    assert.ok(cards.length >= 9, `poucos destaques: ${cards.length}`);
+    assert.ok($$("#legendary-grid .legendary-doom").length >= 3, "Doom ausente na galeria");
+    assert.ok($$("#legendary-grid .legendary-thanos").length >= 3, "Thanos ausente na galeria");
+    assert.ok($$("#legendary-grid .legendary-aranha").length >= 3, "Aranha preto ausente na galeria");
+    assert.equal($$("#legendary-grid .legendary-card img").length, cards.length, "card sem imagem");
+    assert.ok(cards[0].href.startsWith("http"), "card não abre a imagem em tamanho real");
+  });
+
   test("carrossel de personagens: 2+ cenas por card e navegação funciona", () => {
     const carousels = $$("#character-grid .carousel");
     assert.ok(carousels.length >= 15, `poucos carrosséis: ${carousels.length}`);
@@ -272,7 +282,7 @@ async function main() {
       assert.ok($(`#${id} .char-strip`), `tira ausente na seção #${id}`);
     }
     assert.ok($$("#top .strip-card").length >= 4, "hero sem cards de personagem");
-    assert.ok($("#top .strip-card img").src.includes("i.ytimg.com"), "card sem imagem real");
+    assert.ok(/i\.ytimg\.com|cdn\.marvel\.com/.test($("#top .strip-card img").src), "card sem imagem real");
     assert.ok($$(".strip-card .character-tag").length >= strips.length, "cards sem selo de alinhamento");
   });
 

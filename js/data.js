@@ -1608,10 +1608,19 @@ const STAN_LEE = {
 --------------------------------------------------------- */
 const YT = (id, frame = "hqdefault") => `https://i.ytimg.com/vi/${id}/${frame}.jpg`;
 
+/* Artes oficiais do CDN da Marvel (cdn.marvel.com) — verificadas
+   visualmente: mostram o personagem do título. */
+const MARVEL_CDN = "https://cdn.marvel.com/content";
+const DOOM_ART_CARD = `${MARVEL_CDN}/1x/avengers_doomsday_doom_livestream_card.webp`;
+const DOOM_ART_MASK = `${MARVEL_CDN}/2x/057drd_com_mas_dsk_03_0.webp`;
+const DOOM_ART_CLASSIC = `${MARVEL_CDN}/2x/057drd_com_cut_dsk_01_1.webp`;
+const THANOS_ART_GAUNTLET = `${MARVEL_CDN}/2x/019tha_ons_mas_dsk_01_2.webp`;
+const THANOS_ART_CLASSIC = `${MARVEL_CDN}/2x/019tha_ons_cut_dsk_01_1.webp`;
+
 const THANOS = {
   name: "Thanos",
   alias: "O Titã Louco",
-  img: YT("6ZfuNTqbHE8", "maxresdefault"),
+  img: THANOS_ART_GAUNTLET,
   firstAppearance: "Iron Man #55 (HQ, 1973) — no cinema, no pós-créditos de Os Vingadores (2012)",
   goal: "Equilibrar o universo apagando metade de toda a vida com as 6 Joias do Infinito reunidas na Manopla.",
   quote: "\"Eu sou... inevitável.\"",
@@ -1630,7 +1639,7 @@ const VILLAINS = [
   { name: "Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "maxresdefault"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
   { name: "Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "maxresdefault"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
   { name: "Kang, o Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "maxresdefault"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
-  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: YT("18QQWa5MEcs", "maxresdefault"), desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
+  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: DOOM_ART_MASK, desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
   { name: "Mysterio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "maxresdefault"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
   { name: "Doutor Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "maxresdefault"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
   { name: "Venom", alias: "Eddie Brock + simbionte", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "maxresdefault"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
@@ -1664,7 +1673,7 @@ const EPIC_QUOTES = [
 const DOOM = {
   name: "Doutor Destino",
   alias: "Victor Von Doom",
-  img: YT("18QQWa5MEcs", "maxresdefault"),
+  img: DOOM_ART_CARD,
   quote: "\"Doom não faz prisioneiros. Doom faz súditos.\"",
   firstAppearance: "Fantastic Four #5 (HQ, 1962) — no MCU, no meio dos créditos de Quarteto Fantástico: Primeiros Passos (2025)",
   facts: [
@@ -1930,8 +1939,8 @@ const GF1 = (id) => YT(id, "hq1");
 const GF2 = (id) => YT(id, "hq2");
 const GF3 = (id) => YT(id, "hq3");
 const CHARACTER_GALLERIES = {
-  // Aranha nos três filmes solo do MCU
-  "Peter Parker": [GMAX("rk-dF1lIbIg"), GF1("rk-dF1lIbIg"), GMAX("Nt9L1jCKGnE"), GF3("Nt9L1jCKGnE"), GMAX("JfVOs4VSpmA")],
+  // Aranha nos filmes solo do MCU + o traje negro do simbionte (SM3)
+  "Peter Parker": [GMAX("rk-dF1lIbIg"), GMAX("e5wUilOeOmg"), GF1("rk-dF1lIbIg"), GMAX("Nt9L1jCKGnE"), GF3("Nt9L1jCKGnE"), GMAX("JfVOs4VSpmA")],
   // Miles nos dois filmes do Aranhaverso
   "Miles Morales": [GMAX("tg52up16eq0"), GF1("tg52up16eq0"), GF2("tg52up16eq0"), GMAX("cqGjhVJWtEg")],
   // Tony nos filmes solo do Homem de Ferro
@@ -1954,14 +1963,13 @@ const CHARACTER_GALLERIES = {
   "Logan": [GMAX("Div0iP65aZo"), GF1("Div0iP65aZo"), GF2("Div0iP65aZo"), GF2("73_1biulkYk"), GF3("73_1biulkYk")],
   // Deadpool nos três filmes
   "Wade Wilson": [GMAX("ONHBaC-pfsk"), GF3("ONHBaC-pfsk"), GMAX("D86RtevtfrA"), GMAX("73_1biulkYk")],
-  // Eddie/Venom nos dois primeiros filmes
-  "Eddie Brock": [GMAX("u9Mv98Gr5pY"), GF3("u9Mv98Gr5pY"), GMAX("-FmWuCgJmxo"), GF3("-FmWuCgJmxo")],
-  // Thanos: os únicos frames verificados do Titã nos trailers
-  // oficiais (os trailers de Guerra Infinita/Ultimato quase não
-  // o mostram nos frames automáticos — preferimos 2 certos a 4 errados)
-  "Thanos": [GF2("6ZfuNTqbHE8"), GF3("QwievZ1Tx-8")],
-  // Doom nos materiais oficiais de Vingadores: Doomsday
-  "Victor Von Doom": [GMAX("-JrbS8ZpTFQ"), GMAX("7SlptRQ_kPU"), GF3("-JrbS8ZpTFQ"), GF2("5lOOxk1pmJc")],
+  // Eddie/Venom nos filmes solo + o Venom de 2007 (clip licenciado)
+  "Eddie Brock": [GMAX("u9Mv98Gr5pY"), GF3("u9Mv98Gr5pY"), GMAX("-FmWuCgJmxo"), GF3("-FmWuCgJmxo"), GMAX("IPdtCQV4Dz8")],
+  // Thanos: os únicos frames verificados do Titã nos trailers +
+  // as artes oficiais do CDN da Marvel (Manopla e retrato clássico)
+  "Thanos": [THANOS_ART_GAUNTLET, GF2("6ZfuNTqbHE8"), GF3("QwievZ1Tx-8"), THANOS_ART_CLASSIC],
+  // Doom nos materiais oficiais de Vingadores: Doomsday + artes das HQs
+  "Victor Von Doom": [GMAX("-JrbS8ZpTFQ"), DOOM_ART_CARD, GMAX("7SlptRQ_kPU"), GF3("-JrbS8ZpTFQ"), GF2("5lOOxk1pmJc"), DOOM_ART_MASK, DOOM_ART_CLASSIC],
   // Xavier de 2000 ao retorno em Doomsday (Stewart e McAvoy)
   "Charles Xavier": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GF1("pK2zYHWDZKo"), GMAX("3k9vXZ1A2O0")],
   // Magneto em X-Men: O Confronto Final (clip) e em Doomsday
@@ -2074,16 +2082,13 @@ const COMMUNITIES = [
    trailers oficiais — mesma fonte dos pôsteres da linha do tempo.
 --------------------------------------------------------- */
 
-/* Aranhas do multiverso: cenas dos dois filmes do Aranhaverso (alta resolução) */
+/* Aranhas do multiverso: somente frames verificados visualmente.
+   Quem não tem frame próprio confirmado fica sem imagem (o card
+   usa o gradiente original) — imagem errada é pior que nenhuma. */
 const SPIDER_IMGS = {
-  "Peter Parker": YT("tg52up16eq0", "maxresdefault"),
-  "Miles Morales": YT("cqGjhVJWtEg", "maxresdefault"),
-  "Gwen Stacy": YT("cqGjhVJWtEg", "hq1"),
-  "Peter B. Parker": YT("tg52up16eq0", "hq1"),
-  "Miguel O'Hara": YT("cqGjhVJWtEg", "hq2"),
-  "Spider-Man Noir": YT("tg52up16eq0", "hq2"),
-  "Peni Parker": YT("tg52up16eq0", "hq3"),
-  "Hobie Brown": YT("cqGjhVJWtEg", "hq3"),
+  "Peter Parker": YT("e5wUilOeOmg", "maxresdefault"), // Tobey: traje clássico + traje negro
+  "Miles Morales": YT("4WKHNNtVbUM", "maxresdefault"), // Miles em queda (Através do Aranhaverso)
+  "Gwen Stacy": YT("-SFVUaj-m8c", "hq3"), // Gwen no trailer de Beyond the Spider-Verse
 };
 SPIDER_PEOPLE.forEach((s) => {
   if (SPIDER_IMGS[s.name]) s.img = SPIDER_IMGS[s.name];
@@ -2152,7 +2157,7 @@ const CHAR_STRIPS = [
     section: "noticias",
     title: "Os Homens-Aranha em destaque",
     tip: "As versões do Aranha espalhadas pelo multiverso — cada uma com universo, poderes e estilo próprios",
-    names: ["Peter Parker", "Miles Morales", "Gwen Stacy", "Miguel O'Hara", "Hobie Brown"],
+    names: ["Peter Parker", "Miles Morales", "Gwen Stacy"],
   },
   {
     section: "timeline",
@@ -2180,5 +2185,20 @@ const CHAR_STRIPS = [
   },
 ];
 
-window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS };
+/* ---------- GALERIA LENDÁRIA — parede de destaques ----------
+   Imagens oficiais verificadas visualmente de Doom, Thanos e do
+   Homem-Aranha de traje negro, espalhadas numa seção própria. */
+const LEGENDARY_GALLERY = [
+  { img: DOOM_ART_CARD, title: "Doutor Destino", sub: "Arte oficial de Vingadores: Doomsday — Marvel Studios", tag: "Doom" },
+  { img: GMAX("-JrbS8ZpTFQ"), title: "A máscara de ferro", sub: "Special Look oficial de Doomsday (2026)", tag: "Doom" },
+  { img: DOOM_ART_MASK, title: "O rosto do tirano", sub: "Arte oficial das HQs — Marvel Masterworks", tag: "Doom" },
+  { img: THANOS_ART_GAUNTLET, title: "Thanos e a Manopla", sub: "Arte oficial das HQs — Marvel", tag: "Thanos" },
+  { img: GF2("6ZfuNTqbHE8"), title: "O Titã na Terra", sub: "Trailer oficial de Guerra Infinita (2018)", tag: "Thanos" },
+  { img: GF3("QwievZ1Tx-8"), title: "Thanos domina o Capitão", sub: "Trailer 2 de Guerra Infinita", tag: "Thanos" },
+  { img: GMAX("e5wUilOeOmg"), title: "O traje negro", sub: "Homem-Aranha 3 (2007) — o simbionte chega", tag: "Aranha" },
+  { img: GMAX("JfVOs4VSpmA"), title: "Traje preto e dourado", sub: "Sem Volta para Casa (2021)", tag: "Aranha" },
+  { img: GMAX("4WKHNNtVbUM"), title: "Miles em queda livre", sub: "Através do Aranhaverso (2023)", tag: "Aranha" },
+];
+
+window.MARVEL_DATA = { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY };
 })();

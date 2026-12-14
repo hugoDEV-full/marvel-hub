@@ -11,7 +11,7 @@
 (function () {
 "use strict";
 
-const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS } = window.MARVEL_DATA;
+const { API_CONFIG, UNIVERSES, MOVIES, SERIES, FEATURED, NEWS_CURATED, CURIOSITIES, COMICS, SPIDER_PEOPLE, STAN_LEE, POST_CREDITS, POST_CREDITS_NOTE, COMMUNITIES, THANOS, VILLAINS, EPIC_QUOTES, DOOM, VILLAIN_CASES, CHARACTERS, CHAR_STRIPS, LEGENDARY_GALLERY } = window.MARVEL_DATA;
 const { escapeHtml, validateEmail, validateName, stripHtml, truncate, safeUrl, NAME_MAX_LENGTH, EMAIL_MAX_LENGTH } = window.MARVEL_LIB;
 
 /* ============================================================
@@ -482,7 +482,7 @@ function renderCharacters() {
             ? `
         <button type="button" class="carousel-btn prev" data-tip="Imagem anterior de ${escapeHtml(c.name)}" aria-label="Imagem anterior">‹</button>
         <button type="button" class="carousel-btn next" data-tip="Próxima imagem de ${escapeHtml(c.name)}" aria-label="Próxima imagem">›</button>
-        <div class="carousel-dots" data-tip="${c.gallery.length} cenas reais dos trailers oficiais de ${escapeHtml(c.name)}">
+        <div class="carousel-dots" data-tip="${c.gallery.length} imagens oficiais de ${escapeHtml(c.name)} — cenas e artes verificadas uma a uma">
           ${c.gallery
             .map((_, gi) => `<span class="dot${gi === 0 ? " active" : ""}"></span>`)
             .join("")}
@@ -592,6 +592,26 @@ function renderCharStrips() {
       <div class="strip-track" data-tip="Galeria de personagens — role na horizontal">${cards}</div>`;
     container.appendChild(wrap);
   });
+}
+
+/* ============================================================
+   2k. GALERIA LENDÁRIA — Doom, Thanos e Aranha de traje negro
+   ============================================================ */
+function renderLegendary() {
+  const grid = document.getElementById("legendary-grid");
+  if (!grid || !Array.isArray(LEGENDARY_GALLERY)) return;
+  grid.innerHTML = LEGENDARY_GALLERY.map(
+    (g, i) => `
+    <a class="legendary-card legendary-${escapeHtml(g.tag.toLowerCase())} reveal" href="${escapeHtml(g.img)}" target="_blank" rel="noopener noreferrer"
+       data-tip="${escapeHtml(g.title)} — ${escapeHtml(g.sub)}. Clique para abrir a imagem em tamanho real" style="transition-delay:${Math.min(i * 60, 400)}ms">
+      <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)} — ${escapeHtml(g.sub)}" loading="lazy" />
+      <div class="legendary-info">
+        <b>${escapeHtml(g.title)}</b>
+        <span>${escapeHtml(g.sub)}</span>
+      </div>
+      <span class="legendary-tag" data-tip="Núcleo temático desta parede">${escapeHtml(g.tag)}</span>
+    </a>`
+  ).join("");
 }
 
 /* Atalho da seção Aranhaverso: filtra o mapa de filmes */
@@ -1068,6 +1088,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderVillainCases();
   renderCharacters();
   renderCharStrips();
+  renderLegendary();
   renderCommunities();
   renderCameos();
   animateCounters();
