@@ -468,8 +468,28 @@ function renderCharacters() {
   grid.innerHTML = CHARACTERS.map(
     (c, i) => `
     <article class="character-card reveal" data-tip="A jornada completa de ${escapeHtml(c.name)} — passe o mouse e leia" style="transition-delay:${Math.min(i * 60, 400)}ms">
-      <div class="character-img" data-tip="Cena real em alta resolução do trailer oficial">
-        <img src="${escapeHtml(c.img)}" alt="Cena de ${escapeHtml(c.name)} no trailer oficial" loading="lazy" />
+      <div class="character-img carousel" data-index="0" data-count="${c.gallery.length}">
+        <div class="carousel-track">
+          ${c.gallery
+            .map(
+              (g, gi) =>
+                `<img src="${escapeHtml(g)}" alt="Cena ${gi + 1} de ${c.gallery.length} de ${escapeHtml(c.name)} no trailer oficial" loading="lazy" />`
+            )
+            .join("")}
+        </div>
+        ${
+          c.gallery.length > 1
+            ? `
+        <button type="button" class="carousel-btn prev" data-tip="Imagem anterior de ${escapeHtml(c.name)}" aria-label="Imagem anterior">‹</button>
+        <button type="button" class="carousel-btn next" data-tip="Próxima imagem de ${escapeHtml(c.name)}" aria-label="Próxima imagem">›</button>
+        <div class="carousel-dots" data-tip="${c.gallery.length} cenas reais dos trailers oficiais de ${escapeHtml(c.name)}">
+          ${c.gallery
+            .map((_, gi) => `<span class="dot${gi === 0 ? " active" : ""}"></span>`)
+            .join("")}
+        </div>
+        <span class="carousel-counter" data-tip="Foto atual / total de cenas da galeria">1/${c.gallery.length}</span>`
+            : ""
+        }
         <span class="character-tag ${c.tag === "Vilão" ? "villain" : c.tag === "Anti-herói" ? "anti" : c.tag === "Vilão redimido" ? "redeemed" : ""}" data-tip="Alinhamento do personagem">${escapeHtml(c.tag)}</span>
       </div>
       <div class="character-body">
@@ -486,6 +506,38 @@ function renderCharacters() {
       </div>
     </article>`
   ).join("");
+
+  // Navegação dos carrosséis: um único listener no grid (delegação)
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".carousel-btn");
+    if (!btn) return;
+    const box = btn.closest(".carousel");
+    const track = box.querySelector(".carousel-track");
+    const total = parseInt(box.dataset.count, 10) || 1;
+    let idx = parseInt(box.dataset.index, 10) || 0;
+    idx = btn.classList.contains("next") ? (idx + 1) % total : (idx - 1 + total) % total;
+    box.dataset.index = String(idx);
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    box.querySelectorAll(".carousel-dots .dot").forEach((d, di) => {
+      d.classList.toggle("active", di === idx);
+    });
+    const counter = box.querySelector(".carousel-counter");
+    if (counter) counter.textContent = `${idx + 1}/${total}`;
+  });
+
+  // Arrastar (toque/mouse) para trocar de imagem
+  grid.querySelectorAll(".carousel").forEach((box) => {
+    let startX = null;
+    box.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    box.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      const btn = box.querySelector(dx < 0 ? ".carousel-btn.next" : ".carousel-btn.prev");
+      if (btn) btn.click();
+    });
+  });
 }
 
 /* ============================================================

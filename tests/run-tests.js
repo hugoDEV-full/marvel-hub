@@ -338,6 +338,18 @@ test("tiras de personagens espalhadas: seções válidas e nomes resolvíveis", 
   }
 });
 
+test("todo personagem tem galeria de carrossel com 3+ cenas reais", () => {
+  for (const c of global.window.MARVEL_DATA.CHARACTERS) {
+    assert.ok(Array.isArray(c.gallery), `sem galeria: ${c.name}`);
+    assert.ok(c.gallery.length >= 3, `galeria pequena demais (${c.gallery.length}): ${c.name}`);
+    for (const g of c.gallery) {
+      assert.ok(g.startsWith("https://i.ytimg.com/vi/"), `imagem fora do padrão ytimg: ${c.name}`);
+      assert.ok(/\/(maxresdefault|hqdefault|hq1|hq2|hq3)\.jpg$/.test(g), `frame inválido: ${g}`);
+    }
+    assert.ok(new Set(c.gallery).size === c.gallery.length, `galeria com imagem duplicada: ${c.name}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

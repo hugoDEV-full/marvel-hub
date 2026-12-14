@@ -236,6 +236,29 @@ async function main() {
     assert.ok($$("#character-grid .character-tag.villain").length >= 3, "vilões ausentes na seção");
   });
 
+  test("carrossel de personagens: 3+ cenas por card e navegação funciona", () => {
+    const carousels = $$("#character-grid .carousel");
+    assert.ok(carousels.length >= 15, `poucos carrosséis: ${carousels.length}`);
+    for (const box of carousels) {
+      const slides = box.querySelectorAll(".carousel-track img").length;
+      assert.ok(slides >= 3, `carrossel com poucas cenas: ${slides}`);
+      assert.equal(slides, box.querySelectorAll(".carousel-dots .dot").length, "pontinhos != cenas");
+    }
+    const first = carousels[0];
+    const track = first.querySelector(".carousel-track");
+    first.querySelector(".carousel-btn.next").click();
+    assert.equal(first.dataset.index, "1", "botão próximo não avançou");
+    assert.ok(track.style.transform.includes("-100%"), "trilho não deslizou");
+    assert.equal(first.querySelector(".carousel-counter").textContent, `2/${first.dataset.count}`, "contador não atualizou");
+    first.querySelector(".carousel-btn.prev").click();
+    assert.equal(first.dataset.index, "0", "botão anterior não voltou");
+    // wrap-around: anterior na primeira imagem vai para a última
+    first.querySelector(".carousel-btn.prev").click();
+    assert.equal(first.dataset.index, String(parseInt(first.dataset.count, 10) - 1), "wrap-around falhou");
+    first.querySelector(".carousel-btn.next").click();
+    assert.equal(first.dataset.index, "0", "wrap-around de volta ao início falhou");
+  });
+
   test("momentos do modal mostram frame real do trailer", () => {
     window.eval("openModal('endgame', 'moments')");
     assert.ok($$("#modal-overlay .moment-img").length >= 4, "momentos sem imagem do trailer");

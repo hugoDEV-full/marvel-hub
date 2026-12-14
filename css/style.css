@@ -1956,6 +1956,76 @@ footer.site {
 }
 .character-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
 .character-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Carrossel das galerias de personagens */
+.character-img.carousel { touch-action: pan-y; cursor: grab; user-select: none; }
+.character-img.carousel:active { cursor: grabbing; }
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-track img { flex: 0 0 100%; min-width: 100%; pointer-events: none; }
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s;
+  z-index: 3;
+}
+.character-img:hover .carousel-btn,
+.character-img:focus-within .carousel-btn { opacity: 1; }
+.carousel-btn:hover { background: var(--red); }
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+@media (max-width: 768px) {
+  .carousel-btn { opacity: 0.9; width: 32px; height: 32px; font-size: 1.1rem; }
+}
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+.carousel-dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.2s, transform 0.2s;
+}
+.carousel-dots .dot.active { background: var(--red); transform: scale(1.3); }
+.carousel-counter {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 3;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
 .character-tag {
   position: absolute;
   top: 12px;

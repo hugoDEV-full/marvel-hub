@@ -1916,6 +1916,41 @@ const CHARACTERS = [
   },
 ];
 
+/* ---------- GALERIAS DOS PERSONAGENS (carrossel) ----------
+   Frames reais dos trailers oficiais de cada filme em que o
+   personagem aparece. maxresdefault (1280x720) verificado um a um;
+   onde o YouTube não gera o frame HD (trailers antigos), usa-se
+   hqdefault (480x360), que existe para todo vídeo. hq1/hq2/hq3 são
+   frames automáticos do próprio vídeo e sempre existem. */
+const GMAX = YTMAX;
+const GHQ = (id) => YT(id, "hqdefault");
+const GF1 = (id) => YT(id, "hq1");
+const GF2 = (id) => YT(id, "hq2");
+const CHARACTER_GALLERIES = {
+  "Peter Parker": [GMAX("dKrVegVI0Us"), GMAX("rk-dF1lIbIg"), GMAX("Nt9L1jCKGnE"), GMAX("JfVOs4VSpmA"), GMAX("6ZfuNTqbHE8")],
+  "Miles Morales": [GMAX("tg52up16eq0"), GMAX("cqGjhVJWtEg"), GF1("tg52up16eq0"), GF2("cqGjhVJWtEg")],
+  "Tony Stark": [GMAX("8ugaeA-nMTc"), GHQ("YLorLVa95Xo"), GMAX("dKrVegVI0Us"), GMAX("TcMBFSGVi1c")],
+  "Steve Rogers": [GHQ("JerVrbLldXw"), GMAX("7SlILk2WMTI"), GMAX("dKrVegVI0Us"), GMAX("TcMBFSGVi1c")],
+  "Thor": [GHQ("JOddp-nlNvQ"), GMAX("ue80QwXMRHg"), GMAX("Go8nTmfrQd8"), GMAX("6ZfuNTqbHE8")],
+  "Natasha Romanoff": [GMAX("eOrNdBpGMv8"), GMAX("tmeOjFno6Do"), GMAX("dKrVegVI0Us"), GMAX("ybji16u608U")],
+  "Wanda Maximoff": [GMAX("tmeOjFno6Do"), GMAX("dKrVegVI0Us"), GMAX("sj9J2ecsSpo"), GMAX("aWzlQ2N6qqg")],
+  "Loki": [GHQ("JOddp-nlNvQ"), GMAX("eOrNdBpGMv8"), GMAX("ue80QwXMRHg"), GMAX("nW948Va-l10")],
+  "T'Challa": [GMAX("dKrVegVI0Us"), GMAX("xjDjIWPwcPU"), GMAX("6ZfuNTqbHE8"), GMAX("_Z3QKkl1WyM")],
+  "Stephen Strange": [GMAX("HSzx-zryEgM"), GMAX("6ZfuNTqbHE8"), GMAX("JfVOs4VSpmA"), GMAX("aWzlQ2N6qqg")],
+  "Logan": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GMAX("Div0iP65aZo"), GMAX("73_1biulkYk")],
+  "Wade Wilson": [GMAX("ONHBaC-pfsk"), GMAX("D86RtevtfrA"), GMAX("73_1biulkYk")],
+  "Eddie Brock": [GMAX("u9Mv98Gr5pY"), GMAX("-FmWuCgJmxo"), GF1("u9Mv98Gr5pY")],
+  "Thanos": [GMAX("d96cjJhvlMA"), GMAX("6ZfuNTqbHE8"), GMAX("TcMBFSGVi1c")],
+  "Victor Von Doom": [GMAX("18QQWa5MEcs"), GF1("18QQWa5MEcs"), GF2("18QQWa5MEcs")],
+  "Charles Xavier": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GMAX("aWzlQ2N6qqg")],
+  "Erik Lehnsherr": [GMAX("VNxwlx6etXI"), GMAX("pK2zYHWDZKo"), GF1("pK2zYHWDZKo")],
+  "Peter Quill": [GMAX("d96cjJhvlMA"), GMAX("dW1BIid8Osg"), GMAX("u3V5KDHRQvk"), GMAX("6ZfuNTqbHE8")],
+};
+CHARACTERS.forEach((c) => {
+  const g = CHARACTER_GALLERIES[c.name];
+  c.gallery = g && g.length ? g : [c.img];
+});
+
 /* ---------- COMUNIDADES DE FÃS (mundo e Brasil) ----------
    Grupos e portais reais, com link oficial. scope: "MUNDO" ou "BR".
 --------------------------------------------------------- */
