@@ -1071,11 +1071,17 @@ body {
 
 .signup-wrap {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  /* minmax(0, …): sem isto, o conteúdo da coluna esquerda
+     (título longo + agenda) força a coluna a ~930px e esmaga
+     o cartão do formulário — fr sozinho respeita min-content. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 60px;
   align-items: center;
   position: relative;
 }
+.signup-wrap > * { min-width: 0; }
+/* A tira de personagens injetada nesta seção ocupa as duas colunas */
+.signup-wrap .char-strip { grid-column: 1 / -1; }
 
 .benefits { list-style: none; margin-top: 30px; display: grid; gap: 16px; }
 .benefits li {
@@ -1701,7 +1707,7 @@ footer.site {
   .hero-visual { order: -1; }
   .spider-emblem { width: min(240px, 55vw); }
   .hanging-spider { display: none; }
-  .cameo-hero, .signup-wrap { grid-template-columns: 1fr; }
+  .cameo-hero, .signup-wrap { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- GAVETA MOBILE (menu até 1080px) ---------- */
