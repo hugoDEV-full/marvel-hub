@@ -22,6 +22,10 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* A gaveta do menu mobile fica fora da tela via transform e, sem
+   isto, alarga a página no celular (VW 482 numa tela de 390). */
+html { overflow-x: clip; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -396,13 +400,16 @@ body {
   z-index: 2;
   margin-top: 70px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 1px;
   background: var(--glass-border);
   border: 1px solid var(--glass-border);
   border-radius: 14px;
   overflow: hidden;
   animation: fadeIn 1s 0.9s backwards;
+}
+@media (max-width: 980px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
 }
 .stat {
   background: rgba(13, 13, 26, 0.85);
@@ -459,11 +466,8 @@ body {
 .api-badge.live .dot { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; animation: pulse 1.6s infinite; }
 .api-badge.live { color: #2ecc71; border-color: rgba(46, 204, 113, 0.4); }
 
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) — aqui só o respiro */
+.news-grid { margin-top: 0; }
 
 .news-card {
   position: relative;
@@ -812,12 +816,8 @@ body {
     radial-gradient(ellipse 50% 40% at 85% 10%, rgba(31, 78, 156, 0.18), transparent),
     var(--bg);
 }
-.spider-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-  margin-top: 40px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.spider-grid { margin-top: 40px; }
 .spider-card {
   background: var(--bg-3);
   border: 1px solid var(--glass-border);
@@ -876,12 +876,8 @@ body {
 .spider-cta a:hover { text-decoration: underline; }
 
 /* ---------- CURIOSIDADES ---------- */
-.curiosity-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-  margin-top: 40px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.curiosity-grid { margin-top: 40px; }
 .curiosity-card {
   background: var(--bg-3);
   border: 1px solid var(--glass-border);
@@ -1033,11 +1029,8 @@ body {
 .cameo-bio .years { font-family: var(--font-comic); color: var(--red); letter-spacing: 3px; margin-bottom: 16px; }
 .cameo-bio p { color: var(--text-dim); }
 
-.cameo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 18px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col via JS) */
+.cameo-grid { margin-top: 0; }
 .cameo-card {
   background: var(--bg-3);
   border: 1px solid var(--glass-border);
@@ -1573,12 +1566,8 @@ footer.site {
 .stat[data-tip]::before { bottom: auto; top: calc(100% - 2px); border-top-color: transparent; border-bottom-color: rgba(230, 36, 41, 0.45); }
 
 /* ---------- O QUE O SITE FAZ ---------- */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-  margin-top: 40px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.features-grid { margin-top: 40px; }
 .feature-card {
   display: flex;
   flex-direction: column;
@@ -1734,11 +1723,12 @@ footer.site {
     padding: 84px 20px 30px;
     overflow-y: auto;
     transform: translateX(105%);
-    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0.35s;
     box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
     z-index: 110;
   }
-  .nav-links.open { transform: none; }
+  .nav-links.open { transform: none; visibility: visible; }
   .nav-links a { font-size: 1rem; padding: 13px 16px; }
   .nav-links .nav-cta { text-align: center; margin-top: 14px; }
   /* Na gaveta o grupo "Mais" aparece expandido, sem botão */
@@ -1806,12 +1796,8 @@ footer.site {
 }
 
 /* ---------- Comunidades de fãs ---------- */
-.community-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 22px;
-  margin-top: 40px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.community-grid { margin-top: 40px; }
 .community-card {
   display: flex;
   flex-direction: column;
@@ -1887,12 +1873,8 @@ footer.site {
   .thanos-img { min-height: 220px; }
 }
 
-.villain-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 22px;
-  margin-top: 26px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col via JS) */
+.villain-grid { margin-top: 26px; }
 .villain-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-border);
@@ -1993,12 +1975,8 @@ footer.site {
 
 /* ---------- O contraditório (lado dos vilões) ---------- */
 .cases-title { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 1px; }
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 22px;
-  margin-top: 30px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.cases-grid { margin-top: 30px; }
 .case-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-border);
@@ -2044,12 +2022,8 @@ footer.site {
 .logo.tip-bottom[data-tip]::before { left: 18px; transform: none; }
 
 /* ---------- Personagens (arco completo) ---------- */
-.character-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 24px;
-  margin-top: 40px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.character-grid { margin-top: 40px; }
 .character-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-border);
@@ -2248,12 +2222,8 @@ footer.site {
    GALERIA LENDÁRIA — Doom, Thanos e Aranha de traje negro
    ============================================================ */
 .section-legendary { background: var(--bg-2); }
-.legendary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 36px;
-}
+/* Grade de cards: colunas Bootstrap (.row/.col no HTML) */
+.legendary-grid { margin-top: 36px; }
 .legendary-card {
   position: relative;
   border-radius: 16px;
@@ -2306,8 +2276,7 @@ footer.site {
 .legendary-thanos .legendary-tag { background: rgba(156, 89, 209, 0.88); border: none; }
 .legendary-aranha .legendary-tag { background: rgba(230, 36, 41, 0.9); border: none; }
 
-@media (max-width: 900px) { .legendary-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .legendary-grid { grid-template-columns: 1fr; } }
+/* A galeria lendária usa as colunas do Bootstrap (col-sm-6/col-lg-4) — sem media queries próprias. */
 
 /* ---------- Frequência de e-mails (quando e por quê) ---------- */
 .mail-schedule { margin-top: 36px; }

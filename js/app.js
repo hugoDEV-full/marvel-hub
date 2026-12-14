@@ -165,7 +165,8 @@ function renderNews(items) {
   grid.innerHTML = items
     .map(
       (n, i) => `
-      <article class="news-card reveal" style="transition-delay:${i * 70}ms">
+      <div class="col-12 col-md-6 col-xl-4 d-flex">
+      <article class="news-card reveal w-100" style="transition-delay:${i * 70}ms">
         ${n.img ? `<div class="news-img" data-tip="Cena real do trailer oficial relacionado a esta notícia"><img src="${escapeHtml(n.img)}" alt="Cena relacionada a: ${escapeHtml(n.title)}" loading="lazy" /></div>` : ""}
         <span class="tag">${escapeHtml(n.tag)}</span>
         <h3>${escapeHtml(n.title)}</h3>
@@ -174,7 +175,8 @@ function renderNews(items) {
           <span>${escapeHtml(n.source)} · ${escapeHtml(n.date)}</span>
           ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="news-link">Ler na fonte ↗</a>` : ""}
         </footer>
-      </article>`
+      </article>
+      </div>`
     )
     .join("");
   observeReveals();
@@ -308,12 +310,14 @@ function renderCuriosities() {
   if (!grid) return;
   grid.innerHTML = CURIOSITIES.map(
     (c, i) => `
-    <article class="curiosity-card reveal" data-tip="Fato verídico da história da Marvel — com cena real do trailer do filme relacionado" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-md-6 col-xl-4 d-flex">
+    <article class="curiosity-card reveal w-100" data-tip="Fato verídico da história da Marvel — com cena real do trailer do filme relacionado" style="transition-delay:${Math.min(i * 60, 400)}ms">
       ${c.img ? `<div class="curiosity-img"><img src="${escapeHtml(c.img)}" alt="Cena relacionada a: ${escapeHtml(c.title)}" loading="lazy" /></div>` : ""}
       <span class="curiosity-ico">${escapeHtml(c.icon)}</span>
       <h3>${escapeHtml(c.title)}</h3>
       <p>${escapeHtml(c.text)}</p>
-    </article>`
+    </article>
+    </div>`
   ).join("");
 }
 
@@ -344,7 +348,8 @@ function renderSpiderVerse() {
   if (!grid) return;
   grid.innerHTML = SPIDER_PEOPLE.map(
     (s, i) => `
-    <article class="spider-card reveal" data-tip="Um dos Aranhas do multiverso — cada universo tem o seu" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-md-6 col-xl-4 d-flex">
+    <article class="spider-card reveal w-100" data-tip="Um dos Aranhas do multiverso — cada universo tem o seu" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="spider-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
         ${s.img ? `<img class="spider-img" src="${escapeHtml(s.img)}" alt="Cena do Aranhaverso relacionada a ${escapeHtml(s.name)}" loading="lazy" data-tip="Cena real do trailer oficial do Aranhaverso" />` : ""}
         <span class="spider-symbol">${escapeHtml(s.symbol)}</span>
@@ -354,7 +359,8 @@ function renderSpiderVerse() {
         <span class="spider-alias">${escapeHtml(s.alias)}</span>
         <p>${escapeHtml(s.desc)}</p>
       </div>
-    </article>`
+    </article>
+    </div>`
   ).join("");
 }
 
@@ -366,7 +372,8 @@ function renderCommunities() {
   if (!grid) return;
   grid.innerHTML = COMMUNITIES.map(
     (c, i) => `
-    <a class="community-card reveal" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" data-tip="Abrir a página oficial de ${escapeHtml(c.name)} em nova aba" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-md-6 col-xl-4 d-flex">
+    <a class="community-card reveal w-100" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" data-tip="Abrir a página oficial de ${escapeHtml(c.name)} em nova aba" style="transition-delay:${Math.min(i * 60, 400)}ms">
       ${c.img ? `<div class="community-img"><img src="${escapeHtml(c.img)}" alt="Imagem da comunidade ${escapeHtml(c.name)}" loading="lazy" /></div>` : ""}
       <div class="community-body">
         <div class="community-top">
@@ -377,7 +384,8 @@ function renderCommunities() {
         <p>${escapeHtml(c.desc)}</p>
         <span class="community-cta">Visitar comunidade ↗</span>
       </div>
-    </a>`
+    </a>
+    </div>`
   ).join("");
 }
 
@@ -423,7 +431,8 @@ function renderVillains() {
   if (!grid) return;
   grid.innerHTML = VILLAINS.map(
     (v, i) => `
-    <article class="villain-card reveal" data-tip="Vilão do multiverso — ${escapeHtml(v.film)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-md-6 col-xl-4 d-flex">
+    <article class="villain-card reveal w-100" data-tip="Vilão do multiverso — ${escapeHtml(v.film)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="villain-img" data-tip="Cena real do trailer oficial do filme">
         <img src="${escapeHtml(v.img)}" alt="Cena de ${escapeHtml(v.name)} no trailer oficial" loading="lazy" />
       </div>
@@ -433,7 +442,8 @@ function renderVillains() {
         <span class="villain-film" data-tip="Filme(s) onde o vilão aparece">🎬 ${escapeHtml(v.film)}</span>
         <p>${escapeHtml(v.desc)}</p>
       </div>
-    </article>`
+    </article>
+    </div>`
   ).join("");
 }
 
@@ -445,7 +455,8 @@ function renderVillainCases() {
   if (!grid) return;
   grid.innerHTML = VILLAIN_CASES.map(
     (c, i) => `
-    <article class="case-card reveal" data-tip="Os dois lados da história de ${escapeHtml(c.name)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-lg-6 d-flex">
+    <article class="case-card reveal w-100" data-tip="Os dois lados da história de ${escapeHtml(c.name)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <h3>${escapeHtml(c.name)}</h3>
       <div class="case-side" data-tip="A tese do vilão — por que ele acredita estar certo">
         <span class="case-label defense">⚖ A defesa</span>
@@ -456,7 +467,8 @@ function renderVillainCases() {
         <p>${escapeHtml(c.truth)}</p>
       </div>
       <p class="case-verdict" data-tip="O veredito do Marvel Hub">${escapeHtml(c.verdict)}</p>
-    </article>`
+    </article>
+    </div>`
   ).join("");
 }
 
@@ -468,7 +480,8 @@ function renderCharacters() {
   if (!grid) return;
   grid.innerHTML = CHARACTERS.map(
     (c, i) => `
-    <article class="character-card reveal" data-tip="A jornada completa de ${escapeHtml(c.name)} — passe o mouse e leia" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <div class="col-12 col-md-6 col-xl-4 d-flex">
+    <article class="character-card reveal w-100" data-tip="A jornada completa de ${escapeHtml(c.name)} — passe o mouse e leia" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="character-img carousel" data-index="0" data-count="${c.gallery.length}">
         <div class="carousel-track">
           ${c.gallery
@@ -505,7 +518,8 @@ function renderCharacters() {
           <b>🌐 Multiverso</b><p>${escapeHtml(c.multiverse)}</p>
         </div>
       </div>
-    </article>`
+    </article>
+    </div>`
   ).join("");
 
   // Navegação dos carrosséis: um único listener no grid (delegação)
@@ -603,7 +617,8 @@ function renderLegendary() {
   if (!grid || !Array.isArray(LEGENDARY_GALLERY)) return;
   grid.innerHTML = LEGENDARY_GALLERY.map(
     (g, i) => `
-    <a class="legendary-card legendary-${escapeHtml(g.tag.toLowerCase())} reveal" href="${escapeHtml(g.img)}" target="_blank" rel="noopener noreferrer"
+    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+    <a class="legendary-card legendary-${escapeHtml(g.tag.toLowerCase())} reveal w-100" href="${escapeHtml(g.img)}" target="_blank" rel="noopener noreferrer"
        data-tip="${escapeHtml(g.title)} — ${escapeHtml(g.sub)}. Clique para abrir a imagem em tamanho real" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)} — ${escapeHtml(g.sub)}" loading="lazy" />
       <div class="legendary-info">
@@ -611,7 +626,8 @@ function renderLegendary() {
         <span>${escapeHtml(g.sub)}</span>
       </div>
       <span class="legendary-tag" data-tip="Núcleo temático desta parede">${escapeHtml(g.tag)}</span>
-    </a>`
+    </a>
+    </div>`
   ).join("");
 }
 
@@ -781,15 +797,19 @@ function renderCameos() {
   grid.innerHTML = MOVIES.map((m) => {
     if (m.cameo) {
       return `
-        <div class="cameo-card reveal" data-tip="Aparição confirmada do Stan Lee — minuto aproximado ao lado do título">
+        <div class="col-12 col-md-6 col-xl-4 d-flex">
+        <div class="cameo-card reveal w-100" data-tip="Aparição confirmada do Stan Lee — minuto aproximado ao lado do título">
           <header><h4>${escapeHtml(m.title)}</h4><span class="time">~${escapeHtml(toHMS(m.cameo.time))}</span></header>
           <p>${escapeHtml(m.cameo.desc)}</p>
+        </div>
         </div>`;
     }
     return `
-      <div class="cameo-card tribute reveal" data-tip="Filme sem cameo — leia a homenagem ou o motivo">
+      <div class="col-12 col-md-6 col-xl-4 d-flex">
+      <div class="cameo-card tribute reveal w-100" data-tip="Filme sem cameo — leia a homenagem ou o motivo">
         <header><h4>${escapeHtml(m.title)}</h4><span class="time">${m.year}</span></header>
         <p>${escapeHtml(m.cameoNote)}</p>
+      </div>
       </div>`;
   }).join("");
 }

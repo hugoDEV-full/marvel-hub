@@ -17,7 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=26" />
+  <!-- Bootstrap 5 (vendido localmente — grade e responsividade) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css?v=27" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23e62429'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial Black'>M</text></svg>" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -169,31 +171,39 @@
         O Marvel Hub é o seu QG do multiverso: quatro ferramentas em um só portal,
         feitas para você explorar, maratonar e ficar por dentro de tudo.
       </p>
-      <div class="features-grid">
-        <a href="#noticias" class="feature-card reveal" data-tip="Ir para a seção de notícias do multiverso" style="transition-delay:0ms">
+      <div class="features-grid row g-4" id="features-grid">
+        <div class="col-12 col-md-6 col-xl-3 d-flex">
+        <a href="#noticias" class="feature-card reveal w-100" data-tip="Ir para a seção de notícias do multiverso" style="transition-delay:0ms">
           <span class="feature-ico">📡</span>
           <h3>Notícias de verdade</h3>
           <p>Manchetes reais buscadas ao vivo na internet sobre Marvel, Homem-Aranha e Vingadores — com link direto para a fonte original de cada matéria.</p>
           <span class="feature-go">Ver notícias ↓</span>
         </a>
-        <a href="#timeline" class="feature-card reveal" data-tip="Ir para o mapa cronológico de filmes" style="transition-delay:80ms">
+        </div>
+        <div class="col-12 col-md-6 col-xl-3 d-flex">
+        <a href="#timeline" class="feature-card reveal w-100" data-tip="Ir para o mapa cronológico de filmes" style="transition-delay:80ms">
           <span class="feature-ico">🗺</span>
           <h3>Mapa de 51 filmes</h3>
           <p>MCU, Aranhaverso, X-Men e Universo Sony em ordem cronológica. Cada filme tem os momentos épicos com o minuto da cena e o trailer oficial embutido.</p>
           <span class="feature-go">Explorar o mapa ↓</span>
         </a>
-        <a href="#cameos" class="feature-card reveal" data-tip="Ir para o radar de cameos do Stan Lee" style="transition-delay:160ms">
+        </div>
+        <div class="col-12 col-md-6 col-xl-3 d-flex">
+        <a href="#cameos" class="feature-card reveal w-100" data-tip="Ir para o radar de cameos do Stan Lee" style="transition-delay:160ms">
           <span class="feature-ico">★</span>
           <h3>Radar Stan Lee</h3>
           <p>Todos os cameos do Stan Lee catalogados — em qual cena ele aparece, em qual minuto e o que ele faz. Excelsior!</p>
           <span class="feature-go">Ver os cameos ↓</span>
         </a>
-        <a href="#cadastro" class="feature-card reveal" data-tip="Ir para o formulário de cadastro" style="transition-delay:240ms">
+        </div>
+        <div class="col-12 col-md-6 col-xl-3 d-flex">
+        <a href="#cadastro" class="feature-card reveal w-100" data-tip="Ir para o formulário de cadastro" style="transition-delay:240ms">
           <span class="feature-ico">✉</span>
           <h3>Clube exclusivo</h3>
           <p>Cadastre-se para montar sua base de recruta: escolha seu herói favorito, seus interesses e entre para o time. Seus dados ficam só no seu navegador.</p>
           <span class="feature-go">Cadastre-se ↓</span>
         </a>
+        </div>
       </div>
     </div>
   </section>
@@ -213,10 +223,10 @@
         </div>
         <span class="api-badge" id="api-badge" data-tip="Conteúdo nativo sempre disponível. Se a busca ao vivo (Google News) responder, as manchetes do momento substituem a curadoria."><span class="dot"></span> Carregando…</span>
       </div>
-      <div class="news-grid" id="news-grid">
-        <article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
-        <article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
-        <article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article>
+      <div class="news-grid row g-4" id="news-grid">
+        <div class="col-12 col-md-6 col-xl-4"><article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article></div>
+        <div class="col-12 col-md-6 col-xl-4"><article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article></div>
+        <div class="col-12 col-md-6 col-xl-4"><article class="news-card skeleton"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-line short"></span></article></div>
       </div>
     </div>
   </section>
@@ -249,7 +259,7 @@
         "Qualquer um pode usar a máscara." Cada universo tem o seu — conheça os Aranhas
         que atravessam dimensões nos filmes, nas séries animadas e nos quadrinhos.
       </p>
-      <div class="spider-grid" id="spider-grid"></div>
+      <div class="spider-grid row g-4" id="spider-grid"></div>
       <p class="spider-cta reveal">Quer ver todos os filmes do Aranha em ordem? <a href="#timeline" onclick="filterSpiderverse(event)">Abrir o mapa filtrado pelo Aranhaverso ↓</a></p>
     </div>
   </section>
@@ -275,7 +285,7 @@
         Bastidores, origens e histórias reais por trás dos heróis — conteúdo nativo,
         direto da nossa curadoria.
       </p>
-      <div class="curiosity-grid" id="curiosity-grid"></div>
+      <div class="curiosity-grid row g-4" id="curiosity-grid"></div>
     </div>
   </section>
 
@@ -305,7 +315,7 @@
       <div class="section-controls reveal">
         <button class="chip" type="button" id="carousel-autoplay" data-tip="Faz os carrosséis de imagens dos personagens avançarem sozinhos a cada 4,5s — passe o mouse sobre um card para segurar a cena"><span>▶ Rodar sozinho</span></button>
       </div>
-      <div class="character-grid" id="character-grid"></div>
+      <div class="character-grid row g-4" id="character-grid"></div>
     </div>
   </section>
 
@@ -321,7 +331,7 @@
         </p>
       </div>
       <div id="thanos-spotlight"></div>
-      <div class="villain-grid" id="villain-grid"></div>
+      <div class="villain-grid row g-4" id="villain-grid"></div>
 
       <div class="reveal" style="margin-top:56px">
         <h3 class="cases-title" data-tip="Nenhum grande vilão se acha vilão — cada um tem uma tese">⚖ O contraditório: o <span class="accent">lado dos vilões</span></h3>
@@ -330,7 +340,7 @@
           o direito à defesa — e à acusação. Você decide de que lado fica.
         </p>
       </div>
-      <div class="cases-grid" id="villain-cases"></div>
+      <div class="cases-grid row g-4" id="villain-cases"></div>
     </div>
   </section>
 
@@ -345,7 +355,7 @@
           Clique em qualquer uma para abrir em tamanho real.
         </p>
       </div>
-      <div class="legendary-grid" id="legendary-grid"></div>
+      <div class="legendary-grid row g-4" id="legendary-grid"></div>
     </div>
   </section>
 
@@ -370,7 +380,7 @@
           </p>
         </div>
       </div>
-      <div class="cameo-grid" id="cameo-grid"></div>
+      <div class="cameo-grid row g-3" id="cameo-grid"></div>
     </div>
   </section>
 
@@ -385,7 +395,7 @@
           entre, participe e encontre sua equipe. 🦸
         </p>
       </div>
-      <div class="community-grid" id="community-grid"></div>
+      <div class="community-grid row g-4" id="community-grid"></div>
     </div>
   </section>
 
@@ -540,10 +550,10 @@
     <button class="btn btn-primary" id="welcome-ok"><span>Bora explorar</span></button>
   </div>
 
-  <script src="js/lib.js?v=26"></script>
-  <script src="js/data.js?v=26"></script>
-  <script src="js/email.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
+  <script src="js/lib.js?v=27"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/email.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
 
   <!-- Vigia de carregamento: se em 4s o mapa de filmes estiver vazio,
        algo bloqueou o JS — mostra instruções em vez de site vazio. -->

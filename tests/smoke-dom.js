@@ -332,6 +332,23 @@ async function main() {
     assert.equal(window.localStorage.getItem("marvelhub_carousel_autoplay"), "0");
   });
 
+  console.log("\n== Responsividade (Bootstrap) ==");
+
+  test("bootstrap 5 vendido localmente e linkado nas páginas", () => {
+    assert.ok(html.includes("css/vendor/bootstrap.min.css"), "link ausente no index.html");
+    const priv = read("privacidade.html");
+    assert.ok(priv.includes("css/vendor/bootstrap.min.css"), "link ausente no privacidade.html");
+    assert.ok(read("css/vendor/bootstrap.min.css").includes("Bootstrap  v5"), "vendor não é Bootstrap 5");
+  });
+
+  test("grades de cards usam colunas do Bootstrap (row + col-*)", () => {
+    for (const id of ["features-grid", "news-grid", "curiosity-grid", "spider-grid", "character-grid", "villain-grid", "villain-cases", "legendary-grid", "cameo-grid", "community-grid"]) {
+      const el = window.document.getElementById(id);
+      assert.ok(el && el.classList.contains("row"), `#${id} sem .row`);
+      assert.ok(el.querySelector('[class*="col-"]'), `#${id} sem colunas renderizadas`);
+    }
+  });
+
   console.log("\n== Interações ==");
 
   test("modal abre com momentos, cameo e trailer embutido", () => {
