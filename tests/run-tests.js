@@ -378,6 +378,25 @@ test("galeria lendária: Doom, Thanos e Aranha preto com imagens oficiais", () =
   }
 });
 
+test("todo conteúdo tem destino de aprofundamento (link externo ou filme)", () => {
+  const d = global.window.MARVEL_DATA;
+  const ids = new Set(d.MOVIES.map((m) => m.id));
+  const checkLink = (x, label) => assert.ok(/^https:\/\//.test(x.link), `link inválido em ${label}`);
+  d.CHARACTERS.forEach((c) => checkLink(c, c.name));
+  d.VILLAINS.forEach((v) => checkLink(v, v.name));
+  d.SPIDER_PEOPLE.forEach((s) => checkLink(s, s.name));
+  d.COMICS.forEach((c) => checkLink(c, c.title));
+  d.VILLAIN_CASES.forEach((c) => checkLink(c, c.name));
+  checkLink(d.THANOS, "THANOS");
+  checkLink(d.DOOM, "DOOM");
+  for (const n of d.NEWS_CURATED) {
+    assert.ok(n.link === "#hqs" || /^https:\/\//.test(n.link), `notícia sem link: ${n.title}`);
+  }
+  for (const c of d.CURIOSITIES) {
+    assert.ok(ids.has(c.film), `curiosidade sem filme válido: ${c.title}`);
+  }
+});
+
 test("nenhuma chave privada é exposta no frontend", () => {
   const keys = Object.keys(global.window.MARVEL_DATA.API_CONFIG);
   assert.ok(!keys.some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");

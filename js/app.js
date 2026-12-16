@@ -163,21 +163,24 @@ function renderNews(items) {
   const grid = document.getElementById("news-grid");
   // Dados podem vir de API externa: tudo passa por escapeHtml (XSS — SECURITY.md §9)
   grid.innerHTML = items
-    .map(
-      (n, i) => `
-      <div class="col-12 col-md-6 col-xl-4 d-flex">
-      <article class="news-card reveal w-100" style="transition-delay:${i * 70}ms">
+    .map((n, i) => {
+      const external = n.link && n.link.startsWith("http");
+      /* Todo card de notícia é clicável: o card inteiro é o link
+         (fonte externa em nova aba, ou âncora interna como #hqs). */
+      const inner = `
         ${n.img ? `<div class="news-img" data-tip="Cena real do trailer oficial relacionado a esta notícia"><img src="${escapeHtml(n.img)}" alt="Cena relacionada a: ${escapeHtml(n.title)}" loading="lazy" /></div>` : ""}
         <span class="tag">${escapeHtml(n.tag)}</span>
         <h3>${escapeHtml(n.title)}</h3>
         <p>${escapeHtml(n.summary)}</p>
         <footer>
           <span>${escapeHtml(n.source)} · ${escapeHtml(n.date)}</span>
-          ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="news-link">Ler na fonte ↗</a>` : ""}
-        </footer>
-      </article>
-      </div>`
-    )
+          ${n.link ? `<span class="news-link">${external ? "Ler na fonte ↗" : "Ver o guia ↓"}</span>` : ""}
+        </footer>`;
+      const card = n.link
+        ? `<a class="news-card reveal w-100" href="${escapeHtml(n.link)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""} data-tip="Clique para abrir a matéria completa" style="transition-delay:${i * 70}ms">${inner}</a>`
+        : `<article class="news-card reveal w-100" style="transition-delay:${i * 70}ms">${inner}</article>`;
+      return `<div class="col-12 col-md-6 col-xl-4 d-flex">${card}</div>`;
+    })
     .join("");
   observeReveals();
 }
@@ -216,7 +219,7 @@ function renderTimeline() {
     .map(
       (m, i) => `
       <article class="movie-card reveal" style="transition-delay:${Math.min(i * 60, 400)}ms">
-        <div class="poster" data-tip="Cena real do trailer oficial do filme — clique em 'Momentos épicos' para ver tudo" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
+        <div class="poster" role="button" tabindex="0" data-film="${m.id}" data-tip="Clique para ver os momentos épicos do filme, com minutagem e trailer" style="background: linear-gradient(160deg, ${m.gradient[0]}, ${m.gradient[1]})">
           ${m.trailer ? `<img class="poster-img" src="https://i.ytimg.com/vi/${escapeHtml(m.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(m.title)}" loading="lazy" />` : ""}
           <div class="symbol">${escapeHtml(m.symbol)}</div>
           <div class="p-title">${escapeHtml(m.title)}</div>
@@ -284,10 +287,10 @@ function renderSeries() {
   strip.innerHTML = SERIES.map(
     (s, i) => `
     <article class="series-card reveal" data-tip="Série do MCU no Disney+ — conecta direto com os filmes" style="transition-delay:${Math.min(i * 60, 400)}ms">
-      <div class="series-banner" data-tip="Cena real do trailer oficial da série" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
+      <a class="series-banner" href="https://www.youtube-nocookie.com/watch?v=${escapeHtml(s.trailer)}" target="_blank" rel="noopener noreferrer" data-tip="Abrir o trailer oficial de ${escapeHtml(s.title)} no YouTube (nova aba)" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
         <img class="series-img" src="https://i.ytimg.com/vi/${escapeHtml(s.trailer)}/hqdefault.jpg" alt="Cena do trailer oficial de ${escapeHtml(s.title)}" loading="lazy" />
         <span class="series-symbol">${escapeHtml(s.symbol)}</span>
-      </div>
+      </a>
       <div class="series-body">
         <h3>${escapeHtml(s.title)}</h3>
         <div class="movie-meta">
@@ -311,11 +314,12 @@ function renderCuriosities() {
   grid.innerHTML = CURIOSITIES.map(
     (c, i) => `
     <div class="col-12 col-md-6 col-xl-4 d-flex">
-    <article class="curiosity-card reveal w-100" data-tip="Fato verídico da história da Marvel — com cena real do trailer do filme relacionado" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <article class="curiosity-card reveal w-100" role="button" tabindex="0" data-film="${c.film}" data-tip="Clique para ver as cenas do filme relacionado, com minutagem e trailer" style="transition-delay:${Math.min(i * 60, 400)}ms">
       ${c.img ? `<div class="curiosity-img"><img src="${escapeHtml(c.img)}" alt="Cena relacionada a: ${escapeHtml(c.title)}" loading="lazy" /></div>` : ""}
       <span class="curiosity-ico">${escapeHtml(c.icon)}</span>
       <h3>${escapeHtml(c.title)}</h3>
       <p>${escapeHtml(c.text)}</p>
+      <span class="card-go">Ver as cenas no filme →</span>
     </article>
     </div>`
   ).join("");
@@ -326,7 +330,7 @@ function renderComics() {
   if (!strip) return;
   strip.innerHTML = COMICS.map(
     (c, i) => `
-    <article class="series-card comic-card reveal" data-tip="HQ essencial da Marvel — por onde começar a ler" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <a class="series-card comic-card reveal" href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" data-tip="Clique para a ficha completa da HQ — história, edições e curiosidades (Wikipédia, nova aba)" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="series-banner comic-banner" style="background: linear-gradient(150deg, ${c.gradient[0]}, ${c.gradient[1]})">
         ${c.img ? `<img class="comic-img" src="${escapeHtml(c.img)}" alt="Cena do trailer da adaptação de: ${escapeHtml(c.title)}" loading="lazy" data-tip="Cena real do trailer da adaptação desta HQ" />` : ""}
         <span class="comic-year">${c.year}</span>
@@ -335,8 +339,9 @@ function renderComics() {
       <div class="series-body">
         <div class="movie-meta"><span>${escapeHtml(c.creators)}</span></div>
         <p class="tagline">${escapeHtml(c.why)}</p>
+        <span class="card-go">Ler a ficha completa ↗</span>
       </div>
-    </article>`
+    </a>`
   ).join("");
 }
 
@@ -349,7 +354,7 @@ function renderSpiderVerse() {
   grid.innerHTML = SPIDER_PEOPLE.map(
     (s, i) => `
     <div class="col-12 col-md-6 col-xl-4 d-flex">
-    <article class="spider-card reveal w-100" data-tip="Um dos Aranhas do multiverso — cada universo tem o seu" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <a class="spider-card reveal w-100" href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer" data-tip="Clique para a história completa de ${escapeHtml(s.name)} — origem, poderes e todas as aparições (nova aba)" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="spider-banner" style="background: linear-gradient(150deg, ${s.gradient[0]}, ${s.gradient[1]})">
         ${s.img ? `<img class="spider-img" src="${escapeHtml(s.img)}" alt="Cena do Aranhaverso relacionada a ${escapeHtml(s.name)}" loading="lazy" data-tip="Cena real do trailer oficial do Aranhaverso" />` : ""}
         <span class="spider-symbol">${escapeHtml(s.symbol)}</span>
@@ -358,8 +363,9 @@ function renderSpiderVerse() {
         <h3>${escapeHtml(s.name)}</h3>
         <span class="spider-alias">${escapeHtml(s.alias)}</span>
         <p>${escapeHtml(s.desc)}</p>
+        <span class="card-go">História completa ↗</span>
       </div>
-    </article>
+    </a>
     </div>`
   ).join("");
 }
@@ -408,6 +414,7 @@ function renderVillains() {
           <ul class="thanos-facts">
             ${THANOS.facts.map((f) => `<li data-tip="Fato marcante do Thanos no MCU — com minutagem da cena"><span>${escapeHtml(f.icon)}</span> ${escapeHtml(f.text)}</li>`).join("")}
           </ul>
+          <a class="mini-btn stan" href="${escapeHtml(THANOS.link)}" target="_blank" rel="noopener noreferrer" data-tip="A história completa do Thanos nos quadrinhos e no cinema (Wikipédia, nova aba)" style="margin-top:18px;display:inline-flex;text-decoration:none">📖 História completa ↗</a>
         </div>
       </div>
       <div class="thanos-card doom-card reveal" data-tip="O maior vilão das HQs da Marvel — agora no MCU com o rosto de Robert Downey Jr.">
@@ -418,6 +425,7 @@ function renderVillains() {
           <ul class="thanos-facts">
             ${DOOM.facts.map((f) => `<li data-tip="Fato marcante do Doutor Destino"><span>${escapeHtml(f.icon)}</span> ${escapeHtml(f.text)}</li>`).join("")}
           </ul>
+          <a class="mini-btn stan" href="${escapeHtml(DOOM.link)}" target="_blank" rel="noopener noreferrer" data-tip="A história completa do Doutor Destino nos quadrinhos (Wikipédia, nova aba)" style="margin-top:18px;display:inline-flex;text-decoration:none">📖 História completa ↗</a>
         </div>
         <div class="thanos-img doom-img" data-tip="Cena real do trailer oficial de Quarteto Fantástico: Primeiros Passos">
           <img src="${escapeHtml(DOOM.img)}" alt="Cena do trailer de Quarteto Fantástico: Primeiros Passos" loading="lazy" />
@@ -432,7 +440,7 @@ function renderVillains() {
   grid.innerHTML = VILLAINS.map(
     (v, i) => `
     <div class="col-12 col-md-6 col-xl-4 d-flex">
-    <article class="villain-card reveal w-100" data-tip="Vilão do multiverso — ${escapeHtml(v.film)}" style="transition-delay:${Math.min(i * 60, 400)}ms">
+    <a class="villain-card reveal w-100" href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer" data-tip="Clique para a história completa de ${escapeHtml(v.name)} (nova aba)" style="transition-delay:${Math.min(i * 60, 400)}ms">
       <div class="villain-img" data-tip="Cena real do trailer oficial do filme">
         <img src="${escapeHtml(v.img)}" alt="Cena de ${escapeHtml(v.name)} no trailer oficial" loading="lazy" />
       </div>
@@ -441,8 +449,9 @@ function renderVillains() {
         <span class="villain-alias" data-tip="Codinome ou identidade secreta">${escapeHtml(v.alias)}</span>
         <span class="villain-film" data-tip="Filme(s) onde o vilão aparece">🎬 ${escapeHtml(v.film)}</span>
         <p>${escapeHtml(v.desc)}</p>
+        <span class="card-go">História completa ↗</span>
       </div>
-    </article>
+    </a>
     </div>`
   ).join("");
 }
@@ -466,6 +475,7 @@ function renderVillainCases() {
         <span class="case-label prosecution">⚔ A acusação</span>
         <p>${escapeHtml(c.truth)}</p>
       </div>
+      <a class="case-link" href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" data-tip="A história completa de ${escapeHtml(c.name)} nos quadrinhos e no cinema (Wikipédia, nova aba)">📖 História completa ↗</a>
       <p class="case-verdict" data-tip="O veredito do Marvel Hub">${escapeHtml(c.verdict)}</p>
     </article>
     </div>`
@@ -517,6 +527,7 @@ function renderCharacters() {
         <div class="arc-multiverse" data-tip="As variantes deste personagem em outros universos">
           <b>🌐 Multiverso</b><p>${escapeHtml(c.multiverse)}</p>
         </div>
+        <a class="mini-btn char-more" href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" data-tip="A história completa de ${escapeHtml(c.name)} além do cinema (nova aba)">📖 História completa ↗</a>
       </div>
     </article>
     </div>`
@@ -676,6 +687,17 @@ function setupEpicQuote() {
    ============================================================ */
 const overlay = document.getElementById("modal-overlay");
 
+/* Trava de rolagem única: gaveta, modal e prévia de e-mail
+   disputam o <body> — o scroll só volta quando TODOS fecham
+   (antes, o Esc do modal destravava a página com a gaveta aberta). */
+function syncScrollLock() {
+  const locked =
+    overlay.classList.contains("open") ||
+    document.getElementById("email-overlay").classList.contains("open") ||
+    document.getElementById("nav-links").classList.contains("open");
+  document.body.style.overflow = locked ? "hidden" : "";
+}
+
 /* Converte "1:57" (h:mm) para "1:57:00" (h:mm:ss) — formato completo. */
 function toHMS(time) {
   if (/^\d+:\d{2}:\d{2}$/.test(time)) return time;
@@ -762,7 +784,7 @@ function openModal(id, tab) {
     </div>`;
 
   overlay.classList.add("open");
-  document.body.style.overflow = "hidden";
+  syncScrollLock();
 
   if (tab === "cameo") {
     setTimeout(() => {
@@ -779,7 +801,7 @@ function openModal(id, tab) {
 
 function closeModal() {
   overlay.classList.remove("open");
-  document.body.style.overflow = "";
+  syncScrollLock();
 }
 
 overlay.addEventListener("click", (e) => {
@@ -798,17 +820,19 @@ function renderCameos() {
     if (m.cameo) {
       return `
         <div class="col-12 col-md-6 col-xl-4 d-flex">
-        <div class="cameo-card reveal w-100" data-tip="Aparição confirmada do Stan Lee — minuto aproximado ao lado do título">
+        <div class="cameo-card reveal w-100" role="button" tabindex="0" data-film="${m.id}" data-tip="Clique para ver a cena do cameo no filme — com trailer e minutagem">
           <header><h4>${escapeHtml(m.title)}</h4><span class="time">~${escapeHtml(toHMS(m.cameo.time))}</span></header>
           <p>${escapeHtml(m.cameo.desc)}</p>
+          <span class="card-go">Ver a cena no filme →</span>
         </div>
         </div>`;
     }
     return `
       <div class="col-12 col-md-6 col-xl-4 d-flex">
-      <div class="cameo-card tribute reveal w-100" data-tip="Filme sem cameo — leia a homenagem ou o motivo">
+      <div class="cameo-card tribute reveal w-100" role="button" tabindex="0" data-film="${m.id}" data-tip="Clique para ler a homenagem completa e ver o trailer do filme">
         <header><h4>${escapeHtml(m.title)}</h4><span class="time">${m.year}</span></header>
         <p>${escapeHtml(m.cameoNote)}</p>
+        <span class="card-go">Ver a homenagem →</span>
       </div>
       </div>`;
   }).join("");
@@ -936,12 +960,12 @@ function openEmailPreview(sub, html, state) {
     </div>`;
   setEmailStatus(state);
   emailOverlay.classList.add("open");
-  document.body.style.overflow = "hidden";
+  syncScrollLock();
 }
 
 function closeEmailPreview() {
   emailOverlay.classList.remove("open");
-  document.body.style.overflow = "";
+  syncScrollLock();
 }
 window.closeEmailPreview = closeEmailPreview;
 
@@ -1160,23 +1184,35 @@ function setupNav() {
     nav.classList.toggle("scrolled", window.scrollY > 40);
   }, { passive: true });
 
+  const syncToggle = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    toggle.textContent = open ? "✕" : "☰";
+  };
   const closeDrawer = () => {
     links.classList.remove("open");
     backdrop.classList.remove("show");
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+    syncToggle(false);
+    syncScrollLock();
   };
   const openDrawer = () => {
     links.classList.add("open");
     backdrop.classList.add("show");
-    toggle.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+    syncToggle(true);
+    syncScrollLock();
   };
 
   toggle.addEventListener("click", () =>
     links.classList.contains("open") ? closeDrawer() : openDrawer()
   );
   backdrop.addEventListener("click", closeDrawer);
+
+  /* Gaveta aberta + janela alargada (rotação do celular, arrastar
+     a janela no PC): sem isto, a trava de scroll vazava e a página
+     ficava paralisada no desktop. */
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1080 && links.classList.contains("open")) closeDrawer();
+  }, { passive: true });
   links.addEventListener("click", (e) => {
     if (e.target.tagName === "A") { closeDrawer(); more.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false"); }
   });
@@ -1314,6 +1350,26 @@ function renderMediaStrip() {
   track.innerHTML = imgs + imgs; // duplicado para loop infinito
 }
 
+/* Cards com data-film abrem o modal daquele filme: um listener por
+   grade (delegação) cobre clique, Enter e Espaço — inclusive após
+   re-renderizações (filtros do mapa) e funciona em qualquer browser. */
+function setupCardModals(gridId, tab) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-film]");
+    if (card) openModal(card.dataset.film, tab);
+  });
+  grid.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest("[data-film]");
+    if (card) {
+      e.preventDefault();
+      openModal(card.dataset.film, tab);
+    }
+  });
+}
+
 /* ============================================================
    BOOT
    ============================================================ */
@@ -1342,6 +1398,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setupUnsubscribe();
   renderMailSchedule();
   setupNav();
+  setupCardModals("timeline-track", "moments");
+  setupCardModals("curiosity-grid", "moments");
+  setupCardModals("cameo-grid", "cameo");
   setupMarquee();
   renderMediaStrip();
   setupAnimControls();

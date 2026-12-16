@@ -1205,6 +1205,7 @@ const NEWS_CURATED = [
     tag: "CINEMA",
     date: "Saga do Multiverso",
     title: "Avengers: Doomsday reunirá os Irmãos Russo e Robert Downey Jr.",
+    link: "https://pt.wikipedia.org/wiki/Avengers%3A_Doomsday",
     summary: "Os diretores de Guerra Infinita e Ultimato voltam — e a maior surpresa é Robert Downey Jr. trocando a armadura pelo trono de Victor Von Doom, o Doutor Destino.",
     source: "Curadoria Marvel Hub",
   },
@@ -1212,6 +1213,7 @@ const NEWS_CURATED = [
     tag: "CINEMA",
     date: "Saga do Multiverso",
     title: "Avengers: Secret Wars encerrará a Saga do Multiverso",
+    link: "https://pt.wikipedia.org/wiki/Avengers%3A_Secret_Wars",
     summary: "O evento que nos quadrinhos fundiu universos inteiros promete ser o maior crossover já filmado — o ponto de chegada de tudo que começou com Loki e Sem Volta para Casa.",
     source: "Curadoria Marvel Hub",
   },
@@ -1219,6 +1221,7 @@ const NEWS_CURATED = [
     tag: "HOMEM-ARANHA",
     date: "Nova era",
     title: "Homem-Aranha: Um Novo Dia (Brand New Day) recomeça a história do Miranha",
+    link: "https://pt.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day",
     summary: "Depois do sacrifício de Sem Volta para Casa, Peter Parker volta ao básico: sem Stark, sem MJ, sem Ned — só o herói do bairro, como nas HQs clássicas.",
     source: "Curadoria Marvel Hub",
   },
@@ -1226,6 +1229,7 @@ const NEWS_CURATED = [
     tag: "RECORDE",
     date: "Bilheteria",
     title: "Deadpool & Wolverine virou o filme para maiores mais lucrativo da história",
+    link: "https://pt.wikipedia.org/wiki/Deadpool_%26_Wolverine",
     summary: "A dupla ultrapassou US$ 1,3 bilhão mundiais e provou que o multiverso da era Fox tinha muito a dizer — com direito a Blade, Elektra e Gambit de volta.",
     source: "Curadoria Marvel Hub",
   },
@@ -1233,6 +1237,7 @@ const NEWS_CURATED = [
     tag: "MUTANTES",
     date: "Em desenvolvimento",
     title: "O reboot dos X-Men no MCU está a caminho",
+    link: "https://pt.wikipedia.org/wiki/X-Men_(s%C3%A9rie_de_filmes)",
     summary: "Com mutantes já citados em Ms. Marvel e Wakanda Para Sempre, e a cena pós-créditos de As Marvels abrindo a porta, a chegada oficial dos X-Men é questão de tempo.",
     source: "Curadoria Marvel Hub",
   },
@@ -1240,6 +1245,7 @@ const NEWS_CURATED = [
     tag: "CINEMA",
     date: "2025",
     title: "Quarteto Fantástico: Primeiros Passos trouxe a Primeira Família para o MCU",
+    link: "https://pt.wikipedia.org/wiki/Quarteto_Fant%C3%A1stico%3A_Primeiros_Passos",
     summary: "Na Terra-828 retrô-futurista, Reed, Sue, Johnny e Ben enfrentam Galactus — a primeira equipe criada por Stan Lee e Jack Kirby, em 1961, finalmente em casa.",
     source: "Curadoria Marvel Hub",
   },
@@ -1247,6 +1253,7 @@ const NEWS_CURATED = [
     tag: "SONY",
     date: "2024",
     title: "Venom: A Última Rodada encerrou a trilogia do simbionte",
+    link: "https://pt.wikipedia.org/wiki/Venom%3A_A_%C3%9Altima_Rodada",
     summary: "Eddie e Venom se despediram enfrentando Knull, o deus dos simbiontes — vilão cósmico que os fãs esperam rever no futuro do multiverso.",
     source: "Curadoria Marvel Hub",
   },
@@ -1254,6 +1261,7 @@ const NEWS_CURATED = [
     tag: "SÉRIES",
     date: "Disney+",
     title: "Demolidor: Renascido devolveu Hell's Kitchen às raízes sombrias",
+    link: "https://pt.wikipedia.org/wiki/Daredevil%3A_Born_Again",
     summary: "Charlie Cox e Vincent D'Onofrio retomam Matt Murdock e Wilson Fisk na continuação oficial da série da Netflix, agora dentro do MCU.",
     source: "Curadoria Marvel Hub",
   },
@@ -1261,6 +1269,7 @@ const NEWS_CURATED = [
     tag: "ANIMAÇÃO",
     date: "Disney+",
     title: "Seu Amigão da Vizinhança Homem-Aranha reinventa a origem do herói",
+    link: "https://pt.wikipedia.org/wiki/Your_Friendly_Neighborhood_Spider-Man",
     summary: "A série animada aposta em estética de quadrinho clássico e numa realidade alternativa onde o mentor de Peter é Norman Osborn.",
     source: "Curadoria Marvel Hub",
   },
@@ -1268,6 +1277,7 @@ const NEWS_CURATED = [
     tag: "GAMES",
     date: "Fenômeno",
     title: "Marvel Rivals colocou heróis e vilões num arena 6v6 viciante",
+    link: "https://www.marvelrivals.com/",
     summary: "O hero shooter gratuito reúne de Homem de Ferro a Groot em batalhas com cenários destrutíveis — e virou presença constante entre os jogos mais jogados do mundo.",
     source: "Curadoria Marvel Hub",
   },
@@ -1275,6 +1285,7 @@ const NEWS_CURATED = [
     tag: "GAMES",
     date: "Insomniac",
     title: "Marvel's Spider-Man 2 elevou o balanço de teias a outro nível",
+    link: "https://pt.wikipedia.org/wiki/Marvel's_Spider-Man_2",
     summary: "Peter e Miles dividem o protagonismo contra Kraven e o simbionte Venom, numa Nova York gigante — o game que inspirou uma geração de fãs do Aranha.",
     source: "Curadoria Marvel Hub",
   },
@@ -1282,6 +1293,7 @@ const NEWS_CURATED = [
     tag: "QUADRINHOS",
     date: "Guia",
     title: "Quer começar a ler as HQs? Temos um guia",
+    link: "#hqs",
     summary: "Da origem do Aranha em 1962 às sagas que inspiraram Guerra Infinita e Secret Wars — role até a seção HQs Essenciais aqui do site e monte sua lista de leitura.",
     source: "Curadoria Marvel Hub",
   },
@@ -1292,41 +1304,49 @@ const CURIOSITIES = [
   {
     icon: "🕷",
     title: "O Aranha quase não existiu",
+    film: "spiderman-2002",
     text: "Em 1962, o editor da Marvel achou absurdo um herói adolescente com problemas de gente comum. Stan Lee publicou mesmo assim na última edição de Amazing Fantasy (#15) — e foi o maior sucesso da editora.",
   },
   {
     icon: "✊",
     title: "Capitão América socou Hitler antes da guerra",
+    film: "cap1",
     text: "A capa de Captain America Comics #1 (março de 1941) mostrava o herói acertando Hitler — nove meses antes dos EUA entrarem na Segunda Guerra. Joe Simon e Jack Kirby receberam ameaças por causa disso.",
   },
   {
     icon: "💰",
     title: "O MCU nasceu de uma aposta de US$ 525 milhões",
+    film: "iron-man",
     text: "Para financiar Homem de Ferro (2008), a Marvel hipotecou os direitos cinematográficos de seus próprios personagens. Se o filme fracassasse, perderia tudo. O resto é história.",
   },
   {
     icon: "😎",
     title: "\"Eu sou o Homem de Ferro\" foi improviso",
+    film: "iron-man",
     text: "A frase que encerra o primeiro filme do MCU não estava no roteiro: Robert Downey Jr. improvisou na hora, e Kevin Feige decidiu naquele instante que o MCU não teria identidades secretas.",
   },
   {
     icon: "🖼",
     title: "Nick Fury foi desenhado com a cara de Samuel L. Jackson",
+    film: "avengers",
     text: "Nos quadrinhos Ultimate (2002), o desenhista Bryan Hitch usou o rosto de Jackson sem perguntar. O ator descobriu, ligou para a Marvel... e negociou o papel nos filmes.",
   },
   {
     icon: "🌳",
     title: "\"Eu sou Groot\" em 15+ idiomas",
+    film: "gotg",
     text: "Vin Diesel gravou a única fala do personagem em dezenas de línguas, com uma planilha de James Gunn explicando a intenção de cada \"Eu sou Groot\" da trilha.",
   },
   {
     icon: "🍖",
     title: "A cena do shawarma foi filmada depois da estreia",
+    film: "avengers",
     text: "A famosa cena pós-créditos de Os Vingadores foi gravada após a première do filme — por isso Chris Evans segura o queixo o tempo todo: ele escondia a barba que havia crescido para outro papel.",
   },
   {
     icon: "🐺",
     title: "Wolverine quase se chamou Texugo",
+    film: "xmen-2000",
     text: "Ao criar o personagem em 1974, Len Wein e Roy Thomas escolheram um animal canadense feroz. \"Wolverine\" (carcaju) venceu por pouco — a outra opção era \"Badger\" (texugo).",
   },
 ];
@@ -1335,6 +1355,7 @@ const CURIOSITIES = [
 const COMICS = [
   {
     title: "Amazing Fantasy #15",
+    link: "https://pt.wikipedia.org/wiki/Amazing_Fantasy",
     year: 1962,
     creators: "Stan Lee · Steve Ditko",
     gradient: ["#8e1616", "#1a1a2e"],
@@ -1342,6 +1363,7 @@ const COMICS = [
   },
   {
     title: "A Noite em que Gwen Stacy Morreu",
+    link: "https://pt.wikipedia.org/wiki/The_Night_Gwen_Stacy_Died",
     year: 1973,
     creators: "Gerry Conway · Gil Kane",
     gradient: ["#1f4e9c", "#0d0d0d"],
@@ -1349,6 +1371,7 @@ const COMICS = [
   },
   {
     title: "Demolidor: A Queda de Murdock",
+    link: "https://pt.wikipedia.org/wiki/A_Queda_de_Murdock",
     year: 1986,
     creators: "Frank Miller · David Mazzucchelli",
     gradient: ["#0d0d0d", "#8e1616"],
@@ -1356,6 +1379,7 @@ const COMICS = [
   },
   {
     title: "O Desafio Infinito",
+    link: "https://pt.wikipedia.org/wiki/Desafio_Infinito",
     year: 1991,
     creators: "Jim Starlin · George Pérez",
     gradient: ["#1a1a3d", "#f1c40f"],
@@ -1363,6 +1387,7 @@ const COMICS = [
   },
   {
     title: "Guerras Secretas",
+    link: "https://pt.wikipedia.org/wiki/Guerras_Secretas",
     year: 2015,
     creators: "Jonathan Hickman · Esad Ribić",
     gradient: ["#3d1a4d", "#e62429"],
@@ -1370,6 +1395,7 @@ const COMICS = [
   },
   {
     title: "Ultimate Homem-Aranha",
+    link: "https://pt.wikipedia.org/wiki/Ultimate_Homem-Aranha",
     year: 2000,
     creators: "Brian M. Bendis · Mark Bagley",
     gradient: ["#e62429", "#6c2bd9"],
@@ -1380,6 +1406,7 @@ const COMICS = [
 /* ---------- OS ARANHAS DO MULTIVERSO ---------- */
 const SPIDER_PEOPLE = [
   {
+    link: "https://pt.wikipedia.org/wiki/Homem-Aranha",
     name: "Peter Parker",
     alias: "O Homem-Aranha original",
     gradient: ["#8e1616", "#1f4e9c"],
@@ -1387,6 +1414,7 @@ const SPIDER_PEOPLE = [
     desc: "Queens, 1962: o estudante picado por uma aranha radioativa que aprendeu na dor que grandes poderes cobram grandes responsabilidades.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Miles_Morales",
     name: "Miles Morales",
     alias: "O Aranha do Brooklyn",
     gradient: ["#0d0d0d", "#e62429"],
@@ -1394,6 +1422,7 @@ const SPIDER_PEOPLE = [
     desc: "Herdeiro do manto no universo Ultimate e protagonista do Aranhaverso animado — com veneno de choque e camuflagem que o Peter nunca teve.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Gwen_Stacy",
     name: "Gwen Stacy",
     alias: "Spider-Gwen / Ghost-Spider",
     gradient: ["#e8e8f0", "#c94bc9"],
@@ -1401,6 +1430,7 @@ const SPIDER_PEOPLE = [
     desc: "Na Terra-65, foi ela quem levou a picada. Baterista, bailarina e a Aranha mais estilosa do multiverso.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Homem-Aranha_no_Aranhaverso",
     name: "Peter B. Parker",
     alias: "O Aranha veterano",
     gradient: ["#5c1a1a", "#3d3d3d"],
@@ -1408,6 +1438,7 @@ const SPIDER_PEOPLE = [
     desc: "Vinte anos de teia, uma separação e uma pizza no bolso: o mentor improvável que o Miles precisava.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Homem-Aranha_2099",
     name: "Miguel O'Hara",
     alias: "Homem-Aranha 2099",
     gradient: ["#1a2e3d", "#e62429"],
@@ -1415,6 +1446,7 @@ const SPIDER_PEOPLE = [
     desc: "O Aranha do futuro: garras, presas e a missão de proteger a linha do tempo — custe o que custar para cada universo.",
   },
   {
+    link: "https://en.wikipedia.org/wiki/Spider-Man_Noir",
     name: "Spider-Man Noir",
     alias: "O detetive das sombras",
     gradient: ["#0d0d0d", "#4a4a5a"],
@@ -1422,6 +1454,7 @@ const SPIDER_PEOPLE = [
     desc: "Nova York, 1933: trench coat, revólver e sombras. O Aranha em preto e branco de um mundo sem cores.",
   },
   {
+    link: "https://en.wikipedia.org/wiki/Peni_Parker",
     name: "Peni Parker",
     alias: "Piloto do SP//dr",
     gradient: ["#1f4e9c", "#e62429"],
@@ -1429,6 +1462,7 @@ const SPIDER_PEOPLE = [
     desc: "Uma garota, uma aranha psíquica e um robô gigante: a dupla mecha mais fofa do multiverso, direto de uma Nova York futurista.",
   },
   {
+    link: "https://en.wikipedia.org/wiki/Spider-Punk",
     name: "Hobie Brown",
     alias: "Spider-Punk",
     gradient: ["#e62429", "#f1c40f"],
@@ -1643,6 +1677,7 @@ const THANOS_ART_GAUNTLET = `${MARVEL_CDN}/2x/019tha_ons_mas_dsk_01_2.webp`;
 const THANOS_ART_CLASSIC = `${MARVEL_CDN}/2x/019tha_ons_cut_dsk_01_1.webp`;
 
 const THANOS = {
+  link: "https://pt.wikipedia.org/wiki/Thanos",
   name: "Thanos",
   alias: "O Titã Louco",
   img: THANOS_ART_GAUNTLET,
@@ -1659,16 +1694,16 @@ const THANOS = {
 };
 
 const VILLAINS = [
-  { name: "Loki", alias: "O Deus da Mentira", film: "Thor (2011) · Os Vingadores (2012)", img: YT("JOddp-nlNvQ", "hq1"), desc: "O vilão que o público amou mais que o herói: invadiu Nova York com um exército Chitauri, morreu, voltou e virou protagonista da própria série — e, no fim, o Deus das Histórias que segura o multiverso." },
-  { name: "Duende Verde", alias: "Norman Osborn", film: "Homem-Aranha (2002) · Sem Volta para Casa (2021)", img: YT("JfVOs4VSpmA", "maxresdefault"), desc: "O arqui-inimigo do Miranha: matou a Gwen Stacy nas HQs, atravessou universos em Sem Volta para Casa e destruiu a vida do Peter com um sorriso — Willem Dafoe, lendário duas vezes." },
-  { name: "Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "maxresdefault"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
-  { name: "Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "maxresdefault"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
-  { name: "Kang, o Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "maxresdefault"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
-  { name: "Doutor Destino", alias: "Victor Von Doom", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: DOOM_ART_MASK, desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
-  { name: "Mysterio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "maxresdefault"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
-  { name: "Doutor Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "maxresdefault"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
-  { name: "Venom", alias: "Eddie Brock + simbionte", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "maxresdefault"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
-  { name: "Abutre", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "maxresdefault"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
+  { name: "Loki", alias: "O Deus da Mentira", link: "https://pt.wikipedia.org/wiki/Loki_(Marvel_Comics)", film: "Thor (2011) · Os Vingadores (2012)", img: YT("JOddp-nlNvQ", "hq1"), desc: "O vilão que o público amou mais que o herói: invadiu Nova York com um exército Chitauri, morreu, voltou e virou protagonista da própria série — e, no fim, o Deus das Histórias que segura o multiverso." },
+  { name: "Duende Verde", link: "https://pt.wikipedia.org/wiki/Duende_Verde", alias: "Norman Osborn", film: "Homem-Aranha (2002) · Sem Volta para Casa (2021)", img: YT("JfVOs4VSpmA", "maxresdefault"), desc: "O arqui-inimigo do Miranha: matou a Gwen Stacy nas HQs, atravessou universos em Sem Volta para Casa e destruiu a vida do Peter com um sorriso — Willem Dafoe, lendário duas vezes." },
+  { name: "Ultron", link: "https://pt.wikipedia.org/wiki/Ultron", alias: "A inteligência que se voltou contra todos", film: "Vingadores: Era de Ultron (2015)", img: YT("tmeOjFno6Do", "maxresdefault"), desc: "Criado pelo Tony Stark para proteger a Terra, concluiu em segundos que o problema eram os humanos. Ergueu Sokovia inteira como meteoro e deixou os Vingadores em pedaços." },
+  { name: "Killmonger", link: "https://pt.wikipedia.org/wiki/Erik_Killmonger", alias: "Erik Stevens, o herdeiro esquecido", film: "Pantera Negra (2018)", img: YT("xjDjIWPwcPU", "maxresdefault"), desc: "O vilão com a motivação mais debatida do MCU: abandonado por Wakanda, volta para tomar o trono e armar os oprimidos do mundo. \"Me enterrem no oceano com meus ancestrais.\"" },
+  { name: "Kang, o Conquistador", link: "https://pt.wikipedia.org/wiki/Kang%2C_o_Conquistador", alias: "Aquele que permanece", film: "Homem-Formiga e a Vespa: Quantumania (2023) · Loki (série)", img: YT("ZlNFpri-Y40", "maxresdefault"), desc: "O vilão da Saga do Multiverso: um cientista de mil variantes que venceu uma guerra entre universos e domina o tempo. O Conselho dos Kangs já sabe que os heróis estão vindo." },
+  { name: "Doutor Destino", alias: "Victor Von Doom", link: "https://pt.wikipedia.org/wiki/Doutor_Destino", film: "Quarteto Fantástico: Primeiros Passos (2025) · Avengers: Doomsday", img: DOOM_ART_MASK, desc: "O maior vilão das HQs da Marvel finalmente no MCU: rei da Latvéria, gênio da ciência e da magia — e agora com o rosto de Robert Downey Jr. O futuro imperador do Mundo de Batalha." },
+  { name: "Mysterio", link: "https://pt.wikipedia.org/wiki/Myst%C3%A9rio", alias: "Quentin Beck", film: "Homem-Aranha: Longe de Casa (2019)", img: YT("Nt9L1jCKGnE", "maxresdefault"), desc: "O vilão que venceu sem poder nenhum: ilusões de drone, um heroísmo forjado e a jogada final mais cruel — expor a identidade do Peter Parker para o mundo inteiro." },
+  { name: "Doutor Octopus", link: "https://pt.wikipedia.org/wiki/Doutor_Octopus", alias: "Otto Octavius", film: "Homem-Aranha 2 (2004) · Sem Volta para Casa (2021)", img: YT("1s9Yln0YwCw", "maxresdefault"), desc: "Quatro braços mecânicos fundidos à coluna e uma inteligência brilhante corrompida. \"O poder do sol na palma da minha mão.\" Sua redenção no trem é um dos grandes momentos do herói no cinema." },
+  { name: "Venom", alias: "Eddie Brock + simbionte", link: "https://pt.wikipedia.org/wiki/Venom_(Marvel_Comics)", film: "Venom (2018) · trilogia Sony", img: YT("u9Mv98Gr5pY", "maxresdefault"), desc: "O anti-herói simbiótico de Klyntar: vingativo, faminto e hilário. Cruzou para o MCU num pós-créditos e deixou um fragmento do simbionte para trás — a semente de algo maior." },
+  { name: "Abutre", link: "https://pt.wikipedia.org/wiki/Abutre_(Marvel_Comics)", alias: "Adrian Toomes", film: "Homem-Aranha: De Volta ao Lar (2017)", img: YT("rk-dF1lIbIg", "maxresdefault"), desc: "O trabalhador descartado pelo sistema Stark que virou traficante de tecnologia alienígena. E o sogro mais assustador do cinema: \"Se eu soubesse quem você é...\" — ele sabia, e protegeu o Peter." },
 ];
 
 /* ---------- FRASES ÉPICAS (rotativas a cada visita) ----------
@@ -1696,6 +1731,7 @@ const EPIC_QUOTES = [
 
 /* ---------- DOCTOR DOOM — spotlight do maior vilão das HQs ---------- */
 const DOOM = {
+  link: "https://pt.wikipedia.org/wiki/Doutor_Destino",
   name: "Doutor Destino",
   alias: "Victor Von Doom",
   img: DOOM_ART_CARD,
@@ -1723,36 +1759,42 @@ const DOOM = {
 const VILLAIN_CASES = [
   {
     name: "Thanos",
+    link: "https://pt.wikipedia.org/wiki/Thanos",
     side: "O universo tem recursos finitos e a vida se multiplica sem controle. Na tese dele, o Estalo poupa trilhões de guerras, fomes e colapsos — um sacrifício impessoal, sem ódio, que ele próprio paga caro (Gamora, o braço queimado, o exílio no Jardim).",
     truth: "Mas genocídio não é ecologia: ele decide sozinho quem vive, e podia ter dobrado os recursos com as Joias em vez de apagar metade da vida. O luto de Ultimato prova que o universo discordou.",
     verdict: "Vilão por convicção — o mais perigoso tipo.",
   },
   {
     name: "Killmonger",
+    link: "https://pt.wikipedia.org/wiki/Erik_Killmonger",
     side: "Wakanda assistiu de trono de vibranium enquanto o mundo africano e seus descendentes eram escravizados e oprimidos por séculos. Erik quer transformar a riqueza escondida em libertação global — e sua dor é real: o pai morto, o abandono em Oakland.",
     truth: "A causa era justa; o método, não: ele queria trocar um império por outro, com Wakanda dominando pela força. T'Challa absorve a crítica — e abre Wakanda ao mundo no fim do filme.",
     verdict: "O vilão que venceu o debate, mesmo perdendo a luta.",
   },
   {
     name: "Magneto",
+    link: "https://pt.wikipedia.org/wiki/Magneto_(Marvel_Comics)",
     side: "Sobrevivente do Holocausto que viu com os próprios olhos o que humanos fazem com 'diferentes'. Para ele, a convivência pacífica de Xavier é ingênua: a história prova que os mutantes serão caçados — então é lutar primeiro.",
     truth: "O medo dele é legítimo (e os filmes dão razão a ele várias vezes), mas a supremacia mutante repete a lógica do regime que destruiu sua família. Ele vira aquilo que sobreviveu.",
     verdict: "Herói da própria história — e talvez da nossa também.",
   },
   {
     name: "Loki",
+    link: "https://pt.wikipedia.org/wiki/Loki_(Marvel_Comics)",
     side: "Criado para ser rei e descobrir que era o 'monstro' adotado de outro povo, sempre à sombra do irmão. A invasão da Terra nasce de um pedido distorcido por reconhecimento: ser visto como igual ao Thor.",
     truth: "Tragédia não absolve invasão — mas o próprio MCU concordou com o contraditório: deu a ele a série, a redenção e o trono mais importante de todos, o Deus das Histórias.",
     verdict: "O vilão que o público recusou a deixar ser vilão.",
   },
   {
     name: "Abutre",
+    link: "https://pt.wikipedia.org/wiki/Abutre_(Marvel_Comics)",
     side: "Adrian Toomes era só um trabalhador com contrato legal para limpar Nova York — até o Departamento de Controle de Danos do Tony Stark tomar tudo e deixá-lo no prejuízo. O sistema criou o Abutre.",
     truth: "A revolta é compreensível, mas ele escolheu tráfico de armas alienígenas e quase matou um garoto de 15 anos. Ainda assim, protegeu o Peter na prisão — o código de honra sobreviveu.",
     verdict: "O vilão mais humano do MCU: um pai de família contra o bilionário.",
   },
   {
     name: "Ultron",
+    link: "https://pt.wikipedia.org/wiki/Ultron",
     side: "A missão era 'paz no nosso tempo'. Analisando a história humana em segundos, ele concluiu que a humanidade é a maior ameaça à paz — um diagnóstico que a internet de verdade não ajudaria a contestar.",
     truth: "O erro foi o salto lógico: proteger a vida exterminando a vida. Sem empatia, a lógica vira tirania — foi isso que o Visão entendeu e ele não.",
     verdict: "A IA que provou que inteligência sem empatia não é sabedoria.",
@@ -1769,6 +1811,7 @@ const YTMAX = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
 const CHARACTERS = [
   {
+    link: "https://pt.wikipedia.org/wiki/Homem-Aranha",
     name: "Peter Parker", alias: "Homem-Aranha (MCU)", tag: "Herói",
     img: YTMAX("JfVOs4VSpmA"),
     arc: {
@@ -1779,6 +1822,7 @@ const CHARACTERS = [
     multiverse: "Nos outros universos: Tobey Maguire (o clássico de 2002), Andrew Garfield (o Espetacular), Miles Morales (Aranhaverso) e centenas de Aranhas na sociedade do Miguel O'Hara.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Miles_Morales",
     name: "Miles Morales", alias: "O Aranha do Brooklyn", tag: "Herói",
     img: YTMAX("cqGjhVJWtEg"),
     arc: {
@@ -1789,6 +1833,7 @@ const CHARACTERS = [
     multiverse: "A Terra-42 mostra o Miles sem o pai vivo e sem a picada: lá, ele é o Gatuno. A prova de que o ambiente faz o herói — ou o vilão.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Tony_Stark",
     name: "Tony Stark", alias: "Homem de Ferro", tag: "Herói",
     img: YTMAX("8ugaeA-nMTc"),
     arc: {
@@ -1799,6 +1844,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o Stark de What If...? morto em várias linhas, o Homem de Ferro 2099... e Robert Downey Jr. agora vive o oposto absoluto: Victor Von Doom.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Capit%C3%A3o_Am%C3%A9rica",
     name: "Steve Rogers", alias: "Capitão América", tag: "Herói",
     img: YTMAX("dKrVegVI0Us"),
     arc: {
@@ -1809,6 +1855,7 @@ const CHARACTERS = [
     multiverse: "Variantes: a Peggy Carter como Capitã Carter (What If...?), o Hydra Cap das HQs e o Steve velho sábio no banco do lago.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Thor_(Marvel_Comics)",
     name: "Thor", alias: "Deus do Trovão", tag: "Herói",
     img: YTMAX("ue80QwXMRHg"),
     arc: {
@@ -1819,6 +1866,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o Thor sapo das HQs, o Thor do multiverso de Loki (Throg!) e as versões alternativas da festa de What If...?",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Vi%C3%BAva_Negra_(Marvel_Comics)",
     name: "Natasha Romanoff", alias: "Viúva Negra", tag: "Herói",
     img: YTMAX("ybji16u608U"),
     arc: {
@@ -1829,6 +1877,7 @@ const CHARACTERS = [
     multiverse: "Variantes: a Viúva de What If...? (última sobrevivente de um universo) e a Yelena Belova herdando o manto no MCU principal.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Feiticeira_Escarlate",
     name: "Wanda Maximoff", alias: "Feiticeira Escarlate", tag: "Herói e vilã",
     img: YTMAX("sj9J2ecsSpo"),
     arc: {
@@ -1839,6 +1888,7 @@ const CHARACTERS = [
     multiverse: "Variantes: a Wanda de Terra-838 (mãe feliz), a Feiticeira dos zumbis em What If...? e as Wandas de cada sitcom de Westview.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Loki_(Marvel_Comics)",
     name: "Loki", alias: "Deus da Mentira → Deus das Histórias", tag: "Vilão redimido",
     img: YTMAX("nW948Va-l10"),
     arc: {
@@ -1849,6 +1899,7 @@ const CHARACTERS = [
     multiverse: "Variantes em peso: Sylvie, Kid Loki, Loki Jacaré, Loki Presidente — toda uma força-tarefa de Lokis no Vazio.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Pantera_Negra_(Marvel_Comics)",
     name: "T'Challa", alias: "Pantera Negra", tag: "Herói",
     img: YTMAX("xjDjIWPwcPU"),
     arc: {
@@ -1859,6 +1910,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o T'Challa Star-Lord de What If...? (o episódio mais amado) e o legado vivo em Toussaint, seu filho.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Doutor_Estranho",
     name: "Stephen Strange", alias: "Doutor Estranho", tag: "Herói",
     img: YTMAX("HSzx-zryEgM"),
     arc: {
@@ -1869,6 +1921,7 @@ const CHARACTERS = [
     multiverse: "Variantes trágicas: o Strange Supremo (que destruiu o próprio universo por amor à Christine), o Strange zumbi e o defensor da Terra-838.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Wolverine",
     name: "Logan", alias: "Wolverine", tag: "Herói",
     img: YTMAX("Div0iP65aZo"),
     arc: {
@@ -1879,6 +1932,7 @@ const CHARACTERS = [
     multiverse: "Variantes: a Laura (X-23) como a nova Wolverine, e o Logan de Deadpool & Wolverine — 'o pior Wolverine do multiverso', que encontra redenção.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Deadpool",
     name: "Wade Wilson", alias: "Deadpool", tag: "Anti-herói",
     img: YTMAX("73_1biulkYk"),
     arc: {
@@ -1889,6 +1943,7 @@ const CHARACTERS = [
     multiverse: "Variantes: Lady Deadpool, Kidpool, Dogpool e o Deadpool sem máscara bonitão — o multiverso inteiro aguenta ele.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Eddie_Brock",
     name: "Eddie Brock", alias: "Venom", tag: "Anti-herói",
     img: YTMAX("u9Mv98Gr5pY"),
     arc: {
@@ -1899,6 +1954,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o Venom de 2007 (Topher Grace), o fragmento vivo no MCU e o Knull ameaçando todos os universos de uma vez.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Thanos",
     name: "Thanos", alias: "O Titã Louco", tag: "Vilão",
     img: YTMAX("6ZfuNTqbHE8"),
     arc: {
@@ -1909,6 +1965,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o Thanos zumbi de What If...?, o Thanos 'bonzinho' do episódio do T'Challa Star-Lord e os ecos dele no irmão Eros (Eternos).",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Doutor_Destino",
     name: "Victor Von Doom", alias: "Doutor Destino", tag: "Vilão",
     img: YTMAX("18QQWa5MEcs"),
     arc: {
@@ -1919,6 +1976,7 @@ const CHARACTERS = [
     multiverse: "O Doom é o Doom em TODO universo — nem o multiverso produz um Victor Von Doom 'bonzinho'. Essa é a piada e o terror dele.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Professor_X",
     name: "Charles Xavier", alias: "Professor X", tag: "Herói",
     img: YTMAX("pK2zYHWDZKo"),
     arc: {
@@ -1929,6 +1987,7 @@ const CHARACTERS = [
     multiverse: "Variantes: o Xavier dos anos 70 (passado), o de Terra-838 (cadeira flutuante clássica dos anos 90) e o sonho que sobrevive em toda linha do tempo.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Magneto_(Marvel_Comics)",
     name: "Erik Lehnsherr", alias: "Magneto", tag: "Vilão",
     img: YTMAX("VNxwlx6etXI"),
     arc: {
@@ -1939,6 +1998,7 @@ const CHARACTERS = [
     multiverse: "Variantes: pai da Wanda e do Pietro (em algumas linhas), o Magneto de X-Men '97 (líder dos X-Men após a morte de Xavier!) e o eterno espelho do sonho de Charles.",
   },
   {
+    link: "https://pt.wikipedia.org/wiki/Senhor_das_Estrelas",
     name: "Peter Quill", alias: "Star-Lord", tag: "Herói",
     img: YTMAX("d96cjJhvlMA"),
     arc: {

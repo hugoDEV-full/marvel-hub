@@ -300,11 +300,27 @@ async function main() {
   });
 
   test("gaveta mobile abre pelo ☰ e fecha pelo backdrop", () => {
-    $("#menu-toggle").click();
+    const toggle = $("#menu-toggle");
+    assert.equal(toggle.getAttribute("aria-expanded"), "false");
+    toggle.click();
     assert.ok($("#nav-links").classList.contains("open"), "gaveta não abriu");
     assert.ok($("#nav-backdrop").classList.contains("show"), "backdrop ausente");
+    assert.equal(toggle.getAttribute("aria-expanded"), "true", "aria-expanded não atualizou");
+    assert.equal(toggle.textContent, "✕", "ícone não virou ✕");
+    assert.equal(window.document.body.style.overflow, "hidden", "scroll não travou");
     $("#nav-backdrop").click();
     assert.ok(!$("#nav-links").classList.contains("open"), "gaveta não fechou");
+    assert.equal(toggle.textContent, "☰", "ícone não voltou para ☰");
+    assert.equal(toggle.getAttribute("aria-label"), "Abrir menu", "rótulo não voltou");
+    assert.equal(window.document.body.style.overflow, "", "scroll não destravou");
+  });
+
+  test("regressão: backdrop fica abaixo do menu (gaveta clicável no mobile)", () => {
+    const css = read("css/style.css");
+    const navZ = css.match(/\.nav \{[^}]*z-index:\s*(\d+)/);
+    const backZ = css.match(/\.nav-backdrop \{[^}]*z-index:\s*(\d+)/);
+    assert.ok(navZ && backZ, "z-index do menu/backdrop não encontrado");
+    assert.ok(Number(backZ[1]) < Number(navZ[1]), "backdrop cobre a gaveta do menu");
   });
 
   test("banners têm botão de pausa/play que funciona", () => {
@@ -347,6 +363,84 @@ async function main() {
       assert.ok(el && el.classList.contains("row"), `#${id} sem .row`);
       assert.ok(el.querySelector('[class*="col-"]'), `#${id} sem colunas renderizadas`);
     }
+  });
+
+  console.log("\n== Profundidade: todo card leva a mais informação ==");
+
+  test("notícias: o card inteiro é um link", () => {
+    const cards = $$("#news-grid a.news-card");
+    assert.equal(cards.length, 12);
+    assert.ok([...cards].every((a) => a.href.length > 0), "notícia sem destino");
+  });
+
+  test("curiosidades abrem o modal do filme relacionado", () => {
+    $$("#curiosity-grid .curiosity-card")[0].click();
+    assert.ok($("#modal-overlay").classList.contains("open"), "modal não abriu");
+    assert.ok($$("#modal-overlay .moment").length > 0, "modal sem momentos");
+    window.eval("closeModal()");
+  });
+
+  test("HQs são links para a ficha completa (nova aba)", () => {
+    const cards = [...$$("#comics-strip a.comic-card")];
+    assert.equal(cards.length, 6);
+    assert.ok(cards.every((a) => a.href.startsWith("https://") && a.target === "_blank" && a.rel.includes("noopener")));
+  });
+
+  test("aranhas e vilões linkam para a história completa", () => {
+    const spiders = [...$$("#spider-grid a.spider-card")];
+    const villains = [...$$("#villain-grid a.villain-card")];
+    assert.equal(spiders.length, 8);
+    assert.equal(villains.length, 10);
+    for (const a of [...spiders, ...villains]) {
+      assert.ok(a.href.startsWith("https://"), `card sem link: ${a.textContent.slice(0, 30)}`);
+      assert.ok(a.target === "_blank" && a.rel.includes("noopener"), "link externo sem noopener");
+    }
+  });
+
+  test("cada personagem tem link 'História completa'", () => {
+    const cards = $$("#character-grid .character-card");
+    const links = [...$$("#character-grid .char-more")];
+    assert.equal(links.length, cards.length);
+    assert.ok(links.every((a) => a.href.startsWith("https://") && a.target === "_blank"));
+  });
+
+  test("contraditório: cada caso tem link para a história do vilão", () => {
+    const links = [...$$("#villain-cases .case-link")];
+    assert.equal(links.length, $$("#villain-cases .case-card").length);
+    assert.ok(links.every((a) => a.href.startsWith("https://")));
+  });
+
+  test("cameos: clicar no card abre o filme na cena do Stan", () => {
+    $$("#cameo-grid .cameo-card")[0].click();
+    assert.ok($("#modal-overlay").classList.contains("open"), "modal não abriu");
+    assert.ok($("#modal-overlay .stan-box"), "caixa do cameo ausente");
+    window.eval("closeModal()");
+  });
+
+  test("séries: banner abre o trailer oficial; pôsteres abrem momentos", () => {
+    const banners = [...$$("#series-strip a.series-banner")];
+    assert.equal(banners.length, 10);
+    assert.ok(banners.every((a) => a.href.includes("youtube-nocookie.com/watch")));
+    assert.equal($$("#timeline-track .poster[role='button']").length, 51);
+  });
+
+  test("Thanos e Doom em destaque têm link de história completa", () => {
+    const links = [...$$("#thanos-spotlight .mini-btn")];
+    assert.equal(links.length, 2);
+    assert.ok(links.every((a) => a.href.includes("wikipedia.org")));
+  });
+
+  test("regressão: blur da navbar não esmaga a gaveta no mobile", () => {
+    /* backdrop-filter na .nav vira bloco de contêiner para position:fixed
+       e esmagava a gaveta na altura da barra — precisa estar desligado
+       dentro da media query mobile. */
+    const css = read("css/style.css");
+    const mobileBlock = css.match(/@media \(max-width: 1080px\) \{([\s\S]*?)\n\}/);
+    assert.ok(mobileBlock, "media query da gaveta ausente");
+    assert.ok(
+      /\.nav\.scrolled \{[^}]*backdrop-filter:\s*none/.test(mobileBlock[1]),
+      "backdrop-filter continua ativo na navbar mobile"
+    );
   });
 
   console.log("\n== Interações ==");

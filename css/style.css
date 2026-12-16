@@ -184,14 +184,17 @@ body {
 .nav-more.open .nav-dropdown { opacity: 1; visibility: visible; transform: none; }
 .nav-dropdown a { display: block; font-size: 0.85rem; padding: 10px 14px; }
 
-/* Fundo escuro atrás da gaveta (mobile) */
+/* Fundo escuro atrás da gaveta (mobile).
+   z-index ABAIXO da .nav (100): com 105 o backdrop pintava por
+   cima da gaveta inteira — escurecia os links e interceptava
+   todos os toques, fechando o menu em vez de navegar. */
 .nav-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(4, 4, 10, 0.6);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
-  z-index: 105;
+  z-index: 99;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -1616,7 +1619,9 @@ footer.site {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 250;
+  /* Abaixo do menu (100): na tela do celular o cartão cobria os
+     links de baixo da gaveta aberta — e também os modais. */
+  z-index: 90;
   width: min(380px, calc(100vw - 48px));
   background: rgba(20, 20, 40, 0.92);
   -webkit-backdrop-filter: blur(14px);
@@ -1712,7 +1717,19 @@ footer.site {
 
 /* ---------- GAVETA MOBILE (menu até 1080px) ---------- */
 @media (max-width: 1080px) {
+  /* BUG REAL: backdrop-filter na .nav a torna o "bloco de contêiner"
+     dos filhos com position:fixed — a gaveta (.nav-links) deixava de
+     ser relativa à viewport e era esmagada nos ~64px da barra,
+     ficando invisível/inclicável atrás do backdrop escuro.
+     No mobile a barra usa fundo sólido em vez de blur. */
+  .nav.scrolled {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(7, 7, 15, 0.97);
+  }
   .menu-toggle { display: block; position: relative; z-index: 120; }
+  /* No toque, o tooltip do botão ficaria preso sobre a gaveta */
+  .menu-toggle::before, .menu-toggle::after { content: none; }
   .nav-links {
     position: fixed;
     top: 0;
@@ -1722,9 +1739,9 @@ footer.site {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    background: rgba(13, 13, 26, 0.98);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    /* Fundo 100% opaco: com transparência + blur, o conteúdo da
+       página vazava por trás e o menu parecia "apagado". */
+    background: #0d0d1a;
     border-left: 1px solid var(--glass-border);
     padding: 84px 20px 30px;
     overflow-y: auto;
@@ -1735,7 +1752,13 @@ footer.site {
     z-index: 110;
   }
   .nav-links.open { transform: none; visibility: visible; }
-  .nav-links a { font-size: 1rem; padding: 13px 16px; }
+  /* No celular não existe hover: os links precisam nascer claros,
+     não no cinza --text-dim (que só clareia no hover do mouse). */
+  .nav-links a {
+    font-size: 1rem;
+    padding: 13px 16px;
+    color: var(--text);
+  }
   .nav-links .nav-cta { text-align: center; margin-top: 14px; }
   /* Na gaveta o grupo "Mais" aparece expandido, sem botão */
   .nav-more-btn { display: none; }
@@ -2389,3 +2412,55 @@ footer.site {
 /* Linha de controles no topo de uma seção (ex.: autoplay do carrossel) */
 .section-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .section-controls .chip { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ============================================================
+   CARDS CLICÁVEIS — profundidade: todo card leva a mais info
+   ============================================================ */
+a.news-card, a.spider-card, a.villain-card, a.comic-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+a.series-banner { text-decoration: none; color: inherit; }
+.curiosity-card, .cameo-card, .poster { cursor: pointer; }
+
+/* Chamada "leva a mais informação" dentro dos cards */
+.card-go {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-comic);
+  letter-spacing: 2px;
+  color: var(--red);
+  font-size: 0.95rem;
+}
+.spider-card:hover .card-go,
+.villain-card:hover .card-go,
+.comic-card:hover .card-go,
+.curiosity-card:hover .card-go,
+.cameo-card:hover .card-go { color: var(--gold); }
+
+.case-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+}
+.case-link:hover { text-decoration: underline; }
+
+.char-more { margin-top: 16px; text-decoration: none; display: inline-flex; }
+
+/* Foco de teclado nos cards clicáveis */
+a.news-card:focus-visible,
+a.spider-card:focus-visible,
+a.villain-card:focus-visible,
+a.comic-card:focus-visible,
+.curiosity-card:focus-visible,
+.cameo-card:focus-visible,
+.poster:focus-visible,
+.case-link:focus-visible,
+.char-more:focus-visible {
+  outline: 3px solid rgba(230, 36, 41, 0.55);
+  outline-offset: 2px;
+}
