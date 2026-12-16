@@ -365,6 +365,19 @@ async function main() {
     }
   });
 
+  test("regressão: .modal e .toast do site sobrescrevem os do Bootstrap", () => {
+    /* Bootstrap 5 tem .modal (display:none; position:fixed) e
+       .toast:not(.show) (display:none) — sem o reset na folha do site,
+       o diálogo ficava invisível atrás do overlay escuro. */
+    const css = read("css/style.css");
+    const modal = css.match(/\.modal \{([^}]*)\}/);
+    assert.ok(modal, "regra .modal ausente");
+    assert.ok(/display:\s*block/.test(modal[1]), ".modal sem display: block (Bootstrap esconde)");
+    assert.ok(/position:\s*relative/.test(modal[1]), ".modal sem position: relative");
+    const toast = css.match(/\.toast \{([^}]*)\}/);
+    assert.ok(toast && /display:\s*block/.test(toast[1]), ".toast sem display: block");
+  });
+
   console.log("\n== Profundidade: todo card leva a mais informação ==");
 
   test("notícias: o card inteiro é um link", () => {

@@ -1295,6 +1295,12 @@ body {
 .modal-overlay.open { opacity: 1; pointer-events: auto; }
 
 .modal {
+  /* Bootstrap 5 também tem .modal (position:fixed; display:none;
+     100%×100%) e a folha dele carrega ANTES desta — sem estes resets
+     o diálogo ficava invisível e só o overlay escuro aparecia. */
+  position: relative;
+  display: block;
+  height: auto;
   width: min(680px, 100%);
   max-height: 85vh;
   overflow-y: auto;
@@ -1678,6 +1684,9 @@ footer.site {
 
 /* ---------- TOAST ---------- */
 .toast {
+  /* Bootstrap esconde .toast sem .show (display:none) — o nosso se
+     esconde via transform para poder deslizar; este reset mantém isso. */
+  display: block;
   position: fixed;
   bottom: 28px;
   left: 50%;
@@ -2255,6 +2264,9 @@ footer.site {
 .legendary-grid { margin-top: 36px; }
 .legendary-card {
   position: relative;
+  /* Bootstrap aplica sublinhado/cor de link em todo <a> */
+  text-decoration: none;
+  color: inherit;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--glass-border);
