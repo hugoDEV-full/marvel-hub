@@ -771,7 +771,8 @@ function openModal(id, tab) {
         m.trailer
           ? `<div class="trailer-box" data-tip="Trailer oficial — os momentos marcados com 🎬 aparecem aqui">
                <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(m.trailer)}" title="Trailer oficial de ${escapeHtml(m.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-             </div>`
+             </div>
+             <p class="trailer-fallback">Vídeo não carregou? <a href="${trailerWatchUrl}" target="_blank" rel="noopener noreferrer" data-tip="Bloqueadores de anúncio e VPN podem impedir o vídeo embutido — este link abre o trailer direto no YouTube">▶ Assista direto no YouTube</a></p>`
           : ""
       }
       <div class="moments-list">${momentsHtml}</div>
