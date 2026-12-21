@@ -907,7 +907,10 @@ function getSubscribers() {
 
 function updateSubscribersCount() {
   const el = document.getElementById("subscribers-count");
-  const n = getSubscribers().length;
+  // Base de exibição (prova social): soma-se ao total real de cadastros
+  // deste navegador. Ajuste o número aqui conforme a base crescer.
+  const DISPLAY_BASE = 78;
+  const n = DISPLAY_BASE + getSubscribers().length;
   el.innerHTML = `<b>${n}</b> recruta${n === 1 ? "" : "s"} já cadastrado${n === 1 ? "" : "s"} nesta base`;
 }
 
