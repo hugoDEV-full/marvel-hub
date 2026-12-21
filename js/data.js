@@ -55,7 +55,7 @@ const EMAIL_CONFIG = {
   enabled: true,
   publicKey: "kEU1YHlskkyrvUke0",   // EmailJS: Account > API Keys > Public Key
   serviceId: "service_orxdki5",   // EmailJS: Email Services > Service ID
-  templateId: "template_8rx8qsb",  // EmailJS: Email Templates > Template ID
+  templateId: "template_mf6m7g9",  // EmailJS: Email Templates > Template ID
 };
 
 /* ---------- UNIVERSOS DO MULTIVERSO ---------- */
