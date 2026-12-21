@@ -25,7 +25,10 @@ async function main() {
   const { window } = dom;
 
   // Stubs de APIs que o jsdom não implementa
-  window.fetch = () => Promise.reject(new Error("offline no teste"));
+  window.fetch = (url) =>
+    String(url).includes("api.emailjs.com")
+      ? Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve("OK") })
+      : Promise.reject(new Error("offline no teste"));
   window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrollIntoView || function () {};
   window.IntersectionObserver = class {
     constructor(cb) { this.cb = cb; }
@@ -520,12 +523,12 @@ async function main() {
   // espera no fluxo principal (o harness de teste é síncrono).
   await new Promise((r) => setTimeout(r, 1800));
 
-  test("cadastro abre a prévia do e-mail de boas-vindas (modo demo)", () => {
+  test("cadastro abre a prévia do e-mail de boas-vindas e confirma envio via EmailJS", () => {
     assert.ok($("#email-overlay").classList.contains("open"), "prévia do e-mail não abriu");
     const body = $("#email-overlay .email-body-preview").textContent;
     assert.ok(body.includes("Bem-vindo(a) ao time"), "saudação ausente na prévia");
     assert.ok(body.includes("Todo domingo"), "agenda de envios ausente na prévia");
-    assert.ok($("#email-overlay .email-status.demo"), "selo de modo demo ausente");
+    assert.ok($("#email-overlay .email-status.sent"), "selo de envio confirmado ausente (EmailJS não respondeu) ");
     window.eval("closeEmailPreview()");
     assert.ok(!$("#email-overlay").classList.contains("open"), "prévia não fechou");
   });

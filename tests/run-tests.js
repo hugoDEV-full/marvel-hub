@@ -406,12 +406,13 @@ console.log("\n== E-mail de boas-vindas ==");
 
 const email = require("../js/email.js");
 
-test("configuração de envio existe e começa desativada (nada sai do navegador)", () => {
+test("configuração de envio existe, ativada e sem chave privada no frontend", () => {
   const cfg = global.window.MARVEL_DATA.EMAIL_CONFIG;
   assert.equal(typeof cfg.enabled, "boolean");
-  assert.equal(cfg.enabled, false);
+  assert.equal(cfg.enabled, true); // ativa: credenciais EmailJS configuradas
   for (const key of ["publicKey", "serviceId", "templateId"]) {
     assert.ok(Object.prototype.hasOwnProperty.call(cfg, key), `chave ausente: ${key}`);
+    assert.ok(String(cfg[key]).length > 0, `chave vazia: ${key}`);
   }
   assert.ok(!Object.keys(cfg).some((k) => k.toLowerCase().includes("private")), "chave privada no frontend!");
 });

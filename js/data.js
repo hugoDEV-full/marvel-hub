@@ -52,10 +52,10 @@ const API_CONFIG = {
    site e NENHUM dado sai do navegador.
 --------------------------------------------------------- */
 const EMAIL_CONFIG = {
-  enabled: false,
-  publicKey: "",   // EmailJS: Account > API Keys > Public Key
-  serviceId: "",   // EmailJS: Email Services > Service ID
-  templateId: "",  // EmailJS: Email Templates > Template ID
+  enabled: true,
+  publicKey: "kEU1YHlskkyrvUke0",   // EmailJS: Account > API Keys > Public Key
+  serviceId: "service_orxdki5",   // EmailJS: Email Services > Service ID
+  templateId: "template_8rx8qsb",  // EmailJS: Email Templates > Template ID
 };
 
 /* ---------- UNIVERSOS DO MULTIVERSO ---------- */
